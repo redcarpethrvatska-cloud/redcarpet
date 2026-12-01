@@ -2,8 +2,8 @@
 import MediaPlaceholder from './MediaPlaceholder.astro';
 import { mediaExists } from '../utils/media';
 
-const videoSrc = '/videos/profesionalno-dubinsko-ciscenje-tepisona-glavni-video.mp4';
-const posterSrc = '/images/profesionalno-dubinsko-ciscenje-tepisona-video-poster.jpg';
+const videoSrc = '/videos/dubinsko-ciscenje-tepisona-video.mp4';
+const posterSrc = '/images/dubinsko-ciscenje-tepisona-video-poster.webp';
 const videoExists = mediaExists(videoSrc);
 
 const tags = [
@@ -26,18 +26,24 @@ const tags = [
 			</p>
 		</div>
 
-		<div class="work-video__frame">
+		<div class="work-video__frame" data-work-video>
 			{
 				videoExists ? (
-					<video controls playsinline preload="metadata" poster={posterSrc} width="1920" height="1080">
-						<source src={videoSrc} type="video/mp4" />
-					</video>
+					<>
+						<video controls playsinline preload="none" poster={posterSrc} width="480" height="854"
+							aria-label="Profesionalno dubinsko čišćenje tepisona">
+							<source src={videoSrc} type="video/mp4" />
+						</video>
+						<button class="work-video__play" type="button" aria-label="Pokreni video" hidden>
+							<span aria-hidden="true"></span>
+						</button>
+					</>
 				) : (
 					<MediaPlaceholder
 						title="GLAVNI VIDEO"
-						filename="profesionalno-dubinsko-ciscenje-tepisona-glavni-video.mp4"
-						dimensions="1920 × 1080 px"
-						aspectRatio="16/9"
+						filename="dubinsko-ciscenje-tepisona-video.mp4"
+						dimensions="480 × 854 px"
+						aspectRatio="480/854"
 					/>
 				)
 			}
@@ -49,9 +55,31 @@ const tags = [
 	</div>
 </section>
 
+<script>
+	for (const frame of document.querySelectorAll('[data-work-video]')) {
+		const video = frame.querySelector('video');
+		const playButton = frame.querySelector<HTMLButtonElement>('.work-video__play');
+		if (!video || !playButton) continue;
+
+		video.controls = false;
+		playButton.hidden = false;
+		playButton.addEventListener('click', async () => {
+			try {
+				await video.play();
+			} catch {
+				// Let the native controls handle playback or show a media error.
+			}
+			video.controls = true;
+			if (document.activeElement === playButton) video.focus();
+			playButton.hidden = true;
+		});
+	}
+</script>
+
 <style>
 	.work-video__frame {
-		max-width: 680px;
+		position: relative;
+		max-width: 360px;
 		margin-inline: auto;
 		border-radius: var(--radius);
 		overflow: hidden;
@@ -59,9 +87,39 @@ const tags = [
 	}
 
 	.work-video__frame video {
+		display: block;
 		width: 100%;
-		max-height: 480px;
+		height: auto;
 		object-fit: contain;
+	}
+
+	.work-video__play:not([hidden]) {
+		position: absolute;
+		inset: 50% auto auto 50%;
+		transform: translate(-50%, -50%);
+		display: grid;
+		place-items: center;
+		width: 4.5rem;
+		height: 4.5rem;
+		padding: 0;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		background: rgba(0, 0, 0, 0.72);
+		color: #fff;
+		cursor: pointer;
+	}
+
+	.work-video__play span {
+		margin-inline-start: 0.25rem;
+		border-block: 0.65rem solid transparent;
+		border-inline-start: 1.05rem solid currentColor;
+	}
+
+	.work-video__play:hover,
+	.work-video__play:focus-visible {
+		background: #000;
+		outline: 2px solid #fff;
+		outline-offset: 3px;
 	}
 
 	.work-video__tags {
