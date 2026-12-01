@@ -84,11 +84,11 @@ const socialLinks = [
 
 			<div class="form-row form-row--split">
 				<div>
-					<label for="company">Tvrtka ili objekt</label>
+					<label for="company">Tvrtka ili objekt <span aria-hidden="true">*</span></label>
 					<input type="text" id="company" name="company" autocomplete="organization" maxlength="160" required />
 				</div>
 				<div>
-					<label for="city">Grad ili lokacija</label>
+					<label for="city">Grad ili lokacija <span aria-hidden="true">*</span></label>
 					<input type="text" id="city" name="city" autocomplete="address-level2" maxlength="120" required />
 				</div>
 			</div>
@@ -128,7 +128,7 @@ const socialLinks = [
             </div>
 
 			<div class="form-row">
-				<label for="message">Kratka poruka</label>
+				<label for="message">Kratka poruka <span aria-hidden="true">*</span></label>
 				<textarea id="message" name="message" rows="4" maxlength="3000" required></textarea>
 			</div>
 
@@ -336,12 +336,13 @@ const socialLinks = [
 </style>
 
 <script>
+	import { measurementConsentKey } from '../utils/measurement-consent';
+
 	const form = document.getElementById('contact-form');
 	const status = document.getElementById('contact-status');
 
 	if (form && status) {
         const landingForm = form.hasAttribute('data-landing-form');
-        const consentKey = landingForm ? 'redcarpet_measurement_consent_v3' : 'redcarpet_measurement_consent_v2';
         const submit = form.querySelector('button[type="submit"]');
         const disclosure = landingForm ? form.closest('details') : null;
 
@@ -379,7 +380,7 @@ const socialLinks = [
 
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
-            if (landingForm && submit.disabled) return;
+            if (submit.disabled) return;
 			status.textContent = '';
 			status.removeAttribute('data-state');
 
@@ -426,9 +427,13 @@ const socialLinks = [
         const objectType = document.getElementById('objectType').value.trim();
         const area = document.getElementById('area').value.trim();
         const preferredDate = document.getElementById('preferredDate').value.trim();
-        if (!company || !city || !message || !objectType || !area) {
+        const missingBusinessField = [
+          ['company', company], ['city', city], ['objectType', objectType], ['area', area], ['message', message],
+        ].find(([, value]) => !value);
+        if (missingBusinessField) {
           status.textContent = 'Tvrtka, lokacija, vrsta objekta, opseg i opis posla su obvezni.';
           status.setAttribute('data-state', 'error');
+          document.getElementById(missingBusinessField[0])?.focus();
           return;
         }
         const token = form.querySelector('[name="cf-turnstile-response"]')?.value || '';
@@ -437,6 +442,7 @@ const socialLinks = [
           status.setAttribute('data-state', 'error');
           return;
         }
+        const website = document.getElementById('website').value;
         submit.disabled = true;
         status.textContent = 'Šaljemo upit...';
         try {
@@ -446,7 +452,7 @@ const socialLinks = [
             body: JSON.stringify({
               fullName: fullName.value.trim(), company, city, phone: phone.value.trim(),
               email: email.value.trim(), message, objectType, area, preferredDate, gdpr: gdpr.checked,
-              website: document.getElementById('website').value,
+              website,
               turnstileToken: token
             })
           });
@@ -455,7 +461,7 @@ const socialLinks = [
           status.textContent = 'Upit je uspješno poslan.';
           // Tracking must never interfere with a successfully delivered inquiry.
           try {
-            if (typeof window.gtag === 'function' && localStorage.getItem(consentKey) === 'yes') {
+            if (!website.trim() && typeof window.gtag === 'function' && localStorage.getItem(measurementConsentKey) === 'yes') {
               window.gtag('event', 'generate_lead', { lead_type: 'b2b_inquiry' });
               window.gtag('event', 'conversion', { send_to: 'AW-16646811418/VIYACJ35-aQdEJre6IE-' });
             }

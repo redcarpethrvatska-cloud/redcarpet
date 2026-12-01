@@ -13,14 +13,14 @@ const videos = [1, 2].map(number => {
   return {
     slot,
     poster,
-    hasPoster: ['', '-480', '-720'].some(suffix => mediaExists(folder + poster + suffix + '.webp')),
+    hasPoster: ['', '-360', '-480', '-720'].some(suffix => mediaExists(folder + poster + suffix + '.webp')),
     source: mediaExists(source) ? source : undefined,
     captions: mediaExists(captions) ? captions : undefined,
   };
 });
 
 const hasComparisonPhoto = (name: string) =>
-  ['', '-480', '-960'].some(suffix => mediaExists(folder + name + suffix + '.webp'));
+  ['', '-480', '-720', '-960'].some(suffix => mediaExists(folder + name + suffix + '.webp'));
 const afterSlot = !hasComparisonPhoto('after-photo') && hasComparisonPhoto('after-photo-illustration')
   ? 'after-photo-illustration'
   : 'after-photo';
@@ -31,7 +31,7 @@ const afterIsIllustration = comparisonAvailable && afterSlot === 'after-photo-il
   {videos.map(({ slot, poster, hasPoster, source, captions }, position) => (
     <div class="video" data-media={slot}>
       {hasPoster ? (
-        <Photo slotName={poster} widths={[480, 720]} ratio={9 / 16} sizes="(max-width: 720px) 46vw, 260px" />
+        <Photo slotName={poster} widths={[360, 480, 720]} ratio={9 / 16} sizes="(max-width: 720px) calc((100vw - 3rem) / 2), 280px" />
       ) : (
         <span class="video-placeholder" data-media={poster} aria-hidden="true"><Icon name="video" /></span>
       )}
@@ -51,8 +51,8 @@ const afterIsIllustration = comparisonAvailable && afterSlot === 'after-photo-il
   <div class="comparison" data-comparison>
     {comparisonAvailable ? (
       <>
-        <div class="comparison-after"><Photo slotName={afterSlot} alt={afterIsIllustration ? "Simulacija izgleda tepisona nakon uklanjanja mrlje" : "Ista površina tepisona nakon čišćenja"} sizes="(max-width: 720px) 94vw, 570px" /></div>
-        <div class="comparison-before"><Photo slotName="before-photo" alt="Površina tepisona prije čišćenja" sizes="(max-width: 720px) 94vw, 570px" /></div>
+        <div class="comparison-after"><Photo slotName={afterSlot} alt={afterIsIllustration ? "Simulacija izgleda tepisona nakon uklanjanja mrlje" : "Ista površina tepisona nakon čišćenja"} widths={[480, 720, 960]} sizes="(max-width: 720px) calc(100vw - 2rem), 570px" /></div>
+        <div class="comparison-before"><Photo slotName="before-photo" alt="Površina tepisona prije čišćenja" widths={[480, 720, 960]} sizes="(max-width: 720px) calc(100vw - 2rem), 570px" /></div>
         <span class="comparison-divider" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" aria-label="Udio slike prije čišćenja" aria-describedby={afterIsIllustration ? "rc-comparison-note" : undefined} />
       </>
