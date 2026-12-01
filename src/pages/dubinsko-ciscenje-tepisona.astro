@@ -35,6 +35,7 @@ const projects = [
     alt: 'Strojno čišćenje tepisona u hodniku upravne zgrade',
     category: 'Poslovne zgrade · oko 800 m²',
     title: 'Tepisoni na katovima upravne zgrade',
+    detail: 'Strojno čišćenje oko 800 m² tepisona u upravnoj zgradi.',
   },
   {
     slug: 'dubinsko-ciscenje-tepisona-poslovna-zgrada-istra',
@@ -42,6 +43,7 @@ const projects = [
     alt: 'Tepison u poslovnoj zgradi u Istri',
     category: 'Poslovne zgrade · Istra · oko 400 m²',
     title: 'Dubinsko čišćenje poslovne zgrade u Istri',
+    detail: 'Obrada približno 400 m² tepisona u poslovnoj zgradi.',
   },
   {
     slug: 'tepisoni-hotelski-hodnici',
@@ -49,6 +51,7 @@ const projects = [
     alt: 'Tepison u hotelskom objektu',
     category: 'Hoteli · sobe i hodnici',
     title: 'Pranje tepisona u hotelskim sobama i hodnicima',
+    detail: 'Čišćenje ugrađenog tepisona u sobama i zajedničkim prolazima.',
   },
 ];
 const [featured, ...moreProjects] = projects;
@@ -145,6 +148,7 @@ const service = {
                   <div>
                     <p class="project-meta">{project.category}</p>
                     <h3>{project.title}</h3>
+                    <p class="project-detail">{project.detail}</p>
                   </div>
                 </a>
               </article>

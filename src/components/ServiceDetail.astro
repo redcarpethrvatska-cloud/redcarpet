@@ -1,0 +1,123 @@
+---
+import { serviceDetails } from '../data/serviceDetails.js';
+
+interface Props {
+  slug: keyof typeof serviceDetails;
+}
+
+const { slug } = Astro.props;
+const service = serviceDetails[slug];
+const projects = 'projects' in service ? service.projects : [];
+const reference = 'reference' in service ? service.reference : undefined;
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.description,
+  url: new URL(Astro.url.pathname, 'https://redcarpet.hr').href,
+  areaServed: { '@type': 'Country', name: 'Hrvatska' },
+  provider: { '@type': 'LocalBusiness', name: 'Red Carpet', url: 'https://redcarpet.hr/', telephone: '+385913393333' },
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+<main id="glavni-sadrzaj">
+  <section class="section section--light">
+    <div class="container detail-intro">
+      <a href="/#usluge">← Sve usluge</a>
+      <h1>{service.title}</h1>
+      <p>{service.intro}</p>
+      <a class="btn btn-primary" href="/#kontakt">Zatražite ponudu</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><h2>Što obuhvaća usluga</h2></div>
+      <div class="detail-grid">
+        {service.scope.map(([heading, description]) => (
+          <article class="detail-tile">
+            <h3>{heading}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {(projects.length > 0 || reference) && (
+    <section class="section section--light">
+      <div class="container">
+        <div class="section-heading"><h2>Izvedeni radovi</h2></div>
+        {projects.length > 0 && (
+          <div class="detail-grid">
+            {projects.map(([project, filename, alt, label, width, height]) => (
+              <article class="detail-project">
+                <a href={`/izvedeni-radovi/${project}/`}>
+                  <img src={`/media/izvedeni-radovi/${project}/${filename}`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+                  <h3>{label}</h3>
+                </a>
+              </article>
+            ))}
+          </div>
+        )}
+        {reference && (
+          <article class="detail-copy">
+            <h3><a href={reference.href}>{reference.title}</a></h3>
+            <p>{reference.description}</p>
+          </article>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container detail-info">
+      <div class="detail-copy">
+        <h2>Kako organiziramo radove</h2>
+        <p>{service.process}</p>
+        <h2>Kako se određuje cijena</h2>
+        <p>{service.pricing}</p>
+        <a class="btn btn-primary" href="/#kontakt">Zatražite ponudu</a>
+      </div>
+      <div class="detail-copy">
+        <h2>Česta pitanja</h2>
+        {service.faq.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="section section--light" aria-labelledby="povezane-usluge">
+    <div class="container detail-copy">
+      <h2 id="povezane-usluge">Povezane usluge</h2>
+      <ul>{service.related.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </div>
+  </nav>
+</main>
+
+<style>
+  .detail-intro, .detail-copy { display: grid; justify-items: start; gap: 1.15rem; }
+  .detail-intro h1, .detail-intro p { max-width: 46rem; }
+  .detail-intro p { font-size: 1.125rem; }
+  .detail-grid, .detail-info { display: grid; gap: 1.5rem; }
+  .detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .detail-info { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 2rem; }
+  .detail-tile, .detail-project { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .detail-tile { padding: 1.5rem; border-top: 4px solid var(--red); }
+  .detail-tile p { margin-top: .75rem; }
+  .detail-project a { display: block; color: var(--black); text-decoration: none; }
+  .detail-project a:hover h3, .detail-project a:focus-visible h3 { text-decoration: underline; }
+  .detail-project img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .detail-project h3 { padding: 1.2rem; }
+  .detail-copy details { width: 100%; border-bottom: 1px solid var(--border); padding-bottom: .85rem; }
+  .detail-copy summary { cursor: pointer; font-weight: 700; }
+  .detail-copy details p { margin-top: .75rem; }
+  .detail-copy li + li { margin-top: .4rem; }
+  @media (max-width: 760px) {
+    .detail-grid, .detail-info { grid-template-columns: 1fr; }
+  }
+</style>
