@@ -77,8 +77,8 @@ const advice = [
   'ugovorno-ciscenje-tepisona-poslovne-zgrade',
 ].map(slug => advicePosts.find(post => post.slug === slug)!);
 
-const title = 'Dubinsko čišćenje i pranje tepisona za tvrtke | Red Carpet';
-const description = 'Dubinsko čišćenje i pranje tepisona u hotelima, uredima i poslovnim objektima. Zagreb i cijela Hrvatska. Zatražite ponudu za veće površine.';
+const title = 'Dubinsko čišćenje tepisona za hotele i urede | Red Carpet';
+const description = 'Dubinsko čišćenje i pranje tepisona za hotele, urede i poslovne objekte u Zagrebu i diljem Hrvatske. Zatražite ponudu za veće površine.';
 const service = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -101,10 +101,10 @@ const service = {
           <div class="hero-copy">
             <p class="hero-kicker">B2B USLUGE <span aria-hidden="true">|</span> CIJELA HRVATSKA</p>
             <h1 id="rc-title">Dubinsko čišćenje <span>i pranje tepisona</span></h1>
-            <p class="hero-intro">Profesionalno čišćenje tepisona u hotelima, uredima i poslovnim objektima. Organizirano izvođenje radova za veće kvadrature i zahtjevne poslovne objekte.</p>
+            <p class="hero-intro">Dubinski čistimo ugrađene tepisone u hotelima, uredima i poslovnim objektima. Za veće površine radimo u Zagrebu i diljem Hrvatske, uz termin prilagođen radu objekta.</p>
             <div class="actions">
               <a class="landing-button primary" href={phone} aria-label="Nazovite nas na +385 91 339 3333"><Icon name="phone" /> Nazovite nas</a>
-              <a class="landing-button secondary" href="#poslovni-upit">Zatražite ponudu</a>
+              <a class="landing-button secondary" href="#poslovni-upit">Zatražite B2B ponudu</a>
             </div>
             <p class="hero-phone"><a href={phone}>+385 91 339 3333</a></p>
             <ul class="regions" aria-label="Područja rada">
@@ -131,7 +131,7 @@ const service = {
           </div>
           <article class="feature">
             <a href={'/izvedeni-radovi/' + featured.slug + '/'}>
-              <div class="project-photo feature-photo"><Photo slotName={featured.photo} alt={featured.alt} sizes="(max-width: 720px) 94vw, (max-width: 1060px) 52vw, 710px" /></div>
+              <div class="project-photo feature-photo"><Photo slotName={featured.photo} alt={featured.alt} widths={[480, 720, 960]} sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1440px) 50vw, 710px" /></div>
               <p class="project-meta">{featured.category}</p>
               <h3>{featured.title}</h3>
             </a>
@@ -259,13 +259,23 @@ const service = {
 </Layout>
 
 <script>
+  import { measurementConsentKey } from '../utils/measurement-consent';
+
   const inquiry = document.querySelector<HTMLDetailsElement>('#poslovni-upit');
   if (inquiry) {
     const openFromHash = () => {
       if (location.hash === '#' + inquiry.id) inquiry.open = true;
     };
     document.querySelectorAll<HTMLAnchorElement>('main a[href="#poslovni-upit"]').forEach(link => {
-      link.addEventListener('click', () => { inquiry.open = true; });
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        inquiry.open = true;
+        inquiry.scrollIntoView({ behavior: 'instant' });
+        inquiry.querySelector('summary')?.focus({ preventScroll: true });
+      });
     });
     window.addEventListener('hashchange', openFromHash);
     openFromHash();
@@ -286,7 +296,7 @@ const service = {
   document.querySelectorAll<HTMLAnchorElement>('a[href="tel:+385913393333"]').forEach(link => {
     link.addEventListener('click', () => {
       try {
-        if (localStorage.getItem('redcarpet_measurement_consent_v3') === 'yes') {
+        if (localStorage.getItem(measurementConsentKey) === 'yes') {
           tracking.gtag?.('event', 'click_to_call', { page_type: 'b2b_carpet_cleaning' });
         }
       } catch {
