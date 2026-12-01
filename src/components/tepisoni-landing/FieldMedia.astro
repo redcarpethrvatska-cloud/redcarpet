@@ -17,9 +17,13 @@ const videos = [1, 2].map(number => {
   };
 });
 
-const comparisonAvailable = ['before-photo', 'after-photo'].every(name =>
-  ['', '-480', '-960'].some(suffix => mediaExists(folder + name + suffix + '.webp')),
-);
+const hasComparisonPhoto = (name: string) =>
+  ['', '-480', '-960'].some(suffix => mediaExists(folder + name + suffix + '.webp'));
+const afterSlot = !hasComparisonPhoto('after-photo') && hasComparisonPhoto('after-photo-illustration')
+  ? 'after-photo-illustration'
+  : 'after-photo';
+const comparisonAvailable = hasComparisonPhoto('before-photo') && hasComparisonPhoto(afterSlot);
+const afterIsIllustration = comparisonAvailable && afterSlot === 'after-photo-illustration';
 const availablePosters = ['01', '02'].map(index => ['', '-480', '-720'].some(suffix =>
   mediaExists(folder + 'video-poster-' + index + suffix + '.webp')));
 ---
@@ -44,10 +48,10 @@ const availablePosters = ['01', '02'].map(index => ['', '-480', '-720'].some(suf
   <div class="comparison" data-comparison>
     {comparisonAvailable ? (
       <>
-        <div class="comparison-after"><Photo slotName="after-photo" alt="Ista površina tepisona nakon čišćenja" sizes="(max-width: 720px) 94vw, 570px" /></div>
+        <div class="comparison-after"><Photo slotName={afterSlot} alt={afterIsIllustration ? "Digitalna ilustracija istog tepisona nakon uklanjanja mrlje" : "Ista površina tepisona nakon čišćenja"} sizes="(max-width: 720px) 94vw, 570px" /></div>
         <div class="comparison-before"><Photo slotName="before-photo" alt="Površina tepisona prije čišćenja" sizes="(max-width: 720px) 94vw, 570px" /></div>
         <span class="comparison-divider" aria-hidden="true"></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Udio slike prije čišćenja" />
+        <input type="range" min="0" max="100" value="50" aria-label="Udio slike prije čišćenja" aria-describedby={afterIsIllustration ? "rc-comparison-note" : undefined} />
       </>
     ) : (
       <div class="comparison-empty" aria-hidden="true">
@@ -56,8 +60,11 @@ const availablePosters = ['01', '02'].map(index => ['', '-480', '-720'].some(suf
       </div>
     )}
     <span class="comparison-label comparison-label-before">Prije</span>
-    <span class="comparison-label comparison-label-after">Poslije</span>
+    <span class="comparison-label comparison-label-after">{afterIsIllustration ? "Poslije · ilustracija" : "Poslije"}</span>
   </div>
+  {afterIsIllustration && (
+    <p id="rc-comparison-note" class="comparison-note">Prikaz „Poslije” digitalna je ilustracija uklonjene mrlje.</p>
+  )}
 </section>
 <script>
   document.querySelectorAll<HTMLButtonElement>('.video button[data-video]').forEach(button => {
@@ -141,5 +148,6 @@ const availablePosters = ['01', '02'].map(index => ['', '-480', '-720'].some(suf
   .comparison-label { position: absolute; top: .65rem; background: #17171a; color: #fff; padding: .2rem .55rem; font-size: .8rem; pointer-events: none; }
   .comparison-label-before { left: .65rem; }
   .comparison-label-after { right: .65rem; }
+  .comparison-note { margin-top: .5rem; color: #55555d; font-size: .85rem; line-height: 1.4; }
   @media (max-width: 480px) { .comparison { aspect-ratio: 1.75; } }
 </style>
