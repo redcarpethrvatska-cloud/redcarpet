@@ -70,7 +70,7 @@ const socialLinks = [
 			</ul>
 		</div>
 
-		<form class="contact__form" id="contact-form" novalidate>
+		<form class="contact__form" id="contact-form" tabindex="-1" novalidate>
 			<div class="form-row">
 				<label for="fullName">Ime i prezime <span aria-hidden="true">*</span></label>
 				<input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="120" required />
@@ -148,6 +148,14 @@ const socialLinks = [
 {turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <style>
+	:global(html:has(#contact-form:target)) {
+		scroll-behavior: auto;
+	}
+
+	.contact__form:target {
+		scroll-margin-top: 1rem;
+	}
+
 	.contact__grid {
 		display: grid;
 		grid-template-columns: 0.85fr 1.15fr;
@@ -329,6 +337,8 @@ const socialLinks = [
 </style>
 
 <script>
+	import { measurementConsentKey } from '../utils/measurement-consent';
+
 	const form = document.getElementById('contact-form');
 	const status = document.getElementById('contact-status');
 
@@ -413,6 +423,8 @@ const socialLinks = [
           return;
         }
         const submit = form.querySelector('button[type="submit"]');
+        if (submit.disabled) return;
+        const website = document.getElementById('website').value;
         submit.disabled = true;
         status.textContent = 'Šaljemo upit...';
         try {
@@ -422,7 +434,7 @@ const socialLinks = [
             body: JSON.stringify({
               fullName: fullName.value.trim(), company, city, phone: phone.value.trim(),
               email: email.value.trim(), message, objectType, area, preferredDate, gdpr: gdpr.checked,
-              website: document.getElementById('website').value,
+              website,
               turnstileToken: token
             })
           });
@@ -431,7 +443,7 @@ const socialLinks = [
           status.textContent = 'Upit je uspješno poslan.';
           // Tracking must never interfere with a successfully delivered inquiry.
           try {
-            if (typeof window.gtag === 'function' && localStorage.getItem('redcarpet_measurement_consent_v2') === 'yes') {
+            if (!website.trim() && typeof window.gtag === 'function' && localStorage.getItem(measurementConsentKey) === 'yes') {
               window.gtag('event', 'generate_lead', { lead_type: 'b2b_inquiry' });
               window.gtag('event', 'conversion', { send_to: 'AW-16646811418/VIYACJ35-aQdEJre6IE-' });
             }

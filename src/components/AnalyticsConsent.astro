@@ -25,10 +25,11 @@
 @media(max-width:600px){.consent-panel{left:12px;bottom:12px;width:calc(100vw - 24px);padding:21px;border-radius:13px}}
 </style>
 <script>
+import { measurementConsentKey } from '../utils/measurement-consent';
+
 const panel=document.getElementById('consent-panel');
-const choiceKey='redcarpet_measurement_consent_v3';
-const stored=()=>{try{return localStorage.getItem(choiceKey)}catch{return null}};
-const save=(v)=>{try{localStorage.setItem(choiceKey,v)}catch{}};
+const stored=()=>{try{return localStorage.getItem(measurementConsentKey)}catch{return null}};
+const save=(v)=>{try{localStorage.setItem(measurementConsentKey,v)}catch{}};
 const enable=()=>{
  if(!document.getElementById('redcarpet-metricool')){
   const metricool=document.createElement('script');
