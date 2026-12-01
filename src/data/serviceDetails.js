@@ -17,6 +17,7 @@ export const serviceDetails = {
       ['Možemo li ugovoriti i impregnaciju namještaja?', 'Da, za prikladne presvlake možemo dogovoriti zasebnu zaštitnu obradu nakon što se očišćeni tekstil u potpunosti osuši.'],
     ],
     projects: [
+      ['ciscenje-i-impregnacija-stolica-hotelsko-predvorje', 'hotelsko-predvorje-stolice-i-oprema.webp', 'Tapecirane stolice i oprema Red Carpeta u hotelskom predvorju', 'Hotelsko predvorje · dubinsko čišćenje i impregnacija stolica', 1280, 960],
       ['stolice-hotelski-restoran', 'stolice-hotelski-restoran-01.webp', 'Dvije tapecirane restoranske stolice jedna uz drugu', 'Hotelski restoran · oko 300 stolica i 30 m separea', 1200, 1600],
       ['kemijsko-ciscenje-tapeciranog-namjestaja-konferencijska-sala-opatija', '20250315_144219-web.webp', 'Čišćenje fotelja i tapeciranog namještaja u konferencijskoj sali', 'Konferencijska sala u Opatiji · stolice i tapecirani namještaj', 897, 1920],
       ['impregnacija-550-stolica-konferencijska-dvorana', 'opatija-konferencijska-dvorana-stolice.webp', 'Redovi crvenih tapeciranih sjedala u konferencijskoj dvorani Grand Hotela Adriatic', 'Grand Hotel Adriatic, Opatija · dubinsko čišćenje i impregnacija stolica', 1536, 717],
@@ -67,6 +68,7 @@ export const serviceDetails = {
       ['Koliko traje učinak zaštite?', 'Trajnost ovisi o intenzitetu uporabe, održavanju i vrsti presvlake. Potrebu za ponovnim tretmanom procjenjujemo prema stanju tekstila.'],
     ],
     projects: [
+      ['ciscenje-i-impregnacija-stolica-hotelsko-predvorje', 'hotelsko-predvorje-stolice-i-oprema.webp', 'Tapecirane stolice i oprema Red Carpeta u hotelskom predvorju', 'Hotelsko predvorje · dubinsko čišćenje i impregnacija stolica', 1280, 960],
       ['impregnacija-550-stolica-konferencijska-dvorana', 'opatija-konferencijska-dvorana-stolice.webp', 'Crvena tapecirana sjedala u konferencijskoj dvorani Grand Hotela Adriatic', 'Grand Hotel Adriatic, Opatija · impregnacija 550 stolica', 1536, 717],
     ],
     related: [

@@ -1,4 +1,12 @@
 export const projectSeo = {
+  'ciscenje-i-impregnacija-stolica-hotelsko-predvorje': {
+    seoTitle: 'Čišćenje i impregnacija stolica u hotelu | Red Carpet',
+    metaDescription: 'Dubinsko čišćenje i zaštitna impregnacija tapeciranih stolica u hotelskom predvorju. Pogledajte tri fotografije izvedenih radova.',
+    h1: 'Dubinsko čišćenje i impregnacija stolica u hotelskom predvorju',
+    intro: 'Red Carpet dubinski je očistio tapecirane stolice u hotelskom predvorju i zaštitno impregnirao njihove tekstilne presvlake. Fotografije prikazuju stolice u prostoru za goste i opremu korištenu za čišćenje.',
+    scope: 'Radovi su obuhvatili dubinsko čišćenje presvlaka i impregnaciju tekstila. Zaštitna obrada prikladne presvlake može usporiti upijanje određenih tekućina i olakšati redovito održavanje stolica u prostoru koji gosti svakodnevno koriste.',
+    planning: 'Za ponudu pošaljite broj stolica, fotografije presvlaka, lokaciju hotela i termine kada je moguće pristupiti prostoru. Pri dogovoru termina uzimamo u obzir vrijeme sušenja i raspored korištenja predvorja.',
+  },
   'dubinsko-ciscenje-tepisona-hotelska-konferencijska-dvorana-hodnici': {
     seoTitle: 'Dubinsko čišćenje 300 m² tepisona u hotelu | Red Carpet',
     metaDescription: 'Pogledajte dubinsko i kemijsko čišćenje 300 m² tepisona u hotelskoj konferencijskoj dvorani i hodnicima. Stvarne fotografije i video.',
