@@ -329,6 +329,8 @@ const socialLinks = [
 </style>
 
 <script>
+	import { measurementConsentKey } from '../utils/measurement-consent';
+
 	const form = document.getElementById('contact-form');
 	const status = document.getElementById('contact-status');
 
@@ -413,6 +415,8 @@ const socialLinks = [
           return;
         }
         const submit = form.querySelector('button[type="submit"]');
+        if (submit.disabled) return;
+        const website = document.getElementById('website').value;
         submit.disabled = true;
         status.textContent = 'Šaljemo upit...';
         try {
@@ -422,7 +426,7 @@ const socialLinks = [
             body: JSON.stringify({
               fullName: fullName.value.trim(), company, city, phone: phone.value.trim(),
               email: email.value.trim(), message, objectType, area, preferredDate, gdpr: gdpr.checked,
-              website: document.getElementById('website').value,
+              website,
               turnstileToken: token
             })
           });
@@ -431,7 +435,7 @@ const socialLinks = [
           status.textContent = 'Upit je uspješno poslan.';
           // Tracking must never interfere with a successfully delivered inquiry.
           try {
-            if (typeof window.gtag === 'function' && localStorage.getItem('redcarpet_measurement_consent_v2') === 'yes') {
+            if (!website.trim() && typeof window.gtag === 'function' && localStorage.getItem(measurementConsentKey) === 'yes') {
               window.gtag('event', 'generate_lead', { lead_type: 'b2b_inquiry' });
               window.gtag('event', 'conversion', { send_to: 'AW-16646811418/VIYACJ35-aQdEJre6IE-' });
             }
