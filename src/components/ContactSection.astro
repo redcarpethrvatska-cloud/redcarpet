@@ -1,4 +1,9 @@
 ---
+interface Props {
+  landingForm?: boolean;
+}
+
+const { landingForm = false } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 const socialLinks = [
 	{ name: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@REDCARPET-sp6kx' },
@@ -9,9 +14,9 @@ const socialLinks = [
 ];
 ---
 
-<section class="section contact" id="kontakt">
-	<div class="container contact__grid">
-		<div class="contact__info">
+<section class:list={["section contact", { "contact--landing": landingForm }]} id={landingForm ? undefined : "kontakt"} aria-label={landingForm ? "Obrazac za poslovni upit" : undefined}>
+	<div class:list={["contact__grid", { container: !landingForm }]}>
+		{!landingForm && <div class="contact__info">
 			<h2>Zatražite ponudu</h2>
 			<p>
 				Pošaljite nam osnovne informacije o objektu, lokaciji, približnoj kvadraturi ili broju
@@ -68,9 +73,9 @@ const socialLinks = [
 					))
 				}
 			</ul>
-		</div>
+		</div>}
 
-		<form class="contact__form" id="contact-form" novalidate>
+		<form class="contact__form" id="contact-form" data-landing-form={landingForm ? "" : undefined} novalidate>
 			<div class="form-row">
 				<label for="fullName">Ime i prezime <span aria-hidden="true">*</span></label>
 				<input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="120" required />
@@ -113,8 +118,8 @@ const socialLinks = [
                 </select>
               </div>
               <div>
-                <label for="area">Približna površina (m²) ili broj komada *</label>
-                <input id="area" name="area" type="text" maxlength="80" placeholder="npr. 400 m² ili 250 stolica" required />
+                <label for="area">{landingForm ? "Približna površina (m²) *" : "Približna površina (m²) ili broj komada *"}</label>
+                <input id="area" name="area" type="text" maxlength="80" placeholder={landingForm ? "npr. 400 m²" : "npr. 400 m² ili 250 stolica"} required />
               </div>
             </div>
             <div class="form-row">
@@ -145,9 +150,11 @@ const socialLinks = [
 		</form>
 	</div>
 </section>
-{turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+{turnstileSiteKey && !landingForm && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <style>
+	.contact--landing { padding: .8rem 0 0; background: transparent; }
+	.contact--landing .contact__grid { display: block; color: var(--black); }
 	.contact__grid {
 		display: grid;
 		grid-template-columns: 0.85fr 1.15fr;
@@ -333,6 +340,23 @@ const socialLinks = [
 	const status = document.getElementById('contact-status');
 
 	if (form && status) {
+        const landingForm = form.hasAttribute('data-landing-form');
+        const consentKey = landingForm ? 'redcarpet_measurement_consent_v3' : 'redcarpet_measurement_consent_v2';
+        const submit = form.querySelector('button[type="submit"]');
+        const disclosure = landingForm ? form.closest('details') : null;
+
+        if (disclosure && form.querySelector('.cf-turnstile')) {
+          const loadTurnstile = () => {
+            if (!disclosure.open) return;
+            const script = document.createElement('script');
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+            script.async = true;
+            document.head.append(script);
+            disclosure.removeEventListener('toggle', loadTurnstile);
+          };
+          disclosure.addEventListener('toggle', loadTurnstile);
+          loadTurnstile();
+        }
 		const fullName = document.getElementById('fullName');
 		const phone = document.getElementById('phone');
 		const email = document.getElementById('email');
@@ -355,6 +379,7 @@ const socialLinks = [
 
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
+            if (landingForm && submit.disabled) return;
 			status.textContent = '';
 			status.removeAttribute('data-state');
 
@@ -412,7 +437,6 @@ const socialLinks = [
           status.setAttribute('data-state', 'error');
           return;
         }
-        const submit = form.querySelector('button[type="submit"]');
         submit.disabled = true;
         status.textContent = 'Šaljemo upit...';
         try {
@@ -431,7 +455,7 @@ const socialLinks = [
           status.textContent = 'Upit je uspješno poslan.';
           // Tracking must never interfere with a successfully delivered inquiry.
           try {
-            if (typeof window.gtag === 'function' && localStorage.getItem('redcarpet_measurement_consent_v2') === 'yes') {
+            if (typeof window.gtag === 'function' && localStorage.getItem(consentKey) === 'yes') {
               window.gtag('event', 'generate_lead', { lead_type: 'b2b_inquiry' });
               window.gtag('event', 'conversion', { send_to: 'AW-16646811418/VIYACJ35-aQdEJre6IE-' });
             }

@@ -3,42 +3,299 @@ import Layout from '../layouts/Layout.astro';
 import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Icon from '../components/tepisoni-landing/Icon.astro';
+import Photo from '../components/tepisoni-landing/Photo.astro';
+import FieldMedia from '../components/tepisoni-landing/FieldMedia.astro';
+import { advicePosts } from '../data/advicePosts.js';
+
+const phone = 'tel:+385913393333';
+const email = 'mailto:redcarpet.hrvatska@gmail.com?subject=Upit%20za%20dubinsko%20%C4%8Di%C5%A1%C4%87enje%20tepisona';
+const zagreb = '/dubinsko-ciscenje-tepisona-zagreb/';
+
+const audiences = [
+  { icon: 'hotel', title: 'Hoteli i resorti', detail: 'Sobe, hodnici i konferencijske dvorane' },
+  { icon: 'office', title: 'Poslovne zgrade i uredi', detail: 'Uredi, recepcije i prostori za sastanke' },
+  { icon: 'area', title: 'Veliki objekti', detail: 'Ustanove i velike tekstilne površine' },
+  { icon: 'equipment', title: 'Profesionalna oprema', detail: 'Strojno čišćenje prema vrsti obloge' },
+] as const;
+
+const projects = [
+  {
+    slug: 'dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb',
+    photo: 'project-photo-01',
+    alt: 'Tepison u konferencijskoj dvorani hotela u Zagrebu',
+    category: 'Hoteli · Zagreb · oko 500 m²',
+    title: 'Dubinsko čišćenje tepisona u hotelskim konferencijskim dvoranama',
+    detail: 'Čišćenje tepisona u dvjema konferencijskim dvoranama i pripadajućim hodnicima hotela u Zagrebu.',
+  },
+  {
+    slug: 'ciscenje-800-m2-tepisona-upravna-zgrada',
+    photo: 'project-photo-02',
+    alt: 'Tepison u upravnoj zgradi hotelskog lanca',
+    category: 'Poslovne zgrade · oko 800 m²',
+    title: 'Tepisoni na katovima upravne zgrade',
+  },
+  {
+    slug: 'dubinsko-ciscenje-tepisona-poslovna-zgrada-istra',
+    photo: 'project-photo-03',
+    alt: 'Tepison u poslovnoj zgradi u Istri',
+    category: 'Poslovne zgrade · Istra · oko 400 m²',
+    title: 'Dubinsko čišćenje poslovne zgrade u Istri',
+  },
+  {
+    slug: 'tepisoni-hotelski-hodnici',
+    photo: 'project-photo-04',
+    alt: 'Tepison u hotelskom objektu',
+    category: 'Hoteli · sobe i hodnici',
+    title: 'Pranje tepisona u hotelskim sobama i hodnicima',
+  },
+];
+const [featured, ...moreProjects] = projects;
+
+const reasons = [
+  { icon: 'people', title: 'Isključivo B2B', detail: 'Usluga za hotele, tvrtke i ustanove' },
+  { icon: 'check', title: 'Iskustvo i pouzdanost', detail: 'Dokumentirani radovi u aktivnim objektima' },
+  { icon: 'area', title: 'Velike kvadrature', detail: 'Po potrebi radimo po katovima ili zonama' },
+  { icon: 'equipment', title: 'Profesionalna oprema', detail: 'Postupak prilagođen stanju i vrsti tepisona' },
+  { icon: 'clock', title: 'Fleksibilni termini', detail: 'Izvedba prema dogovoru s objektom' },
+] as const;
+
+const faq = [
+  ['Radite li na području Zagreba?', 'Da. Radimo u Zagrebu i okolici te za veće poslovne projekte organiziramo dolazak diljem Hrvatske.'],
+  ['Možete li raditi izvan radnog vremena?', 'Da. Ovisno o opsegu i raspoloživosti, možemo dogovoriti večernje termine, rad vikendom ili etapnu izvedbu.'],
+  ['Koliko traje sušenje tepisona?', 'Vrijeme sušenja ovisi o vrsti obloge, postupku, ventilaciji i temperaturi. Očekivano vrijeme za ponovno korištenje prostora dogovaramo pri planiranju radova.'],
+  ['Možete li ukloniti sve mrlje?', 'Potpuno uklanjanje mrlja ne možemo jamčiti. Rezultat ovisi o vrsti i starosti mrlje, vlaknima i tome je li se promijenila boja ili struktura materijala.'],
+  ['Za koje je prostore usluga namijenjena?', 'Za hotele, resorte, urede, poslovne zgrade, konferencijske dvorane, ustanove i druge poslovne objekte s ugrađenim tepisonima.'],
+  ['Kako se određuje cijena?', 'Individualnu ponudu pripremamo prema kvadraturi, stanju tepisona, lokaciji, pristupu prostoru i organizaciji izvođenja.'],
+  ['Je li dubinsko čišćenje tepisona isto što i kemijsko čišćenje?', 'U praksi se izrazi često koriste za istu uslugu, a konkretna metoda može se razlikovati. Postupak biramo prema materijalu i stanju tepisona.'],
+];
+
+const advice = [
+  'dubinsko-ciscenje-hotelskih-tepisona-prije-sezone',
+  'koliko-cesto-profesionalno-cistiti-tepisone',
+  'ugovorno-ciscenje-tepisona-poslovne-zgrade',
+].map(slug => advicePosts.find(post => post.slug === slug)!);
+
+const title = 'Dubinsko čišćenje i pranje tepisona za tvrtke | Red Carpet';
+const description = 'Dubinsko čišćenje i pranje tepisona u hotelima, uredima i poslovnim objektima. Zagreb i cijela Hrvatska. Zatražite ponudu za veće površine.';
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Dubinsko čišćenje i pranje tepisona',
+  serviceType: 'Profesionalno dubinsko čišćenje tepisona za poslovne objekte',
+  description,
+  url: 'https://redcarpet.hr/dubinsko-ciscenje-tepisona/',
+  provider: { '@type': 'LocalBusiness', name: 'Red Carpet', url: 'https://redcarpet.hr/', telephone: '+385913393333' },
+  areaServed: [{ '@type': 'Country', name: 'Hrvatska' }, { '@type': 'City', name: 'Zagreb' }],
+  audience: { '@type': 'BusinessAudience', audienceType: 'Hoteli, resorti, uredi, ustanove i poslovni objekti' },
+};
 ---
-<Layout title="Dubinsko čišćenje tepisona za hotele i tvrtke | Red Carpet" description="Profesionalno dubinsko čišćenje tepisona (tapisona) i velikih tekstilnih podnih površina u hotelima, uredima i ustanovama diljem Hrvatske. B2B ponude.">
- <TopBar /><Header />
- <main id="glavni-sadrzaj">
-  <section class="section section--light"><div class="container intro">
-   <span class="eyebrow">Red Carpet · profesionalno B2B čišćenje</span>
-   <h1>Dubinsko čišćenje tepisona za velike poslovne i hotelske površine</h1>
-   <p>Red Carpet izvodi profesionalno dubinsko čišćenje tepisona u hotelima, resortima, poslovnim zgradama, konferencijskim dvoranama i ustanovama diljem Hrvatske. Specijalizirani smo za veće kvadrature i radove koji zahtijevaju organizaciju prema rasporedu objekta.</p>
-   <a class="btn btn-primary" href="mailto:redcarpet.hrvatska@gmail.com?subject=Ponuda%20-%20dubinsko%20ciscenje%20tepisona">Zatražite B2B ponudu</a>
-  </div></section>
-  <section class="section"><div class="container content">\n   <figure class="service-figure"><img src="/images/pranje-tepisona-hotelska-soba-red-carpet.jpg" alt="Profesionalno dubinsko čišćenje tepisona u hotelskom prostoru" width="1200" height="900" loading="lazy"/><figcaption>Dubinsko čišćenje tepisona u većim poslovnim i hotelskim prostorima</figcaption></figure>
-   <h2>Profesionalno pranje tepisona i tapisona</h2>
-   <p>Za istu uslugu korisnici često traže izraze <strong>pranje tepisona</strong>, <strong>dubinsko čišćenje tapisona</strong> ili <strong>kemijsko čišćenje tepisona</strong>. Naš rad temelji se na odabiru odgovarajućeg postupka prema vrsti podne obloge i stanju površine, uključujući profesionalno ekstrakcijsko čišćenje kada je prikladno.</p>
-   <p>Naziv „kemijsko čišćenje” u svakodnevnom se govoru koristi za različite metode. Zato prije svakog većeg projekta procjenjujemo materijal, zaprljanost i uvjete korištenja, umjesto da unaprijed obećavamo istu metodu za sve tepisone.</p>
-   <p>Za hotele, urede i konferencijske prostore u Zagrebu pogledajte našu posebnu stranicu: <a href="/dubinsko-ciscenje-tepisona-zagreb/">dubinsko čišćenje tepisona Zagreb</a>.</p>
-   <h2>Gdje čistimo tepisone?</h2>
-   <div class="tiles"><article><h3>Hoteli i resorti</h3><p>Hotelske sobe, hodnici, zajednički prostori i konferencijske dvorane.</p></article><article><h3>Poslovne zgrade i uredi</h3><p>Uredski tepisoni, prostori za sastanke, recepcije i prometne zone.</p></article><article><h3>Ustanove i veći objekti</h3><p>Dugoročno održavanje površina uz unaprijed dogovorenu organizaciju radova.</p></article></div>
-   <h2>Kako dogovaramo čišćenje?</h2>
-   <ol><li><strong>Procjena:</strong> lokacija, okvirna kvadratura, vrsta podne obloge i opseg zaprljanja.</li><li><strong>Plan izvođenja:</strong> dogovor pristupa, radnog termina i mogućnosti etapnog čišćenja.</li><li><strong>Dubinsko čišćenje:</strong> primjena odgovarajuće opreme i postupka uz procjenu mogućnosti sušenja.</li><li><strong>Održavanje:</strong> po potrebi dogovaramo periodično čišćenje većih poslovnih površina.</li></ol>
-   <h2>Kolika je cijena dubinskog čišćenja tepisona?</h2>
-   <p>Cijena se određuje prema površini u m², dostupnosti prostora, stanju podne obloge, lokaciji i organizaciji radova. Za veće objekte izrađujemo individualnu ponudu. Ne nudimo pojedinačno pranje nekoliko privatnih tepiha ni dolaske u privatna kućanstva.</p>
-   <h2>Stvarni primjeri dubinskog čišćenja tepisona</h2>
-   <p>Pregledajte dokumentirane izvedbe na većim površinama. Svaka referenca prikazuje vrstu objekta i stvarni opseg radova kako biste mogli usporediti zahtjeve svojeg objekta.</p>
-   <ul>
-    <li><a href="/izvedeni-radovi/ciscenje-800-m2-tepisona-upravna-zgrada/">Upravna zgrada – približno 800 m² tepisona</a></li>
-    <li><a href="/izvedeni-radovi/dubinsko-ciscenje-tepisona-poslovna-zgrada-istra/">Poslovna zgrada u Istri – približno 400 m²</a></li>
-    <li><a href="/izvedeni-radovi/dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb/">Hotel Zagreb – približno 500 m² tepisona u dvoranama i hodnicima</a></li>
-    <li><a href="/izvedeni-radovi/tepisoni-hotelski-hodnici/">Hotelske sobe i hodnici – izvedeni projekt</a></li>
-   </ul>
-   <p><a href="/izvedeni-radovi/">Svi izvedeni radovi Red Carpeta</a></p>
-   <h2>Česta pitanja</h2>
-   <h3>Je li dubinsko čišćenje tepisona isto što i kemijsko čišćenje?</h3><p>Ti se izrazi često koriste kao sinonimi u pretragama, ali tehnički nisu uvijek ista metoda. Postupak odabiremo prema vrsti i stanju površine.</p>
-   <h3>Možete li čistiti tepisone izvan radnog vremena?</h3><p>Termine je moguće dogovoriti i izvan uobičajenog radnog vremena, prema opsegu projekta i raspoloživosti.</p>
-   <h3>Radite li diljem Hrvatske?</h3><p>Da, za veće B2B projekte možemo organizirati rad na području Hrvatske, uz dogovor prema lokaciji i opsegu.</p>
-  </div></section>
-  <section class="section section--light"><div class="container content"><h2>Zatražite ponudu za čišćenje tepisona</h2><p>Pošaljite lokaciju, okvirnu kvadraturu, vrstu objekta i željeni termin. Možete priložiti i fotografije površina.</p><a class="btn btn-primary" href="mailto:redcarpet.hrvatska@gmail.com?subject=Upit%20za%20dubinsko%20ciscenje%20tepisona">Pošaljite upit</a></div></section>
- </main><Footer />
+<Layout title={title} description={description} ogImage="/media/tepisoni-landing/project-photo-01-960.webp">
+  <TopBar />
+  <Header />
+  <main id="glavni-sadrzaj" class="landing">
+    <div>
+      <section class="landing-hero" aria-labelledby="rc-title">
+        <div class="landing-wrap hero-inner">
+          <div class="hero-copy">
+            <p class="hero-kicker">B2B USLUGE <span aria-hidden="true">|</span> CIJELA HRVATSKA</p>
+            <h1 id="rc-title">Dubinsko čišćenje <span>i pranje tepisona</span></h1>
+            <p class="hero-intro">Profesionalno čišćenje tepisona u hotelima, uredima i poslovnim objektima. Organizirano izvođenje radova za veće kvadrature i zahtjevne poslovne objekte.</p>
+            <div class="actions">
+              <a class="landing-button primary" href={phone} aria-label="Nazovite nas na +385 91 339 3333"><Icon name="phone" /> Nazovite nas</a>
+              <a class="landing-button secondary" href="#poslovni-upit">Zatražite ponudu</a>
+            </div>
+            <p class="hero-phone"><a href={phone}>+385 91 339 3333</a></p>
+            <ul class="regions" aria-label="Područja rada">
+              <li><a href={zagreb}>Zagreb</a></li><li>Istra</li><li>Kvarner</li><li>Dalmacija</li><li>Cijela Hrvatska</li>
+            </ul>
+          </div>
+          <div class="hero-photo">
+            <Photo slotName="hero-photo" widths={[768, 1280, 1920]} ratio={3 / 2} sizes="(max-width: 720px) 100vw, 55vw" eager />
+          </div>
+        </div>
+      </section>
+
+      <div class="audience-band">
+        <ul class="landing-wrap icon-list audience-list" aria-label="Objekti i način rada">
+          {audiences.map(({ icon, title, detail }) => <li><Icon name={icon} /><div><strong>{title}</strong><p>{detail}</p></div></li>)}
+        </ul>
+      </div>
+
+      <div class="landing-wrap portal">
+        <section aria-labelledby="rc-projects">
+          <div class="rubric">
+            <h2 id="rc-projects">Izvedeni radovi</h2>
+            <a href="/izvedeni-radovi/">Pogledajte sve radove</a>
+          </div>
+          <article class="feature">
+            <a href={'/izvedeni-radovi/' + featured.slug + '/'}>
+              <div class="project-photo feature-photo"><Photo slotName={featured.photo} alt={featured.alt} sizes="(max-width: 720px) 94vw, (max-width: 1060px) 52vw, 710px" /></div>
+              <p class="project-meta">{featured.category}</p>
+              <h3>{featured.title}</h3>
+            </a>
+            <p class="project-detail">{featured.detail}</p>
+          </article>
+          <div class="small-projects">
+            {moreProjects.map(project => (
+              <article>
+                <a href={'/izvedeni-radovi/' + project.slug + '/'}>
+                  <div class="project-photo"><Photo slotName={project.photo} alt={project.alt} sizes="(max-width: 520px) 32vw, (max-width: 720px) 31vw, 225px" /></div>
+                  <div>
+                    <p class="project-meta">{project.category}</p>
+                    <h3>{project.title}</h3>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="rc-video">
+          <div class="rubric"><h2 id="rc-video">Video <span>·</span> Red Carpet na terenu</h2></div>
+          <FieldMedia />
+        </section>
+      </div>
+
+      <section class="reasons-band" aria-labelledby="rc-reasons">
+        <div class="landing-wrap">
+          <div class="rubric"><h2 id="rc-reasons">Zašto Red Carpet?</h2></div>
+          <ul class="icon-list reasons-list">
+            {reasons.map(({ icon, title, detail }) => <li><Icon name={icon} /><div><strong>{title}</strong><p>{detail}</p></div></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="landing-wrap service" aria-labelledby="rc-service">
+        <div class="rubric"><h2 id="rc-service">Profesionalno pranje tepisona i tapisona</h2></div>
+        <div class="service-columns">
+          <div class="service-copy">
+            <h3>Dubinsko i kemijsko čišćenje tepisona</h3>
+            <p>Tepison u hotelskim sobama, hodnicima, konferencijskim dvoranama i uredima čistimo prema vrsti podne obloge, stanju vlakana i uvjetima korištenja.</p>
+            <p>Naziv „kemijsko čišćenje” u praksi pokriva različite postupke. Za strojno pranje odabiremo metodu nakon procjene obloge. Kad materijal to dopušta, primjenjujemo ekstrakcijsko čišćenje, kojim iz vlakana izvlačimo otopljenu nečistoću.</p>
+            <p>Za hotele, urede i konferencijske prostore pogledajte <a href={zagreb}>dubinsko čišćenje tepisona u Zagrebu</a>.</p>
+          </div>
+          <div class="service-process">
+            <h3>Kako organiziramo radove</h3>
+            <ol>
+              <li><strong>Procjena</strong> Obilježimo problematične zone i provjerimo vrstu obloge, zaprljanost i kvadraturu.</li>
+              <li><strong>Dogovor termina</strong> Uskladimo pristup prostoru, izvođenje po zonama i uvjete sušenja s radom objekta.</li>
+              <li><strong>Obrada i čišćenje</strong> Vidljive mrlje tretiramo pojedinačno, a ugovorenu površinu čistimo postupkom primjerenim oblozi.</li>
+              <li><strong>Periodično održavanje</strong> Po potrebi dogovaramo redovito čišćenje prema prometu i stanju pojedinih zona.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <div class="landing-wrap info-grid">
+        <section aria-labelledby="rc-pricing">
+          <div class="rubric"><h2 id="rc-pricing">Cijene čišćenja tepisona</h2></div>
+          <p>Za svaki poslovni objekt pripremamo individualnu ponudu prema kvadraturi, stanju tepisona, lokaciji i organizaciji radova.</p>
+          <ul class="pricing-list">
+            <li>Količinski rabati za veće površine prema dogovoru</li>
+            <li>Mogućnost periodičnog održavanja</li>
+            <li>U ponudi definiramo obuhvat radova i termin</li>
+          </ul>
+          <a class="text-link" href="#poslovni-upit">Zatražite individualnu ponudu</a>
+        </section>
+
+        <section aria-labelledby="rc-coverage">
+          <div class="rubric"><h2 id="rc-coverage">Područje rada</h2></div>
+          <div class="coverage">
+            <svg viewBox="0 0 225 202" width="225" height="202" aria-hidden="true">
+              <!-- Simplified public-domain Natural Earth boundary. -->
+              <path d="M194.5 35.7L203.2 53.5L214.7 66.6L200.8 83.9L184.5 73.7L159.6 74.3L128.7 66.7L111.9 67.7L104.1 77.3L91.1 66.7L83.6 85.8L101.2 107.3L109 121.6L125.6 138.7L139.3 148.9L152.9 168.1L184.8 185.6L180.8 193.4L147 176.4L126.1 159.8L93.2 146.1L62.9 112.3L70.1 108.8L53.7 89.5L53.1 74L29.9 66.7L18.9 86.6L8.3 71.2L9.1 55.2L10.3 54.4L35.4 56L42 48.3L54.3 55.8L68.4 56.7L68.3 43.8L80.8 39.1L84.3 20.5L112.9 8.3L124.4 14L151.3 33.7L181 42.5L194.5 35.7Z" />
+              <circle cx="91.9" cy="40.2" r="4.3" /><circle cx="15.2" cy="68.7" r="3.3" /><circle cx="36.4" cy="62.3" r="3.3" /><circle cx="108.4" cy="146" r="3.3" />
+            </svg>
+            <ul><li><a href={zagreb}>Zagreb i okolica</a></li><li>Istra</li><li>Kvarner</li><li>Dalmacija</li><li>Cijela Hrvatska</li></ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="rc-faq">
+          <div class="rubric"><h2 id="rc-faq">Česta pitanja</h2></div>
+          {faq.map(([question, answer]) => <details class="faq-item"><summary>{question}</summary><p>{answer}</p></details>)}
+        </section>
+      </div>
+
+      <section class="landing-wrap advice" aria-labelledby="rc-advice">
+        <div class="rubric"><h2 id="rc-advice">Savjeti i novosti</h2><a href="/savjeti/">Svi savjeti</a></div>
+        <div class="advice-items">
+          {advice.map(post => (
+            <article>
+              <h3><a href={'/savjeti/' + post.slug + '/'}>{post.title}</a></h3>
+              <p>{post.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="landing-contact" aria-labelledby="rc-contact">
+        <div class="landing-wrap">
+          <div class="contact-inner">
+            <div class="contact-copy">
+              <h2 id="rc-contact">Trebate profesionalno čišćenje tepisona?</h2>
+              <p>Pošaljite lokaciju, vrstu objekta, okvirnu kvadraturu i željeni termin. Fotografije površina možete poslati e-mailom.</p>
+              <div class="actions">
+                <a class="landing-button primary" href={phone}><Icon name="phone" /> Nazovite nas</a>
+                <a class="landing-button secondary" href="#poslovni-upit">Pošaljite upit</a>
+              </div>
+              <a class="contact-email" href={email}>Pošaljite e-mail</a>
+            </div>
+            <div class="contact-photo"><Photo slotName="contact-photo" widths={[480, 960, 1440]} ratio={3 / 2} sizes="(max-width: 720px) 94vw, 40vw" /></div>
+          </div>
+          <details class="inquiry" id="poslovni-upit">
+            <summary>Obrazac za poslovni upit</summary>
+            <ContactSection landingForm />
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <a class="mobile-call" href={phone} aria-label="Nazovite Red Carpet"><Icon name="phone" /></a>
+  </main>
+  <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(service)} />
 </Layout>
-<style>.service-figure{margin:0 0 2rem}.service-figure img{display:block;width:100%;max-height:480px;object-fit:cover;border-radius:10px}.service-figure figcaption{font-size:.85rem;color:#666;margin-top:.6rem}.intro,.content{max-width:1000px}.intro h1{max-width:920px;margin:.75rem 0 1rem}.intro p{font-size:1.16rem;max-width:850px;margin-bottom:1.6rem}.content h2{margin:2.2rem 0 .8rem}.content h2:first-child{margin-top:0}.content h3{margin:1.2rem 0 .5rem}.content p{line-height:1.75}.content ol{list-style:decimal;padding-left:1.6rem}.content li{margin:.7rem 0}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.tiles article{padding:1.4rem;border:1px solid var(--border);border-top:3px solid var(--red)}@media(max-width:760px){.tiles{grid-template-columns:1fr}}</style>
+
+<script>
+  const inquiry = document.querySelector<HTMLDetailsElement>('#poslovni-upit');
+  if (inquiry) {
+    const openFromHash = () => {
+      if (location.hash === '#' + inquiry.id) inquiry.open = true;
+    };
+    document.querySelectorAll<HTMLAnchorElement>('main a[href="#poslovni-upit"]').forEach(link => {
+      link.addEventListener('click', () => { inquiry.open = true; });
+    });
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
+
+  const hero = document.querySelector('.landing-hero');
+  const mobileCall = document.querySelector('.mobile-call');
+  if (hero && mobileCall) {
+    const observer = new IntersectionObserver(([entry]) => {
+      mobileCall.toggleAttribute('data-visible', !entry.isIntersecting);
+    });
+    observer.observe(hero);
+  }
+
+  const tracking = window as Window & {
+    gtag?: (command: string, event: string, parameters: Record<string, string>) => void;
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[href="tel:+385913393333"]').forEach(link => {
+    link.addEventListener('click', () => {
+      try {
+        if (localStorage.getItem('redcarpet_measurement_consent_v3') === 'yes') {
+          tracking.gtag?.('event', 'click_to_call', { page_type: 'b2b_carpet_cleaning' });
+        }
+      } catch {
+        // A privacy setting must not interfere with the phone link.
+      }
+    });
+  });
+</script>
+
+<style>
+  @import '../styles/tepisoni-landing.css';
+</style>

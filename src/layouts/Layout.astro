@@ -7,10 +7,12 @@ interface Props {
 	title?: string;
 	description?: string;
   noindex?: boolean;
+  ogImage?: string;
 }
 
 const {
   noindex = false,
+  ogImage,
 	title = 'Dubinsko čišćenje tepisona za hotele i tvrtke | Red Carpet',
 	description = 'Profesionalno dubinsko čišćenje tepisona (tapisona), hotelskih i poslovnih podnih površina te većih količina tapeciranog namještaja diljem Hrvatske.',
 } = Astro.props;
@@ -56,6 +58,7 @@ const localBusinessJsonLd = {
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:locale" content="hr_HR" />
 		<meta property="og:site_name" content="Red Carpet" />
+		{ogImage && <meta property="og:image" content={new URL(ogImage, canonicalURL).href} />}
 
 		<script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
 	</head>

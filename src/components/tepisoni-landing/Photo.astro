@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { mediaExists } from '../../utils/media';
+
+interface Props {
+  slotName: string;
+  alt?: string;
+  sizes: string;
+  widths?: number[];
+  eager?: boolean;
+  ratio?: number;
+}
+
+const { slotName, alt = '', sizes, widths = [480, 960], eager = false, ratio = 16 / 9 } = Astro.props;
+const base = '/media/tepisoni-landing/' + slotName;
+const variants = widths
+  .map(width => ({ width, url: base + '-' + width + '.webp' }))
+  .filter(variant => mediaExists(variant.url));
+const intrinsicWidth = variants.at(-1)?.width ?? widths.at(-1)!;
+const src = variants.at(-1)?.url ?? (mediaExists(base + '.webp') ? base + '.webp' : undefined);
+---
+<div class="photo" data-media={slotName} aria-hidden={!alt || !src ? 'true' : undefined}>
+  {src ? (
+    <img src={src} srcset={variants.length > 1 ? variants.map(({ url, width }) => url + ' ' + width + 'w').join(', ') : undefined}
+      sizes={sizes} alt={alt} width={intrinsicWidth} height={Math.round(intrinsicWidth / ratio)} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <Icon name="photo" />
+  )}
+</div>
+<style>
+  .photo {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--media-background, #f1f1f3);
+    color: var(--media-icon, #74747a);
+  }
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .photo > :global(svg) { width: 34px; height: 34px; }
+</style>

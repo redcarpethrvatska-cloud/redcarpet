@@ -1,0 +1,24 @@
+---
+const paths = {
+  hotel: 'M3 21h18M5 21V4h14v17M9 8h1m4 0h1m-6 4h1m4 0h1m-5 9v-5h4v5',
+  office: 'M4 21h16V8h-7V3H4v18Zm4-13h1m-1 4h1m-1 4h1m5-4h2m-2 4h2',
+  area: 'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M8 8h8v8H8z',
+  equipment: 'M5 17h13a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2Zm7 0 5-9 4-2M6 17v-6a4 4 0 0 1 4-4h1',
+  people: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-6-8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm4-4a4 4 0 0 1 0 8',
+  check: 'M20 6 9 17l-5-5',
+  clock: 'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  photo: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16.5 9h.01',
+  video: 'M3 6h12v12H3zm12 4 6-3v10l-6-3',
+  play: 'm9 5 11 7-11 7z',
+  phone: 'M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a12 12 0 0 1-7-7l2-2z',
+} as const;
+
+interface Props {
+  name: keyof typeof paths;
+}
+
+const { name } = Astro.props;
+---
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  <path d={paths[name]} />
+</svg>
