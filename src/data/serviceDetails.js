@@ -45,6 +45,11 @@ export const serviceDetails = {
       ['Kada se madrac može ponovno koristiti?', 'Nakon potpunog sušenja. Okvirno vrijeme procjenjujemo prema materijalu madraca, postupku i uvjetima u objektu.'],
       ['Čistite li obje strane madraca?', 'Opseg dogovaramo prema konstrukciji, uputama za održavanje i pristupu. Ako trebate čišćenje obje strane, navedite to u upitu za ponudu.'],
     ],
+    photos: [
+      { src: '/images/madraci/oprema-za-dubinsko-ciscenje-madraca.webp', alt: 'Madrac i oprema za dubinsko čišćenje u hotelskoj sobi', caption: 'Madrac i oprema za čišćenje', width: 840, height: 1120 },
+      { src: '/images/madraci/madrac-u-hotelskoj-sobi.webp', alt: 'Bijeli madrac na krevetu u hotelskoj sobi', caption: 'Madrac u hotelskoj sobi', width: 840, height: 1120 },
+      { src: '/images/madraci/madrac-uz-balkon-hotelske-sobe.webp', alt: 'Madrac uz balkonska vrata hotelske sobe', caption: 'Madrac uz balkonska vrata', width: 840, height: 1120 },
+    ],
     related: [
       ['Dubinsko čišćenje hotela i resorta', '/ciscenje-hotela/'],
       ['Dubinsko čišćenje domova za starije', '/ciscenje-domova-za-starije/'],
