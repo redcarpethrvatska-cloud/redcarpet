@@ -230,7 +230,15 @@
 .contact-copy h2 { margin-bottom: .55rem; max-width: 24ch; font-size: clamp(1.75rem, 3.2vw, 3rem); }
 .contact-copy p { color: #e6e6e9; max-width: 56ch; }
 .contact-email { display: inline-block; margin-top: .65rem; font-size: .92rem; color: #fff; text-underline-offset: .2em; }
-.contact-photo { position: relative; min-height: 130px; --media-background: #2a2a2f; --media-icon: #b8b8c0; }
+.contact-photo {
+  position: relative;
+  align-self: center;
+  aspect-ratio: 16 / 9;
+  --media-background: #2a2a2f;
+  --media-icon: #b8b8c0;
+}
+.contact-photo :global(img) { filter: brightness(1.12); }
+.contact-photo::after { background: linear-gradient(90deg, #18181c 0%, transparent 20%); }
 .inquiry { width: min(100%, 660px); margin-top: 1.1rem; border-top: 1px solid #62626a; scroll-margin-top: 6rem; }
 .inquiry > summary { width: 100%; margin-top: .25rem; }
 .inquiry > summary::after { color: #ff7779; }
@@ -260,8 +268,7 @@
   .advice-items article + article { border-left: 0; border-top: 1px solid var(--line); padding: .8rem 0 0; }
   .coverage { grid-template-columns: minmax(0, 1fr) auto; max-width: 370px; gap: 1rem; }
   .coverage ul { display: block; }
-  .contact-photo { min-height: 110px; }
-  .contact-photo::after { background: linear-gradient(180deg, #18181c, transparent 65%); }
+  .contact-photo::after { background: linear-gradient(180deg, #18181c, transparent 22%); }
   .mobile-call {
     position: fixed;
     right: max(.8rem, env(safe-area-inset-right));
