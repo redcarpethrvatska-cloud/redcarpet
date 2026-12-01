@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+	title="Stranica nije pronađena | Red Carpet"
+	description="Tražena adresa nije dostupna. Vratite se na početnu ili otvorite stranicu za čišćenje tepisona."
+	noindex
+>
+	<TopBar />
+	<Header />
+	<main id="glavni-sadrzaj" class="container error-page">
+		<p class="error-page__code">404</p>
+		<h1>Stranica nije pronađena</h1>
+		<p>Provjerite adresu ili odaberite jednu od poveznica.</p>
+		<div class="error-page__actions">
+			<a href="/" class="btn btn-primary">Na početnu</a>
+			<a href="/dubinsko-ciscenje-tepisona/" class="btn">Čišćenje tepisona</a>
+		</div>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	.error-page {
+		padding-block: clamp(4rem, 11vw, 8rem);
+	}
+	.error-page__code {
+		font-weight: 700;
+	}
+	.error-page h1 {
+		font-size: clamp(2rem, 5vw, 3.75rem);
+		margin-block: 0.5rem 1rem;
+	}
+	.error-page__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+	}
+</style>
