@@ -8,7 +8,6 @@ interface Props {
 const { slug } = Astro.props;
 const service = serviceDetails[slug];
 const projects = 'projects' in service ? service.projects : [];
-const reference = 'reference' in service ? service.reference : undefined;
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -44,28 +43,20 @@ const serviceSchema = {
     </div>
   </section>
 
-  {(projects.length > 0 || reference) && (
+  {projects.length > 0 && (
     <section class="section section--light">
       <div class="container">
         <div class="section-heading"><h2>Izvedeni radovi</h2></div>
-        {projects.length > 0 && (
-          <div class="detail-grid">
-            {projects.map(([project, filename, alt, label, width, height]) => (
-              <article class="detail-project">
-                <a href={`/izvedeni-radovi/${project}/`}>
-                  <img src={`/media/izvedeni-radovi/${project}/${filename}`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-                  <h3>{label}</h3>
-                </a>
-              </article>
-            ))}
-          </div>
-        )}
-        {reference && (
-          <article class="detail-copy">
-            <h3><a href={reference.href}>{reference.title}</a></h3>
-            <p>{reference.description}</p>
-          </article>
-        )}
+        <div class="detail-grid">
+          {projects.map(([project, filename, alt, label, width, height]) => (
+            <article class="detail-project">
+              <a href={`/izvedeni-radovi/${project}/`}>
+                <img src={`/media/izvedeni-radovi/${project}/${filename}`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+                <h3>{label}</h3>
+              </a>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )}

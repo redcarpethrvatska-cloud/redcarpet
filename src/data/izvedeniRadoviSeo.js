@@ -137,12 +137,12 @@ export const projectSeo = {
 		planning: 'Vrijeme izvedbe ovog projekta nije jamstvo istog roka na drugoj lokaciji: stvarni rok ovisi o dostupnosti, stupnju zaprljanja i uvjetima sušenja.',
 	},
 	'impregnacija-550-stolica-konferencijska-dvorana': {
-		seoTitle: 'Impregnacija 550 konferencijskih stolica | Red Carpet',
-		metaDescription: 'Hotelska konferencijska dvorana s 550 sjedala: zaštitna impregnacija stolica i čišćenje prednjeg dijela tepisona.',
-		h1: 'Impregnacija 550 stolica i čišćenje hotelskog tepisona',
-		intro: 'U velikoj hotelskoj konferencijskoj dvorani Red Carpet proveo je zaštitnu impregnaciju 550 stolica i čišćenje prednjeg dijela tepisona. Projekt predstavlja uslugu zaštite tapeciranog namještaja u većim količinama.',
-		scope: 'Impregnacija nije zamjena za redovno čišćenje i ne čini presvlaku potpuno otpornom na svaku tekućinu ili mrlju. Primjena zaštitnog sredstva ovisi o prikladnosti materijala i stanju presvlake; kada prethodi čišćenje, zaštita se primjenjuje nakon odgovarajućeg sušenja.',
-		planning: 'Za sličnu dvoranu važni su broj i tip sjedala, stanje presvlaka te mogućnost etapnog pristupa namještaju.',
+		seoTitle: 'Impregnacija 550 stolica i čišćenje u Opatiji | Red Carpet',
+		metaDescription: 'Dubinsko čišćenje i impregnacija 550 stolica te čišćenje dijela tepisona u konferencijskoj dvorani Grand Hotela Adriatic u Opatiji.',
+		h1: 'Dubinsko čišćenje i impregnacija konferencijskih stolica u Opatiji',
+		intro: 'U konferencijskoj dvorani Grand Hotela Adriatic u Opatiji Red Carpet dubinski je čistio tapecirane stolice i zaštitno impregnirao 550 sjedala. Radovi su obuhvatili i prednji dio ugrađenog tepisona.',
+		scope: 'Čišćenje uklanja zaprljanja s presvlake. Impregnacija je zaseban zaštitni tretman koji se primjenjuje na prikladan i suh tekstil. Može usporiti upijanje određenih tekućina i olakšati redovito održavanje presvlake.',
+		planning: 'Za ponudu za konferencijsku dvoranu navedite broj i vrstu sjedala, stanje presvlaka i termine kada je dvorana slobodna. Ako trebate i čišćenje tepisona, dodajte okvirnu kvadraturu ili označite zone za obradu.',
 	},
 	'ciscenje-800-m2-tepisona-upravna-zgrada': {
 		seoTitle: 'Dubinsko čišćenje 800 m² tepisona | Red Carpet',

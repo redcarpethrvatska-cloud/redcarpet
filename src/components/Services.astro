@@ -35,11 +35,10 @@ const services = [
 		href: '/impregnacija-tekstila/',
 		cta: 'Impregnacija tekstila',
 		text: 'Zaštita prikladnih presvlaka na stolicama, klupama, foteljama i garniturama u poslovnim prostorima.',
-		src: '/media/izvedeni-radovi/kemijsko-ciscenje-tapeciranog-namjestaja-konferencijska-sala-opatija/20250315_111102-web.webp',
-		alt: 'Redovi tapeciranih konferencijskih stolica',
-		width: 897,
-		height: 1920,
-		caption: 'Primjer tekstilne presvlake',
+		src: '/media/izvedeni-radovi/impregnacija-550-stolica-konferencijska-dvorana/opatija-konferencijska-dvorana-stolice.webp',
+		alt: 'Crvena tapecirana sjedala u konferencijskoj dvorani Grand Hotela Adriatic u Opatiji',
+		width: 1536,
+		height: 717,
 	},
 ];
 
@@ -65,10 +64,7 @@ const equipmentPoints = [
 				<article class="service-card">
 					<div class="service-card__media">
 						{service.src ? (
-							<>
-								<img src={service.src} alt={service.alt} width={service.width} height={service.height} loading="lazy" decoding="async" />
-								{service.caption && <span class="service-card__caption">{service.caption}</span>}
-							</>
+							<img src={service.src} alt={service.alt} width={service.width} height={service.height} loading="lazy" decoding="async" />
 						) : <p class="service-card__media-text">{service.mediaText}</p>}
 					</div>
 					<div class="service-card__body">
@@ -167,15 +163,6 @@ const equipmentPoints = [
 		color: white;
 		font-weight: 700;
 		text-align: center;
-	}
-
-	.service-card__caption {
-		position: absolute;
-		inset: auto 0 0;
-		padding: .4rem .8rem;
-		background: #18181bdd;
-		color: white;
-		font-size: .8rem;
 	}
 
 	.service-card__body {

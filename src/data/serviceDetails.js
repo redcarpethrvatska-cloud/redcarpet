@@ -19,6 +19,7 @@ export const serviceDetails = {
     projects: [
       ['stolice-hotelski-restoran', 'stolice-hotelski-restoran-01.webp', 'Dvije tapecirane restoranske stolice jedna uz drugu', 'Hotelski restoran · oko 300 stolica i 30 m separea', 1200, 1600],
       ['kemijsko-ciscenje-tapeciranog-namjestaja-konferencijska-sala-opatija', '20250315_144219-web.webp', 'Čišćenje fotelja i tapeciranog namještaja u konferencijskoj sali', 'Konferencijska sala u Opatiji · stolice i tapecirani namještaj', 897, 1920],
+      ['impregnacija-550-stolica-konferencijska-dvorana', 'opatija-konferencijska-dvorana-stolice.webp', 'Redovi crvenih tapeciranih sjedala u konferencijskoj dvorani Grand Hotela Adriatic', 'Grand Hotel Adriatic, Opatija · dubinsko čišćenje i impregnacija stolica', 1536, 717],
       ['dubinsko-ciscenje-hotela-zagreb-restoran-recepcija-sofe', 'zagreb-hotel-05.jpg', 'Tapecirana sofa u prostoru hotela u Zagrebu', 'Hotel u Zagrebu · sofe u lounge prostoru, rad nakon 23 sata', 2048, 956],
     ],
     related: [
@@ -65,11 +66,9 @@ export const serviceDetails = {
       ['Može li se zaštita nanijeti odmah nakon čišćenja?', 'Presvlaka mora biti potpuno suha. Termin impregnacije usklađujemo s vremenom sušenja i radom objekta.'],
       ['Koliko traje učinak zaštite?', 'Trajnost ovisi o intenzitetu uporabe, održavanju i vrsti presvlake. Potrebu za ponovnim tretmanom procjenjujemo prema stanju tekstila.'],
     ],
-    reference: {
-      title: 'Impregnacija 550 konferencijskih stolica',
-      description: 'Zaštitna obrada svih 550 tapeciranih stolica u hotelskoj konferencijskoj dvorani uoči konferencijske sezone.',
-      href: '/izvedeni-radovi/impregnacija-550-stolica-konferencijska-dvorana/',
-    },
+    projects: [
+      ['impregnacija-550-stolica-konferencijska-dvorana', 'opatija-konferencijska-dvorana-stolice.webp', 'Crvena tapecirana sjedala u konferencijskoj dvorani Grand Hotela Adriatic', 'Grand Hotel Adriatic, Opatija · impregnacija 550 stolica', 1536, 717],
+    ],
     related: [
       ['Dubinsko čišćenje tapeciranog namještaja', '/ciscenje-tapeciranih-stolica/'],
     ],
