@@ -44,14 +44,17 @@ const afterIsIllustration = comparisonAvailable && afterSlot === 'after-photo-il
   ))}
 </div>
 <section class="before-after" aria-labelledby="rc-before-title">
-  <h3 id="rc-before-title">Prije i poslije</h3>
+  <div class="comparison-heading">
+    <h3 id="rc-before-title">Prije i poslije</h3>
+    {afterIsIllustration && <span id="rc-comparison-note">Desni kadar je simulacija</span>}
+  </div>
   <div class="comparison" data-comparison>
     {comparisonAvailable ? (
       <>
         <div class="comparison-after"><Photo slotName={afterSlot} alt={afterIsIllustration ? "Simulacija izgleda tepisona nakon uklanjanja mrlje" : "Ista površina tepisona nakon čišćenja"} sizes="(max-width: 720px) 94vw, 570px" /></div>
         <div class="comparison-before"><Photo slotName="before-photo" alt="Površina tepisona prije čišćenja" sizes="(max-width: 720px) 94vw, 570px" /></div>
         <span class="comparison-divider" aria-hidden="true"></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Udio slike prije čišćenja" />
+        <input type="range" min="0" max="100" value="50" aria-label="Udio slike prije čišćenja" aria-describedby={afterIsIllustration ? "rc-comparison-note" : undefined} />
       </>
     ) : (
       <div class="comparison-empty" aria-hidden="true">
@@ -60,7 +63,7 @@ const afterIsIllustration = comparisonAvailable && afterSlot === 'after-photo-il
       </div>
     )}
     <span class="comparison-label comparison-label-before">Prije</span>
-    <span class="comparison-label comparison-label-after">{afterIsIllustration ? "Simulacija rezultata" : "Poslije"}</span>
+    <span class="comparison-label comparison-label-after">Poslije</span>
   </div>
 </section>
 <script>
@@ -141,7 +144,18 @@ const afterIsIllustration = comparisonAvailable && afterSlot === 'after-photo-il
   }
   .video :global(video) { width: 100%; height: 100%; object-fit: contain; }
   .before-after { margin-top: 1.9rem; }
-  h3 { margin-bottom: .9rem; padding-bottom: .65rem; border-bottom: 1px solid var(--red); color: var(--red-dark); font-size: 1.25rem; }
+  .comparison-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .15rem 1rem;
+    margin-bottom: .9rem;
+    padding-bottom: .65rem;
+    border-bottom: 1px solid var(--red);
+  }
+  .comparison-heading span { color: #55555d; font-size: .82rem; }
+  h3 { color: var(--red-dark); font-size: 1.25rem; }
   .comparison { position: relative; aspect-ratio: 2.45; overflow: hidden; --split: 50%; }
   .comparison-before, .comparison-after, .comparison-empty, input { position: absolute; inset: 0; }
   .comparison-before { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
