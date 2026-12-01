@@ -22,7 +22,7 @@ const src = variants.at(-1)?.url ?? (mediaExists(base + '.webp') ? base + '.webp
 <div class="photo" data-media={slotName} aria-hidden={!alt || !src ? 'true' : undefined}>
   {src ? (
     <img src={src} srcset={variants.length > 1 ? variants.map(({ url, width }) => url + ' ' + width + 'w').join(', ') : undefined}
-      sizes={sizes} alt={alt} width={intrinsicWidth} height={Math.round(intrinsicWidth / ratio)} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      sizes={sizes} alt={alt} width={intrinsicWidth} height={Math.round(intrinsicWidth / ratio)} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   ) : (
     <Icon name="photo" />
   )}

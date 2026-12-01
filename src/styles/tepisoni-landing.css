@@ -80,6 +80,8 @@
 .hero-photo > :global(.photo),
 .contact-photo > :global(.photo) { position: absolute; inset: 0; }
 
+.hero-photo :global(img) { object-position: 28% 22%; filter: brightness(1.11); }
+
 .hero-photo::after,
 .contact-photo::after {
   content: '';
@@ -88,6 +90,8 @@
   background: linear-gradient(90deg, #1a1a1e 0%, transparent 42%);
   pointer-events: none;
 }
+
+.hero-photo::after { background: linear-gradient(90deg, #1a1a1e 0%, transparent 25%); }
 
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.55rem; }
 .landing-button {
@@ -244,8 +248,9 @@
   .hero-inner { grid-template-columns: 1fr; min-height: 0; }
   .hero-copy { padding-block: 2rem 1.5rem; }
   .hero-copy h1 { font-size: clamp(2.35rem, 8.6vw, 3.7rem); }
-  .hero-photo { height: clamp(100px, 28vw, 190px); margin-inline: calc(-1 * var(--gutter)); }
-  .hero-photo::after { background: linear-gradient(180deg, #1d1d21, transparent 62%); }
+  .hero-photo { height: clamp(162px, 48vw, 300px); margin-inline: calc(-1 * var(--gutter)); }
+  .hero-photo :global(img) { object-position: 38% 12%; }
+  .hero-photo::after { background: linear-gradient(180deg, #1d1d21, transparent 22%); }
   .audience-list, .reasons-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .75rem; }
   .icon-list li { flex-direction: row; gap: .52rem; }
   .icon-list li > :global(svg) { flex-basis: 21px; width: 21px; height: 21px; }
