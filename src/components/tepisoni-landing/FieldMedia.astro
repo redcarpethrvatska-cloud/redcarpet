@@ -9,9 +9,11 @@ const videos = [1, 2].map(number => {
   const slot = 'video-' + index;
   const source = folder + slot + '.mp4';
   const captions = folder + slot + '.vtt';
+  const poster = index === '01' ? 'video-poster-01-ciscenje' : 'video-poster-' + index;
   return {
     slot,
-    index,
+    poster,
+    hasPoster: ['', '-480', '-720'].some(suffix => mediaExists(folder + poster + suffix + '.webp')),
     source: mediaExists(source) ? source : undefined,
     captions: mediaExists(captions) ? captions : undefined,
   };
@@ -24,16 +26,14 @@ const afterSlot = !hasComparisonPhoto('after-photo') && hasComparisonPhoto('afte
   : 'after-photo';
 const comparisonAvailable = hasComparisonPhoto('before-photo') && hasComparisonPhoto(afterSlot);
 const afterIsIllustration = comparisonAvailable && afterSlot === 'after-photo-illustration';
-const availablePosters = ['01', '02'].map(index => ['', '-480', '-720'].some(suffix =>
-  mediaExists(folder + 'video-poster-' + index + suffix + '.webp')));
 ---
 <div class="videos">
-  {videos.map(({ slot, index, source, captions }, position) => (
+  {videos.map(({ slot, poster, hasPoster, source, captions }, position) => (
     <div class="video" data-media={slot}>
-      {availablePosters[position] ? (
-        <Photo slotName={'video-poster-' + index} widths={[480, 720]} ratio={9 / 16} sizes="(max-width: 720px) 46vw, 260px" />
+      {hasPoster ? (
+        <Photo slotName={poster} widths={[480, 720]} ratio={9 / 16} sizes="(max-width: 720px) 46vw, 260px" />
       ) : (
-        <span class="video-placeholder" data-media={'video-poster-' + index} aria-hidden="true"><Icon name="video" /></span>
+        <span class="video-placeholder" data-media={poster} aria-hidden="true"><Icon name="video" /></span>
       )}
       {source && (
         <button type="button" class="play" data-video={source} data-captions={captions} aria-label={'Reproducirajte video ' + (position + 1)}>
