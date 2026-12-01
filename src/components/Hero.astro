@@ -15,7 +15,7 @@ const highlights = [
 <section class="hero">
 	<div class="hero__media">
 		{heroExists ? (
-			<img src={heroSrc} alt="Profesionalno čišćenje tepisona profesionalnom opremom u hotelskoj sobi" width="1920" height="1080" loading="eager" fetchpriority="high" />
+			<img src={heroSrc} srcset={`/images/profesionalno-ciscenje-tepisona-hotelska-soba-960.webp 960w, /images/profesionalno-ciscenje-tepisona-hotelska-soba-1440.webp 1440w, ${heroSrc} 1920w`} sizes="100vw" alt="Profesionalno čišćenje tepisona profesionalnom opremom u hotelskoj sobi" width="1920" height="1080" loading="eager" fetchpriority="high" />
 		) : (
 			<MediaPlaceholder title="HERO FOTOGRAFIJA" filename="profesionalno-ciscenje-tepisona-hotelska-soba.jpg" dimensions="1920 × 1080 px" aspectRatio="16/9" fill />
 		)}

@@ -100,7 +100,7 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 						<p>Videozapisi prikazuju stvarni tijek rada na ovom projektu.</p>
 						{rad.videos.map((src, i) => (
 							<figure>
-								<video controls muted playsinline preload="metadata" poster={rad.images[0]} aria-label={`${rad.h1} – video ${i + 1}`}>
+								<video controls muted playsinline preload="none" poster={rad.images[0]} aria-label={`${rad.h1} – video ${i + 1}`}>
 									<source src={src} type="video/mp4" />
 								</video>
 								<figcaption>Video izvedbe {i + 1}</figcaption>
