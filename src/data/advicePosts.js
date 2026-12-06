@@ -711,6 +711,8 @@ export const advicePosts = [
 },
   {
     "slug": "tvrdokorne-mrlje-na-hotelskim-tepisonima",
+    "image": "/images/tepison-uz-zid-mrlje.webp",
+    "imageAlt": "Svijetli ugrađeni tepison uz zid u prostoriji",
     "title": "Tvrdokorne mrlje na hotelskim tepisonima: čišćenje ili zamjena?",
     "description": "Kako procijeniti tamne tragove kod vrata, stare mrlje i oštećenja tepisona te kada ima smisla razmotriti zamjenu dijela obloge.",
     "category": "Novosti",

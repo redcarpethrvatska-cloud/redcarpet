@@ -24,7 +24,7 @@ const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,
 <div class="article-meta"><span>Autor: Red Carpet</span><span aria-hidden="true">·</span><time datetime={published}>{formatPublishedDate(published)}</time><span aria-hidden="true">·</span><span>{minutes} min čitanja</span></div>
 <p class="lead">{post.description}</p>
 {post.image ? (
-  <img class="cover" src={post.image} alt={post.title} width="1200" height="800" decoding="async" fetchpriority="high" />
+  <img class="cover" src={post.image} alt={post.imageAlt ?? post.title} width="1200" height="800" decoding="async" fetchpriority="high" />
 ) : (
   <div class="cover cover--empty" aria-hidden="true"></div>
 )}

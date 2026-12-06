@@ -21,6 +21,7 @@ const adviceCards = advicePosts.map(post => ({
   title: post.title,
   description: post.description,
   image: post.image,
+  imageAlt: post.imageAlt,
   href: `/savjeti/${post.slug}/`,
   category: post.category ?? 'Savjeti',
   published: advicePublishedDates[post.slug],
@@ -48,7 +49,7 @@ const posts = [
             <article>
               <a href={post.href}>
                 {post.image ? (
-                  <div class="advice-grid__media"><img src={post.image} alt={post.title} width="720" height="480" loading="lazy" decoding="async" /></div>
+                  <div class="advice-grid__media"><img src={post.image} alt={post.imageAlt ?? post.title} width="720" height="480" loading="lazy" decoding="async" /></div>
                 ) : (
                   <div class="advice-grid__media advice-grid__media--empty" aria-hidden="true"></div>
                 )}
