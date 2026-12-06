@@ -14,6 +14,7 @@
     "prebuild": "node scripts/assemble-hotel-80-video.mjs"
   },
   "dependencies": {
-    "astro": "^7.1.3"
+    "astro": "^7.1.3",
+    "sharp": "0.35.5"
   }
 }

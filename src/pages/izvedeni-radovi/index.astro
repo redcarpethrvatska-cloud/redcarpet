@@ -4,6 +4,18 @@ import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { radovi } from '../../data/izvedeniRadovi.js';
+import portfolioCardImages from '../../generated/portfolio-card-images.json';
+
+const cardSizes = '(max-width: 620px) calc(100vw - 3rem - 2px), (max-width: 900px) calc((100vw - 4.5rem) / 2 - 2px), (max-width: 1280px) calc((100vw - 6rem) / 3 - 2px), 393px';
+
+const projectCards = radovi.map(rad => {
+	const variants = portfolioCardImages[rad.slug];
+	return {
+		rad,
+		image: variants?.[0],
+		srcset: variants?.map(variant => `${variant.src} ${variant.width}w`).join(', '),
+	};
+});
 
 const referenceGroups = [
 	{
@@ -65,11 +77,20 @@ const faqs = [
 			<div class="container">
 				<div class="section-heading"><span class="eyebrow">{radovi.length} stvarnih projekata</span><h2>Galerija izvedenih radova</h2></div>
 				<div class="cases">
-					{radovi.map((rad, index) => (
+					{projectCards.map(({ rad, image, srcset }, index) => (
 						<article class="case">
 							<a href={`/izvedeni-radovi/${rad.slug}/`}>
-								{rad.images.length > 0 ? (
-									<img src={rad.images[0]} alt={rad.imageAlts[0]} loading={index < 2 ? "eager" : "lazy"} decoding="async" width="800" height="500" />
+								{image ? (
+									<img
+										src={image.src}
+										srcset={srcset}
+										sizes={cardSizes}
+										alt={rad.imageAlts[0]}
+										loading={index < 2 ? "eager" : "lazy"}
+										decoding="async"
+										width={image.width}
+										height={image.height}
+									/>
 								) : (
 									<div class="case__placeholder" aria-hidden="true"><span>RED CARPET</span></div>
 								)}

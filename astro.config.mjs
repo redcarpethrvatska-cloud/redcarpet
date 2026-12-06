@@ -1,9 +1,19 @@
 // @ts-check
 import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
+import { generatePortfolioCardImages } from './scripts/portfolio-card-images.mjs';
 
 export default defineConfig({
   integrations: [{
+    name: 'portfolio-card-images',
+    hooks: {
+      'astro:config:setup': async ({ command }) => {
+        if (command === 'build' || command === 'dev' || command === 'sync') {
+          await generatePortfolioCardImages();
+        }
+      },
+    },
+  }, {
     name: 'inline-carpet-landing-styles',
     hooks: {
       'astro:build:done': async ({ dir }) => {
