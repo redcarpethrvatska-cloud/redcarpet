@@ -755,6 +755,8 @@ export const advicePosts = [
   },
   {
     "slug": "troskovnik-za-dubinsko-ciscenje-tepisona",
+    "image": "/images/oprema-za-ciscenje-tepisona-konferencijska-dvorana.webp",
+    "imageAlt": "Oprema Red Carpeta za dubinsko čišćenje tepisona u konferencijskoj dvorani",
     "title": "Kako sastaviti troškovnik za dubinsko čišćenje tepisona?",
     "description": "Primjer stavke po m² za nabavu, s kvadraturom po zonama, obradom mrlja, organizacijom radova i kriterijima za preuzimanje.",
     "category": "Novosti",
