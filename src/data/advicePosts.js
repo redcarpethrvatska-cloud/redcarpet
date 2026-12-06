@@ -708,5 +708,93 @@ export const advicePosts = [
     "dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb",
     "dubinsko-ciscenje-tepisona-hotelski-restoran"
   ]
-}
+},
+  {
+    "slug": "tvrdokorne-mrlje-na-hotelskim-tepisonima",
+    "title": "Tvrdokorne mrlje na hotelskim tepisonima: čišćenje ili zamjena?",
+    "description": "Kako procijeniti tamne tragove kod vrata, stare mrlje i oštećenja tepisona te kada ima smisla razmotriti zamjenu dijela obloge.",
+    "category": "Novosti",
+    "sections": [
+      [
+        "Kod vrata prvo utvrdite odakle dolazi trag",
+        "Na svijetlom tepisonu uz ulaz u sobu brzo se primijeti tamna crta. Ako se ponavlja na istom mjestu, zajedno s tehničkom službom provjerite dodiruje li oblogu krilo vrata, prag ili neki od okova. Zabilježite smjer traga i usporedite ga s drugim sobama. Ako uzrok ostane, trag se može pojaviti i nakon čišćenja."
+      ],
+      [
+        "Stara mrlja i oštećeno vlakno traže različitu procjenu",
+        "Prije tretmana zabilježite koliko je trag dugo vidljiv, je li nešto proliveno i koja su sredstva ranije korištena. Tamniji dio može biti zaprljan, a svjetliji može upućivati na promjenu boje. Spljoštena ili oštećena vlakna mogu izgledati drukčije pod različitim kutom svjetla. Izvođač pregledom i probnim tretmanom na diskretnom mjestu procjenjuje što se može postići na toj oblozi."
+      ],
+      [
+        "Dogovorite obradu mrlja i čišćenje cijele površine",
+        "Kad posao uključuje dubinsko čišćenje sobe, u ponudi definirajte cijelu dostupnu površinu i pojedinačnu obradu vidljivih mrlja. Ako se isti trag pojavljuje u više soba, odaberite jednu reprezentativnu sobu za probu prije dogovora o svim sobama. Rezultat procijenite nakon sušenja, pod uobičajenim osvjetljenjem. Potpuno uklanjanje mrlja ne možemo jamčiti jer ovisi o uzroku, starosti traga i stanju vlakana."
+      ],
+      [
+        "Kada razmotriti zamjenu dijela tepisona",
+        "Lokalnu zamjenu vrijedi razmotriti kad se nakon probnog čišćenja vidi trajna promjena boje, oštećenje vlakana ili drugi vidljiv trag koji se pranjem ne može riješiti. Kod modularnih ploča provjerite ima li hotel rezervne ploče iste izvedbe. Kod obloge iz role podopolagač treba procijeniti može li izvesti prihvatljiv spoj. I originalni rezervni materijal može se razlikovati od obloge koja je godinama bila izložena svjetlu i hodanju."
+      ],
+      [
+        "Što pripremiti za pregled",
+        "Pošaljite fotografiju izbliza i širi kadar s vratima ili pragom. Dodajte popis soba, procjenu ukupne kvadrature, opis dosadašnjih pokušaja čišćenja i podatak imate li rezervni materijal. Za hotel koji radi navedite kada su sobe dostupne za pregled i probno čišćenje."
+      ]
+    ],
+    "faq": [
+      [
+        "Treba li odmah mijenjati oblogu oko vrata?",
+        "Ako je trag zaprljanje, probni tretman može pokazati koliko ga je moguće ublažiti. Zamjenu razmotrite nakon procjene obloge i rezultata na suhoj površini."
+      ],
+      [
+        "Možemo li unaprijed dobiti jamstvo da će sve mrlje nestati?",
+        "Potpuno uklanjanje ovisi o uzroku i starosti mrlje te o tome jesu li se boja ili vlakna trajno promijenili. Za ponavljajuće slučajeve dogovorite probu u jednoj sobi."
+      ]
+    ],
+    "relatedProjects": [
+      "dubinsko-ciscenje-tepisona-hotel-opatija-50-soba",
+      "tepisoni-hotelski-hodnici"
+    ]
+  },
+  {
+    "slug": "troskovnik-za-dubinsko-ciscenje-tepisona",
+    "title": "Kako sastaviti troškovnik za dubinsko čišćenje tepisona?",
+    "description": "Primjer stavke po m² za nabavu, s kvadraturom po zonama, obradom mrlja, organizacijom radova i kriterijima za preuzimanje.",
+    "category": "Novosti",
+    "sections": [
+      [
+        "Izmjerite površinu koja će se stvarno čistiti",
+        "Podijelite objekt po zonama, primjerice na sobe, hodnike, urede, dvorane i stepeništa. Za svaku zonu zabilježite dostupnu kvadraturu ugrađenog tepisona. Površinu pod fiksnim namještajem izdvojite ako nije dostupna čišćenju. Stepeništa navedite kao zasebnu stavku kad se obračun i pristup razlikuju od ravnih površina."
+      ],
+      [
+        "Primjer stavke za nabavu",
+        "Dubinsko čišćenje ugrađenog tepisona u hotelskim sobama, 320 m², i hodnicima, 180 m². Ukupna procijenjena količina iznosi 500 m². Jedinica mjere je m², a ponuditelj iskazuje jediničnu cijenu i ukupni iznos. U stavku su uključeni pregled obloge, odabir primjerenog postupka, pojedinačna obrada evidentiranih mrlja prema stanju materijala, dubinsko čišćenje dostupne površine i završni pregled s predstavnikom objekta. Količine u primjeru služe kao predložak za stvarnu izmjeru."
+      ],
+      [
+        "Navedite organizaciju rada i uvjete pristupa",
+        "Navedite željeno razdoblje, sate kada se može raditi i zone koje moraju ostati otvorene. Upišite ima li objekt dizalo, gdje su voda i struja te tko osigurava pristup prostorijama i pomiče pokretni namještaj. Ako se radi po etažama, tražite od izvođača prijedlog redoslijeda i uvjeta za ponovno korištenje prostora nakon sušenja."
+      ],
+      [
+        "Obradu mrlja i dodatne radove definirajte prije početka",
+        "Priložite fotografije najizraženijih mrlja. U troškovniku navedite ulazi li njihova pojedinačna obrada u jediničnu cijenu. Posebne radove i promjene količine usuglasite prije izvedbe. Tako svi ponuditelji obračunavaju isti opseg, a naručitelj može usporediti ponude i predvidjeti dodatne troškove."
+      ],
+      [
+        "Dogovorite kako se posao preuzima",
+        "Pri završnom pregledu provjerite jesu li obrađene sve dogovorene i dostupne zone. U zapisnik unesite stvarnu kvadraturu, eventualna odstupanja, preostale trajne tragove i zone koje se još suše. Usporedite stanje s fotografijama i zabilješkama s početnog pregleda. Za postojeće oštećenje obloge unaprijed dogovorite kako će biti evidentirano."
+      ],
+      [
+        "Što poslati izvođaču za usporedivu ponudu",
+        "Pošaljite troškovnik s količinama, lokaciju i vrstu objekta, fotografije tipičnih površina i mrlja te željeni rok. Zatražite da ponuda navede jedinične cijene, ukupni iznos, uključene radove i sve zasebno obračunate stavke."
+      ]
+    ],
+    "faq": [
+      [
+        "Što ako kvadratura još nije točno izmjerena?",
+        "Označite količinu kao procijenjenu i dogovorite provjeru dostupne površine prije rada, kao i način odobravanja odstupanja."
+      ],
+      [
+        "Treba li tražiti posebnu cijenu za svaku zonu?",
+        "Zasebne stavke imaju smisla kad se uvjeti rada ili obračun razlikuju, primjerice kod stepeništa i otvorenih dvorana."
+      ]
+    ],
+    "relatedProjects": [
+      "ciscenje-800-m2-tepisona-upravna-zgrada",
+      "dubinsko-ciscenje-tepisona-poslovna-zgrada-istra"
+    ]
+  }
 ];

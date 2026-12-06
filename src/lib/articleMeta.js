@@ -11,7 +11,9 @@ export const advicePublishedDates = {
   "ugovorno-ciscenje-tepisona-poslovne-zgrade": "2026-11-04",
   "ciscenje-300-tapeciranih-stolica-hoteli-restorani": "2026-11-04",
   "profesionalno-ciscenje-konferencijskih-dvorana": "2026-11-04",
-  "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona": "2026-11-04"
+  "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona": "2026-11-04",
+  "tvrdokorne-mrlje-na-hotelskim-tepisonima": "2026-12-06",
+  "troskovnik-za-dubinsko-ciscenje-tepisona": "2026-12-06"
 };
 
 export function readingMinutes(text) {
