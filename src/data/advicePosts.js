@@ -711,6 +711,10 @@ export const advicePosts = [
 },
   {
     "slug": "tvrdokorne-mrlje-na-hotelskim-tepisonima",
+    "relatedAdvice": [
+      "dubinsko-ciscenje-hotelskih-tepisona-prije-sezone",
+      "koliko-traje-susenje-nakon-dubinskog-pranja"
+    ],
     "image": "/images/mrlja-na-tepisonu-konferencijska-dvorana.webp",
     "imageAlt": "Smeđa mrlja na svijetlom tepisonu uz opremu za dubinsko čišćenje",
     "title": "Tvrdokorne mrlje na hotelskim tepisonima: čišćenje ili zamjena?",
@@ -755,6 +759,10 @@ export const advicePosts = [
   },
   {
     "slug": "troskovnik-za-dubinsko-ciscenje-tepisona",
+    "relatedAdvice": [
+      "cijena-dubinskog-ciscenja-tepisona-po-m2-poslovni-objekti",
+      "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona"
+    ],
     "image": "/images/oprema-za-ciscenje-tepisona-konferencijska-dvorana.webp",
     "imageAlt": "Oprema Red Carpeta za dubinsko čišćenje tepisona u konferencijskoj dvorani",
     "title": "Kako sastaviti troškovnik za dubinsko čišćenje tepisona?",

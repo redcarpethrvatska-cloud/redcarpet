@@ -27,11 +27,20 @@ const adviceCards = advicePosts.map(post => ({
   published: advicePublishedDates[post.slug],
   minutes: adviceReadingMinutes(post),
 }));
-const posts = [
-  ...[...newsPosts, ...adviceCards.filter(post => post.category === 'Novosti')]
-    .sort((a, b) => b.published.localeCompare(a.published)),
-  ...adviceCards.filter(post => post.category === 'Savjeti'),
+const featuredPostUrls = [
+  '/savjeti/tvrdokorne-mrlje-na-hotelskim-tepisonima/',
+  '/savjeti/troskovnik-za-dubinsko-ciscenje-tepisona/',
+  '/savjeti/cijena-dubinskog-ciscenja-tepisona-po-m2-poslovni-objekti/',
+  '/savjeti/dubinsko-ciscenje-hotelskih-tepisona-prije-sezone/',
 ];
+const cards = [...newsPosts, ...adviceCards];
+const featuredPosts = featuredPostUrls
+  .map(href => cards.find(post => post.href === href))
+  .filter(Boolean);
+const remainingPosts = cards
+  .filter(post => !featuredPostUrls.includes(post.href))
+  .sort((a, b) => b.published.localeCompare(a.published));
+const posts = [...featuredPosts, ...remainingPosts];
 ---
 <Layout
   title="Savjeti i novosti – čišćenje tepisona za hotele i tvrtke | Red Carpet"
@@ -58,7 +67,7 @@ const posts = [
                   <div class="post-meta"><time datetime={post.published}>{formatPublishedDate(post.published)}</time><span aria-hidden="true">·</span><span>{post.minutes} min čitanja</span></div>
                   <h2>{post.title}</h2>
                   <p>{post.description}</p>
-                  <span>Pročitaj {post.category === 'Novosti' ? 'novost' : 'savjet'} →</span>
+                  <span class="read-more">Pročitaj {post.category === 'Novosti' ? 'novost' : 'savjet'} →</span>
                 </div>
               </a>
             </article>
@@ -72,14 +81,15 @@ const posts = [
 <style>
   .advice-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; margin-top:2rem; }
   .advice-grid article { border:1px solid var(--border); border-radius:8px; overflow:hidden; }
-  .advice-grid a { display:block; color:inherit; text-decoration:none; height:100%; }
+  .advice-grid a { display:flex; flex-direction:column; color:inherit; text-decoration:none; height:100%; }
   .advice-grid a:hover h2 { color:var(--red); }
-  .advice-grid__media { width:100%; aspect-ratio:3/2; overflow:hidden; }
+  .advice-grid__media { flex-shrink:0; width:100%; aspect-ratio:3/2; overflow:hidden; }
   .advice-grid__media--empty { background:#f6f6f6; }
   .advice-grid__media img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-  .body { padding:1.2rem; }
+  .body { display:flex; flex-direction:column; flex:1; padding:1.2rem; }
   .body h2 { font-size:1.2rem; }
   .body p { line-height:1.6; }
+  .read-more { margin-top:auto; padding-top:.35rem; }
   .body span { color:var(--red); font-weight:700; }
   .category { display:inline-block; margin-bottom:.35rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
   .post-meta { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; margin-bottom:.75rem; font-size:.84rem; color:#666; }

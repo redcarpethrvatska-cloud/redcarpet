@@ -10,6 +10,9 @@ export function getStaticPaths(){ return advicePosts.map(post=>({params:{slug:po
 const {post}=Astro.props;
 const published = advicePublishedDates[post.slug];
 const minutes = adviceReadingMinutes(post);
+const relatedAdvice = post.relatedAdvice
+  ? post.relatedAdvice.map(slug => advicePosts.find(candidate => candidate.slug === slug)).filter(Boolean)
+  : advicePosts.filter(candidate => candidate.slug !== post.slug).slice(0, 4);
 const matchingProjects = radovi.filter(project => post.relatedProjects?.includes(project.slug));
 const faqLd = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:post.faq.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))};
 const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,description:post.description,datePublished:published,...(post.image ? {image:new URL(post.image,'https://redcarpet.hr').toString()} : {}),author:{'@type':'Organization',name:'Red Carpet'},publisher:{'@type':'Organization',name:'Red Carpet'},mainEntityOfPage:'https://redcarpet.hr/savjeti/'+post.slug+'/'};
@@ -32,7 +35,8 @@ const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,
 <section class="advice__faq"><h2>Česta pitanja</h2>{post.faq.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}</section>
 {matchingProjects.length > 0 && <section class="advice__references"><h2>Primjeri izvedenih radova Red Carpet</h2><ul>{matchingProjects.map(project => <li><a href={"/izvedeni-radovi/"+project.slug+"/"}>{project.title}</a></li>)}</ul></section>}
 <section class="advice__cta"><h2>Profesionalno čišćenje velikih površina</h2><p>Red Carpet izvodi B2B dubinsko čišćenje tepisona i većih količina tapeciranog namještaja u hotelima, tvrtkama i ustanovama diljem Hrvatske.</p><a href="/dubinsko-ciscenje-tepisona/">Više o dubinskom čišćenju tepisona</a><p><a class="btn btn-primary" href="/#kontakt">Zatražite ponudu</a></p></section>
-<h2>Ostali stručni savjeti</h2><ul>{advicePosts.filter(p=>p.slug!==post.slug).slice(0,4).map(p=><li><a href={'/savjeti/'+p.slug+'/'}>{p.title}</a></li>)}</ul>
+<h2>{post.relatedAdvice ? 'Povezani savjeti' : 'Ostali stručni savjeti'}</h2>
+<ul>{relatedAdvice.map(relatedPost => <li><a href={`/savjeti/${relatedPost.slug}/`}>{relatedPost.title}</a></li>)}</ul>
 </div></article></main><Footer/>
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
