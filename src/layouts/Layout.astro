@@ -12,19 +12,24 @@ interface Props {
 
 const {
   noindex = false,
-  ogImage,
+  ogImage = '/images/profesionalno-ciscenje-tepisona-hotelska-soba-1440.webp',
 	title = 'Dubinsko čišćenje tepisona za hotele i tvrtke | Red Carpet',
 	description = 'Profesionalno dubinsko čišćenje tepisona (tapisona), hotelskih i poslovnih podnih površina te većih količina tapeciranog namještaja diljem Hrvatske.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://redcarpet.hr').toString();
 
+const socialImageURL = new URL(ogImage, canonicalURL).href;
+
 const localBusinessJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'LocalBusiness',
+	'@id': 'https://redcarpet.hr/#red-carpet',
 	name: 'Red Carpet',
 	legalName: 'FERIA obrt za usluge',
-	url: canonicalURL,
+	url: 'https://redcarpet.hr/',
+	logo: 'https://redcarpet.hr/red-carpet-logo.svg',
+	image: 'https://redcarpet.hr/images/profesionalno-ciscenje-tepisona-hotelska-soba-1440.webp',
 	telephone: '+385 91 339 3333',
 	email: 'redcarpet.hrvatska@gmail.com',
 	address: {
@@ -58,7 +63,11 @@ const localBusinessJsonLd = {
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:locale" content="hr_HR" />
 		<meta property="og:site_name" content="Red Carpet" />
-		{ogImage && <meta property="og:image" content={new URL(ogImage, canonicalURL).href} />}
+		<meta property="og:image" content={socialImageURL} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImageURL} />
 
 		<script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
 	</head>

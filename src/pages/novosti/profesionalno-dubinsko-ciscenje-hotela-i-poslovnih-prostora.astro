@@ -6,7 +6,7 @@ import Footer from '../../components/Footer.astro';
 import { formatPublishedDate } from '../../lib/articleMeta.js';
 const published = '2026-10-15';
 const minutes = 2;
-const title = 'Profesionalno dubinsko čišćenje hotela i poslovnih prostora | Red Carpet';
+const title = 'Dubinsko čišćenje hotela i ureda | Red Carpet';
 const description = 'Kako organizirati profesionalno dubinsko čišćenje tepisona i tapeciranog namještaja u hotelima, uredima i konferencijskim centrima? B2B savjeti Red Carpet.';
 const articleLd = {
  '@context':'https://schema.org','@type':'Article',
@@ -17,7 +17,7 @@ const articleLd = {
  mainEntityOfPage:'https://redcarpet.hr/novosti/profesionalno-dubinsko-ciscenje-hotela-i-poslovnih-prostora/'
 };
 ---
-<Layout title={title} description={description}>
+<Layout title={title} description={description} ogImage="/images/profesionalno-dubinsko-ciscenje-hotela-i-poslovnih-prostora.webp">
  <TopBar/><Header/>
  <main id="glavni-sadrzaj">
   <article class="section"><div class="container article">

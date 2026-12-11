@@ -1,6 +1,7 @@
 export const advicePosts = [
   {
     "slug": "zasto-je-redovito-pranje-tepisona-vazno",
+    "seoTitle": "Zašto redovito prati tepisone u tvrtkama?",
     "title": "Zašto je redovito pranje tepisona važno za poslovne objekte?",
     "description": "Saznajte zašto je redovito dubinsko čišćenje tepisona važno u hotelima, uredima i poslovnim objektima te kako planirati B2B održavanje.",
     "image": "/images/zasto-je-redovito-pranje-tepisona-vazno-puni-kadar.webp",
@@ -141,6 +142,7 @@ export const advicePosts = [
   },
   {
     "slug": "znakovi-za-dubinsko-ciscenje-tapeciranog-namjestaja",
+    "seoTitle": "5 znakova za dubinsko čišćenje namještaja",
     "title": "Pet znakova da je vrijeme za dubinsko čišćenje tapeciranog namještaja",
     "description": "Prepoznajte pet znakova da hotelske stolice, fotelje, separei ili garniture trebaju profesionalno dubinsko čišćenje u većem opsegu.",
     "image": "/images/znakovi-dubinsko-ciscenje-tapeciranog-namjestaja-puni-kadar.webp",
@@ -215,6 +217,7 @@ export const advicePosts = [
   },
   {
     "slug": "koliko-traje-susenje-nakon-dubinskog-pranja",
+    "seoTitle": "Koliko se tepison suši nakon dubinskog pranja?",
     "title": "Koliko traje sušenje nakon dubinskog pranja tepisona i namještaja?",
     "description": "O čemu ovisi sušenje tepisona, hotelskih stolica i fotelja nakon dubinskog čišćenja? Savjeti za planiranje poslovnih prostora.",
     "image": "/images/koliko-traje-susenje-nakon-dubinskog-pranja.webp",
@@ -285,6 +288,7 @@ export const advicePosts = [
   },
   {
     "slug": "kako-pripremiti-poslovni-prostor-za-dubinsko-ciscenje",
+    "seoTitle": "Priprema hotela i ureda za dubinsko čišćenje",
     "title": "Kako pripremiti hotel ili poslovni prostor za dubinsko čišćenje?",
     "description": "Kontrolni popis za pripremu hotelskih soba, konferencijskih dvorana i ureda prije profesionalnog B2B dubinskog čišćenja.",
     "image": "/images/pranje-velikih-povrsina-konferencijska-sala.jpg",
@@ -355,6 +359,13 @@ export const advicePosts = [
   },
 {
   "slug": "cijena-dubinskog-ciscenja-tepisona-po-m2-poslovni-objekti",
+  "relatedAdvice": [
+    "troskovnik-za-dubinsko-ciscenje-tepisona",
+    "ugovorno-ciscenje-tepisona-poslovne-zgrade",
+    "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona",
+    "tvrdokorne-mrlje-na-hotelskim-tepisonima"
+  ],
+  "seoTitle": "Cijena dubinskog čišćenja tepisona po m²",
   "title": "Cijena dubinskog čišćenja tepisona po m² za poslovne objekte",
   "description": "Što određuje cijenu dubinskog čišćenja tepisona po m² u hotelima i uredima? Kako usporediti opseg, pristup, mrlje i termine u B2B ponudi.",
   "image": "/media/izvedeni-radovi/ciscenje-800-m2-tepisona-upravna-zgrada/ciscenje-800-m2-tepisona-upravna-zgrada-04.webp",
@@ -417,6 +428,13 @@ export const advicePosts = [
 },
 {
   "slug": "dubinsko-ciscenje-hotelskih-tepisona-prije-sezone",
+  "relatedAdvice": [
+    "koliko-cesto-profesionalno-cistiti-tepisone",
+    "tvrdokorne-mrlje-na-hotelskim-tepisonima",
+    "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona",
+    "troskovnik-za-dubinsko-ciscenje-tepisona"
+  ],
+  "seoTitle": "Čišćenje hotelskih tepisona prije sezone",
   "title": "Dubinsko čišćenje hotelskih tepisona prije turističke sezone",
   "description": "Kako organizirati čišćenje hotelskih soba, hodnika i zajedničkih prostora prije sezone bez nepotrebnog zatvaranja i uz plan sušenja.",
   "image": "/images/dubinsko-ciscenje-hotelskih-tepisona-prije-sezone-puni-kadar.webp",
@@ -476,6 +494,7 @@ export const advicePosts = [
 },
 {
   "slug": "ugovorno-ciscenje-tepisona-poslovne-zgrade",
+  "seoTitle": "Ugovorno čišćenje tepisona u uredima",
   "title": "Ugovorno čišćenje tepisona u poslovnim zgradama: jednom ili dvaput godišnje?",
   "description": "Ugovorno održavanje uredskih tepisona: kada planirati jedan ili dva termina godišnje, kako podijeliti zone i usporediti B2B ponude.",
   "image": "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-poslovna-zgrada-istra/poslovna-zgrada-istra-tepison-01.webp",
@@ -534,6 +553,7 @@ export const advicePosts = [
 },
 {
   "slug": "ciscenje-300-tapeciranih-stolica-hoteli-restorani",
+  "seoTitle": "Čišćenje 300+ stolica u hotelima i restoranima",
   "title": "Čišćenje 300 i više tapeciranih stolica u hotelima i restoranima",
   "description": "Kako isplanirati dubinsko čišćenje stotina hotelskih i restoranskih stolica: pregled presvlaka, rad po zonama, sušenje i ponuda.",
   "image": "/images/ciscenje-300-tapeciranih-stolica-hoteli-restorani.webp",
@@ -593,6 +613,7 @@ export const advicePosts = [
 },
 {
   "slug": "profesionalno-ciscenje-konferencijskih-dvorana",
+  "seoTitle": "Čišćenje konferencijskih dvorana",
   "title": "Profesionalno čišćenje konferencijskih dvorana i kongresnih centara",
   "description": "Planiranje čišćenja tepisona, stolica i prolaza u kongresnim centrima: rokovi između događanja, faze rada, sušenje i reference.",
   "image": "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb/hotel-zagreb-konferencijske-dvorane-tepison-01.webp",
@@ -652,6 +673,7 @@ export const advicePosts = [
 },
 {
   "slug": "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona",
+  "seoTitle": "Kako odabrati izvođača čišćenja tepisona?",
   "title": "Kako odabrati vanjskog izvođača za čišćenje hotelskih tepisona?",
   "description": "Kontrolna lista za hotelsku nabavu: reference, procjena materijala, organizacija, opseg ponude i završna kontrola pri izboru B2B izvođača.",
   "image": "/images/kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona-soba.webp",
@@ -711,6 +733,7 @@ export const advicePosts = [
 },
   {
     "slug": "tvrdokorne-mrlje-na-hotelskim-tepisonima",
+    "seoTitle": "Mrlje na hotelskim tepisonima: što učiniti?",
     "relatedAdvice": [
       "dubinsko-ciscenje-hotelskih-tepisona-prije-sezone",
       "koliko-traje-susenje-nakon-dubinskog-pranja"
