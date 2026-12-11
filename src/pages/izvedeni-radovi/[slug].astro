@@ -141,6 +141,9 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 					<a href="/izvedeni-radovi/">Svi izvedeni radovi</a>
 					<a href={relevantService.url}>{relevantService.label}</a>
 					<a href="/dubinsko-ciscenje-tepisona/">Dubinsko čišćenje tepisona</a>
+					{rad.slug === "dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb" && (
+						<a href="/dubinsko-ciscenje-tepisona-zagreb/">Dubinsko čišćenje tepisona u Zagrebu</a>
+					)}
 					<a href="/#kontakt">Kontakt</a>
 				</nav>
 			</div>

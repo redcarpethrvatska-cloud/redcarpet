@@ -359,6 +359,12 @@ export const advicePosts = [
   },
 {
   "slug": "cijena-dubinskog-ciscenja-tepisona-po-m2-poslovni-objekti",
+  "relatedAdvice": [
+    "troskovnik-za-dubinsko-ciscenje-tepisona",
+    "ugovorno-ciscenje-tepisona-poslovne-zgrade",
+    "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona",
+    "tvrdokorne-mrlje-na-hotelskim-tepisonima"
+  ],
   "seoTitle": "Cijena dubinskog čišćenja tepisona po m²",
   "title": "Cijena dubinskog čišćenja tepisona po m² za poslovne objekte",
   "description": "Što određuje cijenu dubinskog čišćenja tepisona po m² u hotelima i uredima? Kako usporediti opseg, pristup, mrlje i termine u B2B ponudi.",
@@ -422,6 +428,12 @@ export const advicePosts = [
 },
 {
   "slug": "dubinsko-ciscenje-hotelskih-tepisona-prije-sezone",
+  "relatedAdvice": [
+    "koliko-cesto-profesionalno-cistiti-tepisone",
+    "tvrdokorne-mrlje-na-hotelskim-tepisonima",
+    "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona",
+    "troskovnik-za-dubinsko-ciscenje-tepisona"
+  ],
   "seoTitle": "Čišćenje hotelskih tepisona prije sezone",
   "title": "Dubinsko čišćenje hotelskih tepisona prije turističke sezone",
   "description": "Kako organizirati čišćenje hotelskih soba, hodnika i zajedničkih prostora prije sezone bez nepotrebnog zatvaranja i uz plan sušenja.",
