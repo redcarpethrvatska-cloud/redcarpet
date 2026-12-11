@@ -10,7 +10,7 @@ const downloads = [
  {format:'PDF',detail:'Cjeloviti cjenik za ispis i dijeljenje.',icon:'PDF',href:'#pdf',pdf:true},
  {format:'CSV',detail:'Cjenik za Excel i tablične programe.',icon:'CSV',href:base+'cjenik.csv'},
  {format:'XML',detail:'Strojno čitljivi podaci za integracije.',icon:'XML',href:base+'cjenik.xml'},
- {format:'HTML',detail:'Cjenik za pregled u web-pregledniku.',icon:'HTML',href:base+'cjenik.html'}
+ {format:'HTML',detail:'Cjenik za pregled u web-pregledniku.',icon:'HTML',href:base+'cjenik'}
 ];
 const archive = [{date:'16.11.2026.',base}];
 ---
@@ -71,7 +71,7 @@ const archive = [{date:'16.11.2026.',base}];
        <a href="#pdf" data-pdf="true" download="RedCarpet-Cjenik-2026-11-16.pdf">PDF ↓</a>
        <a href={entry.base+'cjenik.csv'} download>CSV ↓</a>
        <a href={entry.base+'cjenik.xml'} download>XML ↓</a>
-       <a href={entry.base+'cjenik.html'} download>HTML ↓</a>
+       <a href={entry.base+'cjenik'} download={`RedCarpet-Cjenik-${version}.html`}>HTML ↓</a>
       </div>
     ))}
    </section>

@@ -130,7 +130,7 @@ export const projectSeo = {
 	},
 	'ciscenje-tepiha-hotelski-restoran': {
 		seoTitle: 'Čišćenje svijetlog tepiha u restoranu | Red Carpet',
-		metaDescription: 'Projekt čišćenja svijetlog, šarenog tepiha u hotelskom restoranu uz ciljanu obradu mrlja od hrane.',
+		metaDescription: 'Dubinsko čišćenje svijetlog, šarenog tepiha u hotelskom restoranu. Pogledajte kako je Red Carpet ciljano obradio vidljive mrlje od hrane.',
 		h1: 'Dubinsko čišćenje svijetlog tepiha u hotelskom restoranu',
 		intro: 'U hotelskom restoranu Red Carpet čistio je svijetli šareni tepih izložen redovitoj uporabi i tragovima hrane. Svijetle podne obloge posebno naglašavaju razlike u zaprljanju, zbog čega je važna prethodna procjena stanja vlakana i lokalnih mrlja.',
 		scope: 'Opis postojećeg projekta navodi profesionalna sredstva i obradu visokom temperaturom. Takav pristup nije univerzalan za svaki materijal: odgovarajuća metoda određuje se prema konkretnoj oblozi.',
@@ -138,7 +138,7 @@ export const projectSeo = {
 	},
 	'ciscenje-bijelog-tepiha-500-m2': {
 		seoTitle: 'Čišćenje 500 m² bijelog tepiha | Red Carpet',
-		metaDescription: 'Primjer dubinskog čišćenja vrlo zaprljanog bijelog tepiha površine 500 m², izvedenog u jednom danu.',
+		metaDescription: 'Pogledajte kako je Red Carpet dubinski očistio 500 m² vrlo zaprljanog bijelog tepiha u jednom danu i kako je organizirao rad na velikoj površini.',
 		h1: 'Dubinsko čišćenje 500 m² bijelog tepiha u jednom danu',
 		intro: 'Red Carpet izveo je dubinsko čišćenje približno 500 m² bijelog tepiha u dvorani za proslave. Prema dokumentiranom opsegu, rad je izveden u jednom danu, što ovaj projekt čini primjerom organizacije većeg zahvata u ograničenom vremenskom okviru.',
 		scope: 'Bijeli tepih vrlo jasno pokazuje prometne tragove i lokalna zaprljanja. Pri pripremi takvog posla potrebno je odvojiti očekivani izgled nakon čišćenja od tvrdnji o potpunom uklanjanju svih trajnih promjena vlakana.',

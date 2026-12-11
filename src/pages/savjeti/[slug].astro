@@ -17,7 +17,7 @@ const matchingProjects = radovi.filter(project => post.relatedProjects?.includes
 const faqLd = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:post.faq.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))};
 const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,description:post.description,datePublished:published,...(post.image ? {image:new URL(post.image,'https://redcarpet.hr').toString()} : {}),author:{'@type':'Organization',name:'Red Carpet'},publisher:{'@type':'Organization',name:'Red Carpet'},mainEntityOfPage:'https://redcarpet.hr/savjeti/'+post.slug+'/'};
 ---
-<Layout title={post.title+' | Red Carpet'} description={post.description}>
+<Layout title={(post.seoTitle ?? post.title)+' | Red Carpet'} description={post.description} ogImage={post.image}>
 <TopBar/><Header/>
 <main id="glavni-sadrzaj">
 <article class="section"><div class="container advice">

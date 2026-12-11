@@ -16,7 +16,7 @@ const serviceSchema = {
   description: service.description,
   url: new URL(Astro.url.pathname, 'https://redcarpet.hr').href,
   areaServed: { '@type': 'Country', name: 'Hrvatska' },
-  provider: { '@type': 'LocalBusiness', name: 'Red Carpet', url: 'https://redcarpet.hr/', telephone: '+385913393333' },
+  provider: { '@id': 'https://redcarpet.hr/#red-carpet' },
 };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />

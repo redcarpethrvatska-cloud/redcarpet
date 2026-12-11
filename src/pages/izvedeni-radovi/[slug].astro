@@ -4,12 +4,15 @@ import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { radovi } from '../../data/izvedeniRadovi.js';
+import portfolioCardImages from '../../generated/portfolio-card-images.json';
 
 export function getStaticPaths() {
 	return radovi.map((rad) => ({ params: { slug: rad.slug }, props: { rad } }));
 }
 
 const { rad } = Astro.props;
+const coverVariants = portfolioCardImages[rad.slug] ?? [];
+const coverSrcset = coverVariants.map(({ src, width }) => `${src} ${width}w`).join(', ');
 const projectUrl = `https://redcarpet.hr/izvedeni-radovi/${rad.slug}/`;
 const isChair = /stolice|separe|fotelje|tapeciran|tapaciran/i.test([rad.slug, rad.h1, rad.category].join(' '));
 const isImpregnation = /impregnacij/i.test([rad.slug, rad.h1].join(' '));
@@ -43,7 +46,7 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 	.slice(0, 3);
 ---
 
-<Layout title={rad.seoTitle} description={rad.metaDescription}>
+<Layout title={rad.seoTitle} description={rad.metaDescription} ogImage={rad.images[0]}>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 	<TopBar />
 	<Header />
@@ -60,7 +63,10 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 				{rad.images.length > 0 && (
 					<figure class="project-hero">
 						<a class="gallery__link" href={rad.images[0]} target="_blank" rel="noopener" aria-label="Otvori naslovnu fotografiju u punoj veličini">
-							<img class="hero-img" src={rad.images[0]} alt={rad.imageAlts[0]} width="1200" height="680" loading="eager" fetchpriority="high" decoding="async" />
+							<picture>
+								{coverSrcset && <source media="(max-width: 720px)" srcset={coverSrcset} sizes="(max-width: 680px) 96vw, 680px" />}
+								<img class="hero-img" src={rad.images[0]} alt={rad.imageAlts[0]} width={coverVariants[0]?.width ?? 1200} height={coverVariants[0]?.height ?? 680} loading="eager" fetchpriority="high" decoding="async" />
+							</picture>
 						</a>
 						<figcaption>Fotografija stvarno izvedenih radova Red Carpet</figcaption>
 					</figure>
