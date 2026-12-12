@@ -82,6 +82,7 @@ const advice = [
 
 const title = 'Dubinsko čišćenje tepisona za hotele i urede | Red Carpet';
 const description = 'Dubinsko čišćenje i pranje tepisona za hotele, urede i poslovne objekte u Zagrebu i diljem Hrvatske. Zatražite ponudu za veće površine.';
+const socialVideo = 'https://redcarpet.hr/videos/dubinsko-ciscenje-tepisona-video.mp4';
 const service = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -95,6 +96,14 @@ const service = {
 };
 ---
 <Layout title={title} description={description} ogImage="/media/tepisoni-landing/project-photo-01-960.webp">
+  <Fragment slot="social-meta">
+    <meta property="og:video" content={socialVideo} />
+    <meta property="og:video:url" content={socialVideo} />
+    <meta property="og:video:secure_url" content={socialVideo} />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="480" />
+    <meta property="og:video:height" content="854" />
+  </Fragment>
   <TopBar />
   <Header />
   <main id="glavni-sadrzaj" class="landing">
