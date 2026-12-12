@@ -65,7 +65,7 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 						<a class="gallery__link" href={rad.images[0]} target="_blank" rel="noopener" aria-label="Otvori naslovnu fotografiju u punoj veličini">
 							<picture>
 								{coverSrcset && <source media="(max-width: 720px)" srcset={coverSrcset} sizes="(max-width: 680px) 96vw, 680px" />}
-								<img class="hero-img" src={rad.images[0]} alt={rad.imageAlts[0]} width={coverVariants[0]?.width ?? 1200} height={coverVariants[0]?.height ?? 680} loading="eager" fetchpriority="high" decoding="async" />
+								<img class="hero-img" style={rad.slug === "dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb" ? "object-position: center top;" : undefined} src={rad.images[0]} alt={rad.imageAlts[0]} width={coverVariants[0]?.width ?? 1200} height={coverVariants[0]?.height ?? 680} loading="eager" fetchpriority="high" decoding="async" />
 							</picture>
 						</a>
 						<figcaption>Fotografija stvarno izvedenih radova Red Carpet</figcaption>
