@@ -13,16 +13,18 @@ interface Props {
 
 const { slotName, alt = '', sizes, widths = [480, 960], eager = false, ratio = 16 / 9 } = Astro.props;
 const base = '/media/tepisoni-landing/' + slotName;
-const variants = widths
+const isZagrebProject = slotName === 'project-photo-01';
+const originalProjectPhoto = '/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb/hotel-zagreb-konferencijske-dvorane-tepison-01.webp';
+const variants = (isZagrebProject ? [] : widths)
   .map(width => ({ width, url: base + '-' + width + '.webp' }))
   .filter(variant => mediaExists(variant.url));
-const intrinsicWidth = variants.at(-1)?.width ?? widths.at(-1)!;
-const src = variants.at(-1)?.url ?? (mediaExists(base + '.webp') ? base + '.webp' : undefined);
+const intrinsicWidth = isZagrebProject ? 672 : (variants.at(-1)?.width ?? widths.at(-1)!);
+const src = isZagrebProject ? originalProjectPhoto : (variants.at(-1)?.url ?? (mediaExists(base + '.webp') ? base + '.webp' : undefined));
 ---
 <div class="photo" data-media={slotName} aria-hidden={!alt || !src ? 'true' : undefined}>
   {src ? (
     <img src={src} srcset={variants.length > 1 ? variants.map(({ url, width }) => url + ' ' + width + 'w').join(', ') : undefined}
-      sizes={sizes} alt={alt} width={intrinsicWidth} height={Math.round(intrinsicWidth / ratio)} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+      sizes={sizes} alt={alt} width={intrinsicWidth} height={isZagrebProject ? 1440 : Math.round(intrinsicWidth / ratio)} style={isZagrebProject ? 'object-position: center 34.47%;' : undefined} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   ) : (
     <Icon name="photo" />
   )}
