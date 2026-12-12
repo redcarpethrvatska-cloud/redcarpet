@@ -11,7 +11,7 @@
     "test:seo": "node tests/seo-check.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "prebuild": "node scripts/assemble-hotel-80-video.mjs"
+    "prebuild": "node scripts/assemble-hotel-80-video.mjs && node scripts/crop-zagreb-project.mjs"
   },
   "dependencies": {
     "astro": "^7.1.3",

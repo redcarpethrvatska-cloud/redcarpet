@@ -14,7 +14,7 @@ interface Props {
 const { slotName, alt = '', sizes, widths = [480, 960], eager = false, ratio = 16 / 9 } = Astro.props;
 const base = '/media/tepisoni-landing/' + slotName;
 const isZagrebProject = slotName === 'project-photo-01';
-const originalProjectPhoto = '/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb/hotel-zagreb-konferencijske-dvorane-tepison-01.webp';
+const originalProjectPhoto = '/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb/hotel-zagreb-konferencijske-dvorane-tepison-crop-05.webp';
 const variants = (isZagrebProject ? [] : widths)
   .map(width => ({ width, url: base + '-' + width + '.webp' }))
   .filter(variant => mediaExists(variant.url));
@@ -24,7 +24,7 @@ const src = isZagrebProject ? originalProjectPhoto : (variants.at(-1)?.url ?? (m
 <div class="photo" data-media={slotName} aria-hidden={!alt || !src ? 'true' : undefined}>
   {src ? (
     <img src={src} srcset={variants.length > 1 ? variants.map(({ url, width }) => url + ' ' + width + 'w').join(', ') : undefined}
-      sizes={sizes} alt={alt} width={intrinsicWidth} height={isZagrebProject ? 1440 : Math.round(intrinsicWidth / ratio)} style={isZagrebProject ? 'object-position: center 34.9%;' : undefined} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+      sizes={sizes} alt={alt} width={intrinsicWidth} height={isZagrebProject ? 381 : Math.round(intrinsicWidth / ratio)}  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   ) : (
     <Icon name="photo" />
   )}
@@ -42,6 +42,6 @@ const src = isZagrebProject ? originalProjectPhoto : (variants.at(-1)?.url ?? (m
 
   img { width: 100%; height: 100%; object-fit: cover; }
   .photo[data-media="project-photo-01"] { position: relative; min-height: 0; min-width: 0; display: block; }
-  .photo[data-media="project-photo-01"] img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; object-fit: cover; object-position: center 34.9%; }
+  .photo[data-media="project-photo-01"] img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; object-fit: contain; object-position: center; }
   .photo > :global(svg) { width: 34px; height: 34px; }
 </style>
