@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { advicePosts } from '../../data/advicePosts.js';
+import { getPublishedScheduledPosts, scheduledPostUrl } from '../../lib/scheduledPosts.js';
 import { advicePublishedDates, adviceReadingMinutes, formatPublishedDate } from '../../lib/articleMeta.js';
 
 const newsPosts = [
@@ -32,7 +33,11 @@ const featuredPostUrls = [
   '/savjeti/cijena-dubinskog-ciscenja-tepisona-po-m2-poslovni-objekti/',
   '/savjeti/dubinsko-ciscenje-hotelskih-tepisona-prije-sezone/',
 ];
-const cards = [...newsPosts, ...adviceCards];
+const scheduledCards = getPublishedScheduledPosts().map(post => ({
+  ...post, href: scheduledPostUrl(post), published: post.publishedAt,
+  minutes: adviceReadingMinutes(post)
+}));
+const cards = [...newsPosts, ...adviceCards, ...scheduledCards];
 const featuredPosts = featuredPostUrls
   .map(href => cards.find(post => post.href === href))
   .filter(Boolean);

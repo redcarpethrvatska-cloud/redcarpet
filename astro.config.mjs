@@ -1,10 +1,23 @@
 // @ts-check
 import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
+import { getPublishedScheduledPosts, scheduledPostUrl } from './src/lib/scheduledPosts.js';
 import { generatePortfolioCardImages } from './scripts/portfolio-card-images.mjs';
 
 export default defineConfig({
   integrations: [{
+    name: 'scheduled-article-sitemap',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        const sitemap = new URL('sitemap.xml', dir);
+        const xml = await readFile(sitemap, 'utf8');
+        const entries = getPublishedScheduledPosts().map(post =>
+          '  <url><loc>https://redcarpet.hr' + scheduledPostUrl(post) + '</loc></url>'
+        ).join('\n');
+        if (entries) await writeFile(sitemap, xml.replace('</urlset>', entries + '\n</urlset>'));
+      },
+    },
+  }, {
     name: 'portfolio-card-images',
     hooks: {
       'astro:config:setup': async ({ command }) => {
@@ -31,3 +44,4 @@ export default defineConfig({
     },
   }],
 });
+
