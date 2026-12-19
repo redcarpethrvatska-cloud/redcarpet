@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { advicePosts } from '../../data/advicePosts.js';
+import { getPublishedScheduledPosts } from '../../lib/scheduledPosts.js';
+import { advicePublishedDates, adviceReadingMinutes, formatPublishedDate } from '../../lib/articleMeta.js';
+import { radovi } from '../../data/izvedeniRadovi.js';
+export function getStaticPaths(){ return getPublishedScheduledPosts().filter(post => post.category === 'Novosti').map(post=>({params:{slug:post.slug},props:{post}})); }
+const {post}=Astro.props;
+const published = post.publishedAt ?? advicePublishedDates[post.slug];
+const minutes = adviceReadingMinutes(post);
+const relatedAdvice = post.relatedAdvice
+  ? post.relatedAdvice.map(slug => advicePosts.find(candidate => candidate.slug === slug)).filter(Boolean)
+  : advicePosts.filter(candidate => candidate.slug !== post.slug).slice(0, 4);
+const matchingProjects = radovi.filter(project => post.relatedProjects?.includes(project.slug));
+const faqLd = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:post.faq.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))};
+const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,description:post.description,datePublished:published,...(post.image ? {image:new URL(post.image,'https://redcarpet.hr').toString()} : {}),author:{'@type':'Organization',name:'Red Carpet'},publisher:{'@type':'Organization',name:'Red Carpet'},mainEntityOfPage:'https://redcarpet.hr/novosti/'+post.slug+'/'};
+---
+<Layout title={(post.seoTitle ?? post.title)+' | Red Carpet'} description={post.description} ogImage={post.image}>
+<Header/>
+<main id="glavni-sadrzaj">
+<article class="section"><div class="container advice">
+<nav aria-label="Putanja"><a href="/">Početna</a> / <a href="/savjeti/">Savjeti</a></nav>
+<span class="eyebrow">Novosti · Red Carpet</span>
+<h1>{post.title}</h1>
+<div class="article-meta"><span>Autor: Red Carpet</span><span aria-hidden="true">·</span><time datetime={published}>{formatPublishedDate(published)}</time><span aria-hidden="true">·</span><span>{minutes} min čitanja</span></div>
+<p class="lead">{post.intro ?? post.description}</p>
+{post.image ? (
+  <img class="cover" src={post.image} alt={post.imageAlt ?? post.title} width={post.imageWidth ?? 1200} height={post.imageHeight ?? 800} style={post.scheduled ? "aspect-ratio:auto;object-fit:contain" : undefined} decoding="async" fetchpriority="high" />
+) : (
+  <div class="cover cover--empty" aria-hidden="true"></div>
+)}
+{post.imageCaption && <p class="image-caption">{post.imageCaption}</p>}
+{post.sections.map(([title,body])=><section><h2>{title}</h2>{body.split('\n\n').map(paragraph => <p>{paragraph}</p>)}</section>)}
+{post.faq.length > 0 && <section class="advice__faq"><h2>Česta pitanja</h2>{post.faq.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}</section>}
+{matchingProjects.length > 0 && <section class="advice__references"><h2>Primjeri izvedenih radova Red Carpet</h2><ul>{matchingProjects.map(project => <li><a href={"/izvedeni-radovi/"+project.slug+"/"}>{project.title}</a></li>)}</ul></section>}
+<section class="advice__cta"><h2>Profesionalno čišćenje velikih površina</h2><p>Red Carpet izvodi B2B dubinsko čišćenje tepisona i većih količina tapeciranog namještaja u hotelima, tvrtkama i ustanovama diljem Hrvatske.</p><a href="/dubinsko-ciscenje-tepisona/">Više o dubinskom čišćenju tepisona</a>{post.scheduled && <p><a href="/cjenik/">Cjenik</a> · <a href="/izvedeni-radovi/">Pogledajte izvedene radove</a></p>}<p><a class="btn btn-primary" href="/#kontakt">Zatražite ponudu</a></p></section>
+{post.relatedLinks ? <><h2>Povezani savjeti i radovi</h2><ul>{post.relatedLinks.map(([label,href]) => <li><a href={href}>{label}</a></li>)}</ul></> : <><h2>{post.relatedAdvice ? 'Povezani savjeti' : 'Ostali stručni savjeti'}</h2>
+<ul>{relatedAdvice.map(relatedPost => <li><a href={`/savjeti/${relatedPost.slug}/`}>{relatedPost.title}</a></li>)}</ul></>}
+</div></article></main><Footer/>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+{post.faq.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+</Layout>
+<style>
+.image-caption{font-size:.875rem;color:#666;margin-top:-.7rem}.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;color:#666;font-size:.9rem;margin:.25rem 0 1rem}.article-meta time{font-variant-numeric:tabular-nums}.advice{max-width:880px}.advice nav{font-size:.9rem;margin-bottom:1.75rem}.advice h1{margin:.5rem 0 1rem;line-height:1.15}.lead{font-size:1.16rem;line-height:1.7}.cover{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;border-radius:9px;margin:1.25rem 0}.cover--empty{background:#f6f6f6}.advice section{margin:2.4rem 0}.advice p{line-height:1.8}.advice h2{margin:0 0 .9rem}.advice li{margin:.7rem 0}.advice__faq h3{font-size:1.08rem;margin:1.25rem 0 .3rem}.advice__cta{background:#f6f6f6;padding:1.5rem;border-left:4px solid #e31e24}
+</style>

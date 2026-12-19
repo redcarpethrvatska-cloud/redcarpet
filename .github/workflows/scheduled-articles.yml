@@ -1,0 +1,29 @@
+name: Scheduled Red Carpet articles
+on:
+  schedule:
+    - cron: '0,20,40 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scheduled-red-carpet-articles
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/publish-scheduled-articles.mjs
+      - name: Trigger Cloudflare Pages build if a new article is due
+        run: |
+          git add src/data/scheduled-publication.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish scheduled Red Carpet article"
+          git push origin HEAD:main

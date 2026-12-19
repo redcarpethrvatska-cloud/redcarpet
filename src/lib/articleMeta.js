@@ -25,6 +25,7 @@ export function adviceReadingMinutes(post) {
   const content = [
     post.title,
     post.description,
+    post.intro ?? '',
     ...post.sections.flat(),
     ...post.faq.flat(),
   ].join(' ');
@@ -32,7 +33,9 @@ export function adviceReadingMinutes(post) {
 }
 
 export function formatPublishedDate(isoDate) {
+  if (isoDate.includes('T')) return new Intl.DateTimeFormat('hr-HR', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Europe/Zagreb' }).format(new Date(isoDate));
   const [year, month, day] = isoDate.split('-').map(Number);
   return new Intl.DateTimeFormat('hr-HR', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' })
     .format(new Date(Date.UTC(year, month - 1, day)));
 }
+
