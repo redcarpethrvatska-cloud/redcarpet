@@ -40,7 +40,7 @@ const projects = [
   {
     slug: 'dubinsko-ciscenje-tepisona-poslovna-zgrada-istra',
     photo: 'project-photo-03',
-    alt: 'Tepison u poslovnoj zgradi u Istri',
+    alt: 'Tepison u poslovnoj zgradi u Istri, projekt dubinskog čišćenja oko 400 m²',
     category: 'Poslovne zgrade · Istra · oko 400 m²',
     title: 'Dubinsko čišćenje poslovne zgrade u Istri',
     detail: 'Obrada približno 400 m² tepisona u poslovnoj zgradi.',
@@ -61,16 +61,18 @@ const reasons = [
   { icon: 'check', title: 'Iskustvo i pouzdanost', detail: 'Dokumentirani radovi u aktivnim objektima' },
   { icon: 'area', title: 'Velike kvadrature', detail: 'Po potrebi radimo po katovima ili zonama' },
   { icon: 'equipment', title: 'Profesionalna oprema', detail: 'Postupak prilagođen stanju i vrsti tepisona' },
-  { icon: 'clock', title: 'Fleksibilni termini', detail: 'Izvedba prema dogovoru s objektom' },
+  { icon: 'clock', title: 'Fleksibilni termini', detail: 'Noćni i vikend termini po dogovoru' },
 ] as const;
 
 const faq = [
   ['Radite li na području Zagreba?', 'Da. Radimo u Zagrebu i okolici te za veće poslovne projekte organiziramo dolazak diljem Hrvatske.'],
-  ['Možete li raditi izvan radnog vremena?', 'Da. Ovisno o opsegu i raspoloživosti, možemo dogovoriti večernje termine, rad vikendom ili etapnu izvedbu.'],
+  ['Možete li raditi izvan radnog vremena?', 'Da. Ovisno o opsegu i raspoloživosti, možemo dogovoriti noćne i vikend termine ili etapno čišćenje po katovima i zonama.'],
   ['Koliko traje sušenje tepisona?', 'Vrijeme sušenja ovisi o vrsti obloge, postupku, ventilaciji i temperaturi. Očekivano vrijeme za ponovno korištenje prostora dogovaramo pri planiranju radova.'],
   ['Možete li ukloniti sve mrlje?', 'Potpuno uklanjanje mrlja ne možemo jamčiti. Rezultat ovisi o vrsti i starosti mrlje, vlaknima i tome je li se promijenila boja ili struktura materijala.'],
   ['Za koje je prostore usluga namijenjena?', 'Za hotele, resorte, urede, poslovne zgrade, konferencijske dvorane, ustanove i druge poslovne objekte s ugrađenim tepisonima.'],
-  ['Kako se određuje cijena?', 'Individualnu ponudu pripremamo prema kvadraturi, stanju tepisona, lokaciji, pristupu prostoru i organizaciji izvođenja.'],
+  ['Kolika je cijena čišćenja tepisona po m²?', 'Cijenu po m² dogovaramo prema kvadraturi, stanju tepisona, lokaciji, pristupu prostoru i terminu. Za veće poslovne površine moguće je ugovoriti količinski rabat.'],
+  ['Možete li očistiti velike površine tepisona?', 'Da. Izvodimo projekte na stotinama četvornih metara. Dnevni kapacitet ovisi o pristupu, zaprljanosti i rasporedu prostorija.'],
+  ['Nudite li redovito održavanje hotelskih i uredskih tepisona?', 'Da. Prema frekvenciji korištenja i stanju površina dogovaramo periodično čišćenje, primjerice prije hotelske sezone ili izvan radnog vremena ureda.'],
   ['Je li dubinsko čišćenje tepisona isto što i kemijsko čišćenje?', 'U praksi se izrazi često koriste za istu uslugu, a konkretna metoda može se razlikovati. Postupak biramo prema materijalu i stanju tepisona.'],
 ];
 
@@ -80,8 +82,8 @@ const advice = [
   'ugovorno-ciscenje-tepisona-poslovne-zgrade',
 ].map(slug => advicePosts.find(post => post.slug === slug)!);
 
-const title = 'Dubinsko čišćenje tepisona za hotele i urede | Red Carpet';
-const description = 'Dubinsko čišćenje i pranje tepisona za hotele, urede i poslovne objekte u Zagrebu i diljem Hrvatske. Zatražite ponudu za veće površine.';
+const title = 'Pranje i dubinsko čišćenje tepisona | Red Carpet';
+const description = 'Profesionalno pranje tepisona za hotele, urede i poslovne objekte. Zagreb i cijela Hrvatska. Velike površine, noćni i vikend termini prema dogovoru.';
 const socialVideo = 'https://redcarpet.hr/videos/dubinsko-ciscenje-tepisona-video.mp4';
 const service = {
   '@context': 'https://schema.org',
@@ -92,7 +94,16 @@ const service = {
   url: 'https://redcarpet.hr/dubinsko-ciscenje-tepisona/',
   provider: { '@id': 'https://redcarpet.hr/#red-carpet' },
   areaServed: [{ '@type': 'Country', name: 'Hrvatska' }, { '@type': 'City', name: 'Zagreb' }],
+  image: 'https://redcarpet.hr/media/tepisoni-landing/hero-photo-960.webp',
   audience: { '@type': 'BusinessAudience', audienceType: 'Hoteli, resorti, uredi, ustanove i poslovni objekti' },
+};
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Početna', item: 'https://redcarpet.hr/' },
+    { '@type': 'ListItem', position: 2, name: 'Dubinsko čišćenje tepisona', item: service.url },
+  ],
 };
 ---
 <Layout title={title} description={description} ogImage="/media/tepisoni-landing/project-photo-01-960.webp">
@@ -113,7 +124,7 @@ const service = {
           <div class="hero-copy">
             <p class="hero-kicker">B2B USLUGE <span aria-hidden="true">|</span> CIJELA HRVATSKA</p>
             <h1 id="rc-title">Dubinsko čišćenje <span>i pranje tepisona</span></h1>
-            <p class="hero-intro">Dubinski čistimo ugrađene tepisone u hotelima, uredima i poslovnim objektima. Za veće površine radimo u Zagrebu i diljem Hrvatske, uz termin prilagođen radu objekta.</p>
+            <p class="hero-intro">Dubinski čistimo ugrađene tepisone u hotelima, uredima i poslovnim objektima. Radimo u Zagrebu i diljem Hrvatske, uključujući noćne i vikend termine prema dogovoru.</p>
             <div class="actions">
               <a class="landing-button primary" href={phone} aria-label="Nazovite nas na +385 91 339 3333"><Icon name="phone" /> Nazovite nas</a>
               <a class="landing-button secondary" href="#poslovni-upit">Zatražite B2B ponudu</a>
@@ -187,7 +198,8 @@ const service = {
             <h3>Dubinsko i kemijsko čišćenje tepisona</h3>
             <p>Tepison u hotelskim sobama, hodnicima, konferencijskim dvoranama i uredima čistimo prema vrsti podne obloge, stanju vlakana i uvjetima korištenja.</p>
             <p>Naziv „kemijsko čišćenje” u praksi pokriva različite postupke. Za strojno pranje odabiremo metodu nakon procjene obloge. Kad materijal to dopušta, primjenjujemo ekstrakcijsko čišćenje, kojim iz vlakana izvlačimo otopljenu nečistoću.</p>
-            <p>Za hotele, urede i konferencijske prostore pogledajte <a href={zagreb}>dubinsko čišćenje tepisona u Zagrebu</a>.</p>
+            <p>U hotelima čišćenje planiramo prema popunjenosti soba, terminima konferencija i prolaznosti hodnika. U uredskim prostorima radove možemo podijeliti po katovima ili odjelima kako bi se smanjili prekidi poslovanja. Kod zahtjevnijih projekata važno je unaprijed uskladiti pristup i uvjete sušenja s odgovornom osobom u objektu.</p>
+            <p>Za <a href="/ciscenje-hotela/">hotele i resorte</a> te <a href="/ciscenje-poslovnih-prostora/">poslovne prostore</a> nudimo pojedinačne projekte ili periodično održavanje. Pogledajte i <a href={zagreb}>dubinsko čišćenje tepisona u Zagrebu</a> s primjerima lokalnih radova.</p>
           </div>
           <div class="service-process">
             <h3>Kako organiziramo radove</h3>
@@ -203,13 +215,14 @@ const service = {
 
       <div class="landing-wrap info-grid">
         <section aria-labelledby="rc-pricing">
-          <div class="rubric"><h2 id="rc-pricing">Cijene čišćenja tepisona</h2></div>
+          <div class="rubric"><h2 id="rc-pricing">Cijena čišćenja tepisona po m²</h2></div>
           <p>Za svaki poslovni objekt pripremamo individualnu ponudu prema kvadraturi, stanju tepisona, lokaciji i organizaciji radova.</p>
           <ul class="pricing-list">
             <li>Količinski rabati za veće površine prema dogovoru</li>
             <li>Mogućnost periodičnog održavanja</li>
             <li>U ponudi definiramo obuhvat radova i termin</li>
           </ul>
+          <p>Za planiranje budžeta pogledajte <a class="text-link" href="/savjeti/cijena-dubinskog-ciscenja-tepisona-po-m2-poslovni-objekti/">što utječe na cijenu po m²</a>.</p>
           <a class="text-link" href="#poslovni-upit">Zatražite individualnu ponudu</a>
         </section>
 
@@ -269,6 +282,7 @@ const service = {
   </main>
   <Footer />
   <script type="application/ld+json" set:html={JSON.stringify(service)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 </Layout>
 
 <script>
