@@ -143,7 +143,7 @@ const breadcrumbs = {
           <div class="rubric"><h2 id="rc-video">Video <span>·</span> Red Carpet na terenu</h2></div>
           <div class="chair-videos">
             <figure><video controls playsinline preload="none" poster={projects[1].photo} aria-label="Video radova u hotelskom restoranu"><source src={video} type="video/mp4" /></video><figcaption>Čišćenje stolica u hotelskom restoranu</figcaption></figure>
-            <figure><video controls playsinline preload="none" poster={projects[2].photo} aria-label="Video radova u konferencijskoj sali"><source src={video2} type="video/mp4" /></video><figcaption>Čišćenje namještaja u konferencijskoj sali</figcaption></figure>
+            <figure><video class="chair-video-cover" controls muted playsinline preload="none" poster={projects[2].photo} aria-label="Video radova u konferencijskoj sali"><source src={video2} type="video/mp4" /></video><figcaption>Čišćenje namještaja u konferencijskoj sali</figcaption></figure>
           </div>
           <div class="rubric gallery-title"><h2>Stvarni radovi na terenu</h2></div>
           <a class="field-photo" href={'/izvedeni-radovi/' + projects[4].slug + '/'}><div class="photo"><img src={projects[4].photo} alt={projects[4].alt} width={projects[4].width} height={projects[4].height} loading="lazy" decoding="async" /></div><strong>{projects[4].title}</strong><p>{projects[4].detail}</p></a>
@@ -310,6 +310,7 @@ const breadcrumbs = {
   .chair-videos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
   .chair-videos figure { margin:0; min-width:0; }
   .chair-videos video { display:block; width:100%; aspect-ratio:3/4; object-fit:contain; background:#17171a; }
+  .chair-videos video.chair-video-cover { object-fit:cover; }
   .chair-videos figcaption { margin-top:.5rem; font-size:.9rem; font-weight:700; }
   .gallery-title { margin-top:1.6rem; }
   .field-photo { color:inherit; display:block; text-decoration:none; }
