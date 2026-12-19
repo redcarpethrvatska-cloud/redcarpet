@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ServiceDetail from '../components/ServiceDetail.astro';
@@ -40,7 +39,6 @@ const inquiryHref = '/#kontakt';
 const body=encodeURIComponent('Tvrtka/ustanova: \nLokacija: \nOkvirni opseg (m² / broj komada): \nŽeljeni termin: \nKontakt: \nNapomena: ');
 ---
 <Layout title={(service?.seoTitle ?? page.title) + ' | Red Carpet'} description={page.description}>
-  <TopBar />
   <Header />
   {service ? <ServiceDetail slug={serviceSlug} /> : isPartner ? <main id="glavni-sadrzaj" class="partner-page">
 <section class="section section--light partner-hero"><div class="container partner-hero-grid"><div><a href="/">← Početna</a><p class="eyebrow">RED CARPET · B2B KOOPERANTSKA SURADNJA</p><h1>Vi ugovarate posao. Mi ga izvršavamo.</h1><p>Profesionalno dubinsko čišćenje tepisona za servise i tvrtke za čišćenje diljem Hrvatske. Proširite ponudu bez kupnje specijalizirane opreme.</p><div class="partner-actions"><a class="btn btn-primary" href="#suradnja">Zatražite poslovnu suradnju</a><a class="btn btn-primary" href="tel:+385913393333">Nazovite nas</a></div></div><img src="/media/kooperanti/dubinsko-ciscenje-tepisona-naslovna.webp" alt="Red Carpet čisti tepison strojem u hodniku" width="940" height="788" fetchpriority="high" /></div></section>

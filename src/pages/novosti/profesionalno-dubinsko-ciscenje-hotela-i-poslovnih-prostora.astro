@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { formatPublishedDate } from '../../lib/articleMeta.js';
@@ -18,7 +17,7 @@ const articleLd = {
 };
 ---
 <Layout title={title} description={description} ogImage="/images/profesionalno-dubinsko-ciscenje-hotela-i-poslovnih-prostora.webp">
- <TopBar/><Header/>
+ <Header/>
  <main id="glavni-sadrzaj">
   <article class="section"><div class="container article">
    <nav aria-label="Putanja"><a href="/">Početna</a> / Novosti</nav>

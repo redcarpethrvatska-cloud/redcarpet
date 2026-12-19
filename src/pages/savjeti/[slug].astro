@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { advicePosts } from '../../data/advicePosts.js';
@@ -18,7 +17,7 @@ const faqLd = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:post
 const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,description:post.description,datePublished:published,...(post.image ? {image:new URL(post.image,'https://redcarpet.hr').toString()} : {}),author:{'@type':'Organization',name:'Red Carpet'},publisher:{'@type':'Organization',name:'Red Carpet'},mainEntityOfPage:'https://redcarpet.hr/savjeti/'+post.slug+'/'};
 ---
 <Layout title={(post.seoTitle ?? post.title)+' | Red Carpet'} description={post.description} ogImage={post.image}>
-<TopBar/><Header/>
+<Header/>
 <main id="glavni-sadrzaj">
 <article class="section"><div class="container advice">
 <nav aria-label="Putanja"><a href="/">Početna</a> / <a href="/savjeti/">Savjeti</a></nav>

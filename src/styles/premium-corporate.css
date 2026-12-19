@@ -29,7 +29,6 @@ h1,h2 { font-weight: 850; }
 .btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; box-shadow: 0 10px 25px rgba(227,30,36,.24); }
 .btn-outline-dark { border-color: #17171a; color: #17171a; }
 .btn-outline-dark:hover { background: #17171a; color: #fff; }
-.topbar { background: #050506 !important; color: #e8e8eb !important; }
 .site-header { background: #101012 !important; border-bottom: 1px solid rgba(255,255,255,.12) !important; box-shadow: none; }
 .site-header__inner { padding-block: .6rem !important; }
 .brand, .site-nav__list a { color: #f2f2f4 !important; }

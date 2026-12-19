@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactSection from '../components/ContactSection.astro';
@@ -78,7 +77,6 @@ const breadcrumbs = {
 };
 ---
 <Layout title={title} description={description} ogImage={hero.photo}>
-  <TopBar />
   <Header />
   <main id="glavni-sadrzaj" class="landing">
     <div>

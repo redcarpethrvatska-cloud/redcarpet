@@ -254,7 +254,6 @@ textarea:focus-visible,
 
 .section--dark :focus-visible,
 .hero :focus-visible,
-.topbar :focus-visible,
 footer :focus-visible {
 	outline-color: var(--white);
 }

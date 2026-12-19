@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Footer from '../components/Footer.astro';
@@ -17,7 +16,7 @@ const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage', mainEnti
 ---
 <Layout title="Pranje tepisona Zagreb | Čišćenje za hotele i tvrtke – Red Carpet" description="Pranje tepisona Zagreb: profesionalno čišćenje tepisona za hotele, urede i poslovne objekte. Velike površine, noćni i vikend termini, stvarni izvedeni radovi.">
  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
- <TopBar /><Header />
+ <Header />
  <main id="glavni-sadrzaj">
   <section class="section section--light">
    <div class="container intro">

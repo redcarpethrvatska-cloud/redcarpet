@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { radovi } from '../../data/izvedeniRadovi.js';
@@ -48,7 +47,6 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 
 <Layout title={rad.seoTitle} description={rad.metaDescription} ogImage={rad.images[0]}>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-	<TopBar />
 	<Header />
 	<main id="glavni-sadrzaj">
 		<article class="section project-article">
