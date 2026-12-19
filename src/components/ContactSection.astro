@@ -1,9 +1,10 @@
 ---
 interface Props {
   landingForm?: boolean;
+  furnitureForm?: boolean;
 }
 
-const { landingForm = false } = Astro.props;
+const { landingForm = false, furnitureForm = false } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 const socialLinks = [
 	{ name: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@REDCARPET-sp6kx' },
@@ -118,8 +119,8 @@ const socialLinks = [
                 </select>
               </div>
               <div>
-                <label for="area">{landingForm ? "Približna površina (m²) *" : "Približna površina (m²) ili broj komada *"}</label>
-                <input id="area" name="area" type="text" maxlength="80" placeholder={landingForm ? "npr. 400 m²" : "npr. 400 m² ili 250 stolica"} required />
+                <label for="area">{furnitureForm ? "Približan broj komada *" : landingForm ? "Približna površina (m²) *" : "Približna površina (m²) ili broj komada *"}</label>
+                <input id="area" name="area" type="text" maxlength="80" placeholder={furnitureForm ? "npr. 250 stolica, 10 fotelja" : landingForm ? "npr. 400 m²" : "npr. 400 m² ili 250 stolica"} required />
               </div>
             </div>
             <div class="form-row">
@@ -129,7 +130,7 @@ const socialLinks = [
 
 			<div class="form-row">
 				<label for="message">Kratka poruka <span aria-hidden="true">*</span></label>
-				<textarea id="message" name="message" rows="4" maxlength="3000" required></textarea>
+				<textarea id="message" name="message" rows="4" maxlength="3000" placeholder={furnitureForm ? "Vrsta presvlake, modeli stolica, stanje, duljina separea…" : undefined} required></textarea>
 			</div>
 
 			<div class="form-row form-row--checkbox">
