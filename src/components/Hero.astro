@@ -33,6 +33,11 @@ const highlights = [
 			</div>
 		</div>
 
+		<p class="hero__authenticity">
+			<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5 3.5 6v5.5c0 5 3.5 8.5 8.5 10 5-1.5 8.5-5 8.5-10V6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 12 2.6 2.6L16 9.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			<span><strong>Stvarne fotografije. Stvarni radovi.</strong> Na našoj stranici prikazujemo vlastite fotografije radova – bez AI generiranih slika.</span>
+		</p>
+
 		<ul class="hero__highlights">
 			{highlights.map((item) => (
 				<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.2 16.6-4.3-4.3 1.8-1.8 2.5 2.5 8.1-8.1 1.8 1.8-9.9 9.9Z"/></svg><span>{item}</span></li>
@@ -59,6 +64,9 @@ const highlights = [
 	.hero__primary { box-shadow: 0 12px 30px rgba(227, 30, 36, 0.3); }
 	.hero__primary span { font-size: 1.2rem; transition: transform 0.2s ease; }
 	.hero__primary:hover span { transform: translateX(3px); }
+	.hero__authenticity { display: flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; margin: clamp(1.35rem, 3vh, 2rem) 0 1.35rem; padding: .8rem 1rem; border: 1px solid rgba(227, 30, 36, .55); border-radius: 12px; background: rgba(8, 8, 10, .72); color: #fff; font-size: clamp(.9rem, 1.25vw, 1.05rem); line-height: 1.5; text-align: center; }
+	.hero__authenticity svg { flex: none; width: 26px; height: 26px; color: #ff4147; }
+	.hero__authenticity strong { font-weight: 850; }
 	.hero__highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: auto; padding-top: clamp(2.5rem, 7vh, 5rem); border-top: 1px solid rgba(255, 255, 255, 0.14); animation: content-rise 0.7s 0.35s ease-out both; }
 	.hero__highlights li { display: flex; align-items: flex-start; gap: 0.72rem; padding: 0.3rem clamp(1rem, 2.2vw, 2rem); color: #ededee; font-size: 0.89rem; font-weight: 650; line-height: 1.45; border-right: 1px solid rgba(255, 255, 255, 0.14); }
 	.hero__highlights li:first-child { padding-left: 0; }
@@ -89,6 +97,8 @@ const highlights = [
 		.hero__subtitle { max-width: 34rem; font-size: 1rem; line-height: 1.55; }
 		.hero__actions { flex-direction: column; }
 		.hero__actions .btn { width: 100%; }
+		.hero__authenticity { text-align: left; align-items: flex-start; padding: .8rem; margin-block: 1.2rem; }
+		.hero__authenticity strong { display: block; }
 		.hero__highlights { grid-template-columns: 1fr; gap: 0.7rem; padding-top: 1.4rem; }
 		.hero__highlights li { padding: 0; border-right: 0; font-size: 0.82rem; }
 		.hero__highlights svg { width: 19px; height: 19px; }
