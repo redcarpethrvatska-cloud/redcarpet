@@ -16,7 +16,7 @@ const sectors = [
 ];
 return [
   ...sectors.map(sector => ({ params: { slug: sector.slug }, props: { sector } })),
-  ...Object.keys(serviceDetails).map(slug => ({ params: { slug }, props: { serviceSlug: slug } })),
+  ...Object.keys(serviceDetails).filter(slug => slug !== 'ciscenje-tapeciranih-stolica').map(slug => ({ params: { slug }, props: { serviceSlug: slug } })),
 ];
 }
 const { sector, serviceSlug } = Astro.props;
