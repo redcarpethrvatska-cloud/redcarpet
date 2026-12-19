@@ -1,0 +1,320 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Icon from '../components/tepisoni-landing/Icon.astro';
+import { advicePosts } from '../data/advicePosts.js';
+import { serviceDetails } from '../data/serviceDetails.js';
+import mediaMap from '../data/portfolioMediaMap.json';
+
+const phone = 'tel:+385913393333';
+const email = 'mailto:redcarpet.hrvatska@gmail.com?subject=' + encodeURIComponent('B2B upit – dubinsko čišćenje stolica');
+const original = serviceDetails['ciscenje-tapeciranih-stolica'];
+const audiences = [
+  { icon: 'hotel', title: 'Hoteli i restorani', detail: 'Stolice, separei, fotelje i sofe' },
+  { icon: 'office', title: 'Tvrtke i uredi', detail: 'Uredske i konferencijske stolice' },
+  { icon: 'area', title: 'Konferencijske dvorane', detail: 'Veće količine tapeciranih sjedala' },
+  { icon: 'equipment', title: 'Profesionalna oprema', detail: 'Čišćenje prema vrsti presvlake' },
+] as const;
+const projectDetails = [
+  ['Hoteli · Opatija', 'Dubinsko čišćenje i impregnacija stolica u hotelskom predvorju', 'Čišćenje i zasebna zaštitna obrada tekstilnih presvlaka.'],
+  ['Hoteli · oko 300 stolica', 'Čišćenje stolica i separea u hotelskom restoranu', 'Oko 300 stolica i 30 metara separea.'],
+  ['Konferencijska sala · Opatija', 'Čišćenje stolica i tapeciranog namještaja', 'Profesionalno čišćenje namještaja u konferencijskoj sali.'],
+  ['Grand Hotel Adriatic · Opatija', 'Čišćenje i impregnacija 550 stolica', 'Radovi na tapeciranim sjedalicama konferencijske dvorane.'],
+  ['Hotel · Zagreb', 'Dubinsko čišćenje sofa u hotelskom lounge prostoru', 'Radovi organizirani nakon 23 sata.'],
+];
+const projects = original.projects.map(([slug, filename, alt, , width, height], index) => {
+  const [category, title, detail] = projectDetails[index];
+  return { slug, photo: '/media/izvedeni-radovi/' + slug + '/' + filename, alt, width, height, category, title, detail };
+});
+const [featured, ...moreProjects] = [projects[0], projects[1], projects[3], projects[2]];
+const video = mediaMap['stolice-hotelski-restoran'].videos[0].path;
+const video2 = mediaMap['kemijsko-ciscenje-tapeciranog-namjestaja-konferencijska-sala-opatija'].videos[0].path;
+const hero = projects[0];
+const contact = projects[3];
+const reasons = [
+  { icon: 'people', title: 'Isključivo B2B', detail: 'Hoteli, restorani, tvrtke i ustanove' },
+  { icon: 'check', title: 'Dokumentirani radovi', detail: 'Stvarni projekti i fotografije' },
+  { icon: 'area', title: 'Veće količine', detail: 'Organizacija čišćenja po zonama' },
+  { icon: 'equipment', title: 'Profesionalna oprema', detail: 'Postupak prema materijalu presvlake' },
+  { icon: 'clock', title: 'Fleksibilni termini', detail: 'Noćni i vikend termini po dogovoru' },
+] as const;
+const faq = [
+  ['Radite li u Zagrebu i ostatku Hrvatske?', 'Da. Za veće poslovne projekte radimo u Zagrebu, Istri, na Kvarneru, u Dalmaciji i diljem Hrvatske.'],
+  ...original.faq,
+  ['Koliko košta dubinsko čišćenje stolica po komadu?', 'Ponudu određujemo prema broju i modelu stolica, veličini presvlake, zaprljanosti, lokaciji i terminu. Za veće količine moguć je količinski rabat prema dogovoru.'],
+  ['Koliko traje sušenje tapeciranih stolica?', 'Vrijeme sušenja ovisi o materijalu, postupku, ventilaciji i temperaturi. Potrebno vrijeme dogovaramo prije radova.'],
+  ['Radite li noću ili vikendom?', 'Da, prema opsegu i raspoloživosti možemo raditi izvan radnog vremena objekta ili u etapama.'],
+  ['Čistite li i fotelje, klupe, separee i sofe?', 'Da. Usluga obuhvaća veće količine tapeciranog namještaja u poslovnim prostorima, uz procjenu svake vrste presvlake.'],
+];
+const advice = [
+  'ciscenje-300-tapeciranih-stolica-hoteli-restorani',
+  'znakovi-za-dubinsko-ciscenje-tapeciranog-namjestaja',
+  'profesionalno-ciscenje-konferencijskih-dvorana',
+].map(slug => advicePosts.find(post => post.slug === slug)!);
+const title = 'Dubinsko čišćenje stolica i namještaja za tvrtke | Red Carpet';
+const description = 'Dubinsko čišćenje tapeciranih stolica, fotelja i separea za hotele, restorane i urede. Zagreb i cijela Hrvatska. Ponude za veće količine.';
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Dubinsko čišćenje tapeciranih stolica i namještaja',
+  serviceType: 'Profesionalno dubinsko čišćenje stolica i tapeciranog namještaja za poslovne objekte',
+  description,
+  url: 'https://redcarpet.hr/ciscenje-tapeciranih-stolica/',
+  provider: { '@id': 'https://redcarpet.hr/#red-carpet' },
+  areaServed: [{ '@type': 'Country', name: 'Hrvatska' }, { '@type': 'City', name: 'Zagreb' }],
+  image: 'https://redcarpet.hr' + hero.photo,
+  audience: { '@type': 'BusinessAudience', audienceType: 'Hoteli, restorani, uredi, ustanove i konferencijski centri' },
+};
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Početna', item: 'https://redcarpet.hr/' },
+    { '@type': 'ListItem', position: 2, name: 'Dubinsko čišćenje stolica', item: service.url },
+  ],
+};
+---
+<Layout title={title} description={description} ogImage={hero.photo}>
+  <TopBar />
+  <Header />
+  <main id="glavni-sadrzaj" class="landing">
+    <div>
+      <section class="landing-hero" aria-labelledby="rc-title">
+        <div class="landing-wrap hero-inner">
+          <div class="hero-copy">
+            <p class="hero-kicker">B2B USLUGE <span aria-hidden="true">|</span> CIJELA HRVATSKA</p>
+            <h1 id="rc-title">Dubinsko čišćenje <span>tapeciranih stolica</span></h1>
+            <p class="hero-intro">Profesionalno čistimo veće količine tapeciranih stolica, fotelja i namještaja u hotelima, restoranima, uredima i dvoranama. Zagreb i cijela Hrvatska, uz noćne i vikend termine po dogovoru.</p>
+            <div class="actions">
+              <a class="landing-button primary" href={phone} aria-label="Nazovite nas na +385 91 339 3333"><Icon name="phone" /> Nazovite nas</a>
+              <a class="landing-button secondary" href="#poslovni-upit">Zatražite B2B ponudu</a>
+            </div>
+            <p class="hero-phone"><a href={phone}>+385 91 339 3333</a></p>
+            <ul class="regions" aria-label="Područja rada">
+              <li>Zagreb</li><li>Istra</li><li>Kvarner</li><li>Dalmacija</li><li>Cijela Hrvatska</li>
+            </ul>
+          </div>
+          <div class="hero-photo">
+            <div class="photo"><img src={hero.photo} alt={hero.alt} width={hero.width} height={hero.height} loading="eager" fetchpriority="high" decoding="async" /></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="audience-band">
+        <ul class="landing-wrap icon-list audience-list" aria-label="Objekti i način rada">
+          {audiences.map(({ icon, title, detail }) => <li><Icon name={icon} /><div><strong>{title}</strong><p>{detail}</p></div></li>)}
+        </ul>
+      </div>
+
+      <div class="landing-wrap portal">
+        <section aria-labelledby="rc-projects">
+          <div class="rubric">
+            <h2 id="rc-projects">Izvedeni radovi</h2>
+            <a href="/izvedeni-radovi/">Pogledajte sve radove</a>
+          </div>
+          <article class="feature">
+            <a href={'/izvedeni-radovi/' + featured.slug + '/'}>
+              <div class="project-photo feature-photo"><div class="photo"><img src={featured.photo} alt={featured.alt} width={featured.width} height={featured.height} loading="lazy" decoding="async" /></div></div>
+              <p class="project-meta">{featured.category}</p>
+              <h3>{featured.title}</h3>
+            </a>
+            <p class="project-detail">{featured.detail}</p>
+          </article>
+          <div class="small-projects">
+            {moreProjects.map(project => (
+              <article>
+                <a href={'/izvedeni-radovi/' + project.slug + '/'}>
+                  <div class="project-photo"><div class="photo"><img src={project.photo} alt={project.alt} width={project.width} height={project.height} loading="lazy" decoding="async" /></div></div>
+                  <div>
+                    <p class="project-meta">{project.category}</p>
+                    <h3>{project.title}</h3>
+                    <p class="project-detail">{project.detail}</p>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="rc-video">
+          <div class="rubric"><h2 id="rc-video">Video <span>·</span> Red Carpet na terenu</h2></div>
+          <div class="chair-videos">
+            <figure><video controls playsinline preload="none" poster={projects[1].photo} aria-label="Video radova u hotelskom restoranu"><source src={video} type="video/mp4" /></video><figcaption>Čišćenje stolica u hotelskom restoranu</figcaption></figure>
+            <figure><video controls playsinline preload="none" poster={projects[2].photo} aria-label="Video radova u konferencijskoj sali"><source src={video2} type="video/mp4" /></video><figcaption>Čišćenje namještaja u konferencijskoj sali</figcaption></figure>
+          </div>
+          <div class="rubric gallery-title"><h2>Stvarni radovi na terenu</h2></div>
+          <a class="field-photo" href={'/izvedeni-radovi/' + projects[4].slug + '/'}><div class="photo"><img src={projects[4].photo} alt={projects[4].alt} width={projects[4].width} height={projects[4].height} loading="lazy" decoding="async" /></div><strong>{projects[4].title}</strong><p>{projects[4].detail}</p></a>
+        </section>
+      </div>
+
+      <section class="reasons-band" aria-labelledby="rc-reasons">
+        <div class="landing-wrap">
+          <div class="rubric"><h2 id="rc-reasons">Zašto Red Carpet?</h2></div>
+          <ul class="icon-list reasons-list">
+            {reasons.map(({ icon, title, detail }) => <li><Icon name={icon} /><div><strong>{title}</strong><p>{detail}</p></div></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="landing-wrap service" aria-labelledby="rc-service">
+        <div class="rubric"><h2 id="rc-service">Profesionalno čišćenje stolica i tapeciranog namještaja</h2></div>
+        <div class="service-columns">
+          <div class="service-copy">
+            <h3>Dubinsko i kemijsko čišćenje namještaja</h3>
+            <p>Tapecirane stolice u hotelima, restoranima i poslovnim prostorima svakodnevno su izložene mrljama i nakupljanju nečistoća. Postupak biramo prema materijalu, konstrukciji i stanju presvlake.</p>
+            {original.scope.map(([heading, detail]) => <p><strong>{heading}.</strong> {detail}</p>)}
+            <p>Za <a href="/ciscenje-hotela/">hotele i resorte</a> te <a href="/ciscenje-poslovnih-prostora/">poslovne prostore</a> dogovaramo pojedinačne projekte ili periodično održavanje. Po potrebi se može ugovoriti <a href="/impregnacija-tekstila/">impregnacija tekstila</a> nakon potpunog sušenja odgovarajuće presvlake.</p>
+            <p>Za cjelovito održavanje prostora dostupno je i <a href="/dubinsko-ciscenje-tepisona/">dubinsko čišćenje tepisona</a>.</p>
+          </div>
+          <div class="service-process">
+            <h3>Kako organiziramo radove</h3>
+            <ol>
+              <li><strong>Procjena</strong> Provjeravamo vrstu presvlake, zaprljanost, broj komada i obuhvat čišćenja.</li>
+              <li><strong>Dogovor termina</strong> Usklađujemo redoslijed i vrijeme sušenja s radom objekta.</li>
+              <li><strong>Obrada i čišćenje</strong> Mrlje obrađujemo pojedinačno, a ekstrakcijsko čišćenje koristimo kada materijal to dopušta.</li>
+              <li><strong>Periodično održavanje</strong> Po potrebi dogovaramo održavanje prema intenzitetu korištenja namještaja.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <div class="landing-wrap info-grid">
+        <section aria-labelledby="rc-pricing">
+          <div class="rubric"><h2 id="rc-pricing">Cijena čišćenja stolica po komadu</h2></div>
+          <p>Individualnu ponudu pripremamo prema broju i vrsti komada, veličini presvlake, zaprljanosti, lokaciji i organizaciji radova.</p>
+          <ul class="pricing-list">
+            <li>Količinski rabati za veći broj stolica prema dogovoru</li>
+            <li>Mogućnost periodičnog održavanja</li>
+            <li>U ponudi definiramo obuhvat radova i termin</li>
+          </ul>
+          <p>Za preciznu ponudu pošaljite broj komada po modelu, duljinu separea i fotografije presvlaka.</p>
+          <a class="text-link" href="#poslovni-upit">Zatražite individualnu ponudu</a>
+        </section>
+
+        <section aria-labelledby="rc-coverage">
+          <div class="rubric"><h2 id="rc-coverage">Područje rada</h2></div>
+          <div class="coverage">
+            <svg viewBox="0 0 225 202" width="225" height="202" aria-hidden="true">
+              <!-- Simplified public-domain Natural Earth boundary. -->
+              <path d="M194.5 35.7L203.2 53.5L214.7 66.6L200.8 83.9L184.5 73.7L159.6 74.3L128.7 66.7L111.9 67.7L104.1 77.3L91.1 66.7L83.6 85.8L101.2 107.3L109 121.6L125.6 138.7L139.3 148.9L152.9 168.1L184.8 185.6L180.8 193.4L147 176.4L126.1 159.8L93.2 146.1L62.9 112.3L70.1 108.8L53.7 89.5L53.1 74L29.9 66.7L18.9 86.6L8.3 71.2L9.1 55.2L10.3 54.4L35.4 56L42 48.3L54.3 55.8L68.4 56.7L68.3 43.8L80.8 39.1L84.3 20.5L112.9 8.3L124.4 14L151.3 33.7L181 42.5L194.5 35.7Z" />
+              <circle cx="91.9" cy="40.2" r="4.3" /><circle cx="15.2" cy="68.7" r="3.3" /><circle cx="36.4" cy="62.3" r="3.3" /><circle cx="108.4" cy="146" r="3.3" />
+            </svg>
+            <ul><li>Zagreb i okolica</li><li>Istra</li><li>Kvarner</li><li>Dalmacija</li><li>Cijela Hrvatska</li></ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="rc-faq">
+          <div class="rubric"><h2 id="rc-faq">Česta pitanja</h2></div>
+          {faq.map(([question, answer]) => <details class="faq-item"><summary>{question}</summary><p>{answer}</p></details>)}
+        </section>
+      </div>
+
+      <section class="landing-wrap advice" aria-labelledby="rc-advice">
+        <div class="rubric"><h2 id="rc-advice">Savjeti i novosti</h2><a href="/savjeti/">Svi savjeti</a></div>
+        <div class="advice-items">
+          {advice.map(post => (
+            <article>
+              <h3><a href={'/savjeti/' + post.slug + '/'}>{post.title}</a></h3>
+              <p>{post.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="landing-contact" aria-labelledby="rc-contact">
+        <div class="landing-wrap">
+          <div class="contact-inner">
+            <div class="contact-copy">
+              <h2 id="rc-contact">Trebate profesionalno čišćenje stolica?</h2>
+              <p>Pošaljite lokaciju, vrstu objekta, približan broj komada i željeni termin. Fotografije namještaja možete poslati e-mailom.</p>
+              <div class="actions">
+                <a class="landing-button primary" href={phone}><Icon name="phone" /> Nazovite nas</a>
+                <a class="landing-button secondary" href="#poslovni-upit">Pošaljite upit</a>
+              </div>
+              <a class="contact-email" href={email}>Pošaljite e-mail</a>
+            </div>
+            <div class="contact-photo"><div class="photo"><img src={contact.photo} alt={contact.alt} width={contact.width} height={contact.height} loading="lazy" decoding="async" /></div></div>
+          </div>
+          <details class="inquiry" id="poslovni-upit">
+            <summary>Obrazac za poslovni upit</summary>
+            <ContactSection landingForm furnitureForm />
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <a class="mobile-call" href={phone} aria-label="Nazovite Red Carpet"><Icon name="phone" /></a>
+  </main>
+  <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(service)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+</Layout>
+
+<script>
+  import { measurementConsentKey } from '../utils/measurement-consent';
+
+  const inquiry = document.querySelector<HTMLDetailsElement>('#poslovni-upit');
+  if (inquiry) {
+    const openFromHash = () => {
+      if (location.hash === '#' + inquiry.id) inquiry.open = true;
+    };
+    document.querySelectorAll<HTMLAnchorElement>('main a[href="#poslovni-upit"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        inquiry.open = true;
+        inquiry.scrollIntoView({ behavior: 'instant' });
+        inquiry.querySelector('summary')?.focus({ preventScroll: true });
+      });
+    });
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
+
+  const hero = document.querySelector('.landing-hero');
+  const mobileCall = document.querySelector('.mobile-call');
+  if (hero && mobileCall) {
+    const observer = new IntersectionObserver(([entry]) => {
+      mobileCall.toggleAttribute('data-visible', !entry.isIntersecting);
+    });
+    observer.observe(hero);
+  }
+
+  const tracking = window as Window & {
+    gtag?: (command: string, event: string, parameters: Record<string, string>) => void;
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[href="tel:+385913393333"]').forEach(link => {
+    link.addEventListener('click', () => {
+      try {
+        if (localStorage.getItem(measurementConsentKey) === 'yes') {
+          tracking.gtag?.('event', 'click_to_call', { page_type: 'b2b_upholstery_cleaning' });
+        }
+      } catch {
+        // A privacy setting must not interfere with the phone link.
+      }
+    });
+  });
+</script>
+
+<style>
+  @import '../styles/tepisoni-landing.css';
+  .photo { width:100%; height:100%; overflow:hidden; background:#f1f1f3; }
+  .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-photo .photo { position:absolute; inset:0; }
+  .contact-photo .photo { position:absolute; inset:0; }
+  .chair-videos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+  .chair-videos figure { margin:0; min-width:0; }
+  .chair-videos video { display:block; width:100%; aspect-ratio:3/4; object-fit:contain; background:#17171a; }
+  .chair-videos figcaption { margin-top:.5rem; font-size:.9rem; font-weight:700; }
+  .gallery-title { margin-top:1.6rem; }
+  .field-photo { color:inherit; display:block; text-decoration:none; }
+  .field-photo .photo { aspect-ratio:16/9; height:auto; margin-bottom:.65rem; }
+  .field-photo:hover strong { text-decoration:underline; }
+  .field-photo p { margin-top:.3rem; color:#55555d; }
+  @media(max-width:520px) { .chair-videos { gap:.6rem; } }
+</style>
