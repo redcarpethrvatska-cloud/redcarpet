@@ -29,7 +29,7 @@ h1,h2 { font-weight: 850; }
 .btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; box-shadow: 0 10px 25px rgba(227,30,36,.24); }
 .btn-outline-dark { border-color: #17171a; color: #17171a; }
 .btn-outline-dark:hover { background: #17171a; color: #fff; }
-.site-header { background: #101012 !important; border-bottom: 1px solid rgba(255,255,255,.12) !important; box-shadow: none; }
+.site-header { background: #101012 !important; border-bottom: 2px solid var(--red) !important; }
 .site-header__inner { padding-block: .6rem !important; }
 .brand, .site-nav__list a { color: #f2f2f4 !important; }
 .brand__name { font-weight: 900 !important; letter-spacing: -.045em !important; }
@@ -37,7 +37,8 @@ h1,h2 { font-weight: 850; }
 .site-nav__list a { transition: color .36s ease, text-shadow .36s ease !important; }
 .site-nav__list a::after { background: var(--red) !important; transition: right .36s cubic-bezier(.22,1,.36,1) !important; }
 .site-nav__list a:hover, .site-nav__list a:focus-visible { color: #fff !important; text-shadow: 0 0 12px rgba(255,255,255,.3); }
-.site-nav__list a:hover::after, .site-nav__list a:focus-visible::after { right: 0; }
+.site-nav__list a[aria-current] { color: #ff4147 !important; }
+.site-nav__list a:hover::after, .site-nav__list a:focus-visible::after, .site-nav__list a[aria-current]::after { right: 0; }
 .header-contact { transition: transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,background-color .3s ease !important; }
 .header-contact:hover { transform: translateY(-3px) scale(1.025); }
 .header-contact--whatsapp { color: #5be58a !important; background: rgba(37,211,102,.13) !important; }
@@ -74,7 +75,7 @@ input,textarea,select { border-radius: 8px; }
 #kontakt { scroll-margin-top: 2rem; }
 @media(max-width: 1359px) {
   .site-nav { background: #101012 !important; border-color: rgba(255,255,255,.15) !important; }
-  .site-nav__list a { border-color: rgba(255,255,255,.12) !important; }
+  .site-nav__list a { border-bottom-color: rgba(255,255,255,.12) !important; }
 }
 @media(max-width: 640px) {
   :root { --section-padding-y: 3.2rem; }

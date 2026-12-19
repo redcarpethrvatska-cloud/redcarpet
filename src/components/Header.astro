@@ -8,6 +8,16 @@ const navItems = [
 	{ label: 'O nama', href: '/#o-nama' },
 	{ label: 'Kontakt', href: '/#kontakt' },
 ];
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const sectorPaths = ['/ciscenje-hotela', '/ciscenje-domova-za-starije', '/ciscenje-vrtica-i-skola', '/ciscenje-poslovnih-prostora', '/suradnja-s-kooperantima'];
+const servicePaths = ['/dubinsko-ciscenje-tepisona', '/dubinsko-ciscenje-tepisona-zagreb', '/ciscenje-tapeciranih-stolica', '/ciscenje-madraca-za-ustanove', '/impregnacija-tekstila', '/cjenik'];
+const currentHref = path === '/' ? '/'
+	: path === '/izvedeni-radovi' || path.startsWith('/izvedeni-radovi/') ? '/izvedeni-radovi/'
+	: path === '/savjeti' || path.startsWith('/savjeti/') || path.startsWith('/novosti/') ? '/savjeti/'
+	: sectorPaths.includes(path) ? '/#industrije'
+	: servicePaths.includes(path) ? '/#usluge'
+	: '';
 ---
 
 <header class="site-header">
@@ -24,7 +34,7 @@ const navItems = [
 
 		<nav class="site-nav" id="primary-navigation" aria-label="Glavna navigacija">
 			<ul class="site-nav__list">
-				{navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+				{navItems.map((item) => <li><a href={item.href} aria-current={item.href === currentHref ? (path === item.href.replace(/\/+$/, '') || path === '/' ? 'page' : 'true') : undefined}>{item.label}</a></li>)}
 			</ul>
 
 			<div class="site-nav__actions">
@@ -48,8 +58,9 @@ const navItems = [
 </header>
 
 <style>
-	.site-header { position: sticky; top: 0; z-index: 100; background: #0d0d0f; color: var(--white); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-	.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: calc(var(--site-header-height) - 1px); max-width: 1440px; }
+	.site-header { position: sticky; top: 0; z-index: 100; background: #0d0d0f; color: var(--white); border-bottom: 2px solid var(--red); transition: box-shadow .25s ease; }
+	.site-header.is-scrolled { box-shadow: 0 7px 22px rgba(0,0,0,.24); }
+	.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: calc(var(--site-header-height) - 2px); max-width: 1440px; }
 	.brand { display: flex; flex-direction: column; flex-shrink: 0; text-decoration: none; color: var(--white); line-height: 1.1; white-space: nowrap; }
 	.brand__name { font-size: clamp(1.45rem, 2.1vw, 1.82rem); font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
 	.brand__name span, .brand__tagline { color: var(--red); }
@@ -65,11 +76,11 @@ const navItems = [
 	.nav-toggle[aria-expanded='true'] .nav-toggle__bars::after { top: 0; transform: rotate(-45deg); }
 
 	.site-nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(1rem, 2vw, 2rem); flex: 1; }
-	.site-nav__list { display: flex; align-items: center; gap: clamp(0.75rem, 1.45vw, 1.45rem); }
-	.site-nav__list a { position: relative; display: inline-block; padding: 0.7rem 0.05rem; text-decoration: none; font-weight: 650; font-size: 0.91rem; color: #d5d5d7; transition: color 0.2s ease; }
-	.site-nav__list a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0.35rem; height: 2px; background: var(--red); transition: right 0.2s ease; }
+	.site-nav__list { display: flex; align-items: center; gap: clamp(0.85rem, 1.55vw, 1.55rem); }
+	.site-nav__list a { position: relative; display: inline-block; padding: 0.75rem 0.05rem; text-decoration: none; font-weight: 700; font-size: 0.97rem; white-space: nowrap; color: #d5d5d7; transition: color 0.2s ease; }
+	.site-nav__list a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0.28rem; height: 2px; border-radius: 2px; background: var(--red); transition: right 0.2s ease; }
 	.site-nav__list a:hover { color: var(--white); }
-	.site-nav__list a:hover::after { right: 0; }
+	.site-nav__list a:hover::after, .site-nav__list a[aria-current]::after { right: 0; }
 
 	.site-nav__actions { display: flex; align-items: center; flex-shrink: 0; gap: 0.55rem; }
 	.header-contact { display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem; min-height: 42px; padding: 0.68rem 1rem; border-radius: 999px; font-size: 0.83rem; font-weight: 800; line-height: 1; text-decoration: none; transition: transform 0.2s ease, background-color 0.2s ease; }
@@ -87,6 +98,8 @@ const navItems = [
 		.site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
 		.site-nav__list a { display: block; padding: 0.72rem 0.1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 		.site-nav__list a::after { display: none; }
+		.site-nav__list a[aria-current] { border-left: 3px solid var(--red); padding-left: .65rem; }
+		.site-nav__list a { font-size: 1rem; }
 		.site-nav__actions { align-items: stretch; }
 		.header-contact { flex: 1; }
 	}
@@ -100,6 +113,24 @@ const navItems = [
 <script>
 	const toggle = document.getElementById('nav-toggle');
 	const nav = document.getElementById('primary-navigation');
+	const header = document.querySelector('.site-header');
+	const updateShadow = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+	updateShadow();
+	window.addEventListener('scroll', updateShadow, { passive: true });
+
+	if (nav && window.location.pathname === '/') {
+		const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.site-nav__list a'));
+		const updateActive = () => {
+			const target = '/' + window.location.hash;
+			const selected = links.find(link => link.getAttribute('href') === target) ?? links[0];
+			links.forEach(link => {
+				if (link === selected) link.setAttribute('aria-current', link.getAttribute('href') === '/' ? 'page' : 'location');
+				else link.removeAttribute('aria-current');
+			});
+		};
+		updateActive();
+		window.addEventListener('hashchange', updateActive);
+	}
 
 	if (toggle && nav) {
 		const closeMenu = () => {
