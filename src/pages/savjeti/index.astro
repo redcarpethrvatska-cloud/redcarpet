@@ -27,24 +27,16 @@ const adviceCards = advicePosts.map(post => ({
   published: advicePublishedDates[post.slug],
   minutes: adviceReadingMinutes(post),
 }));
-const featuredPostUrls = [
-  '/savjeti/tvrdokorne-mrlje-na-hotelskim-tepisonima/',
-  '/savjeti/troskovnik-za-dubinsko-ciscenje-tepisona/',
-  '/savjeti/cijena-dubinskog-ciscenja-tepisona-po-m2-poslovni-objekti/',
-  '/savjeti/dubinsko-ciscenje-hotelskih-tepisona-prije-sezone/',
-];
 const scheduledCards = getPublishedScheduledPosts().map(post => ({
   ...post, href: scheduledPostUrl(post), published: post.publishedAt,
   minutes: adviceReadingMinutes(post)
 }));
-const cards = [...newsPosts, ...adviceCards, ...scheduledCards];
-const featuredPosts = featuredPostUrls
-  .map(href => cards.find(post => post.href === href))
-  .filter(Boolean);
-const remainingPosts = cards
-  .filter(post => !featuredPostUrls.includes(post.href))
-  .sort((a, b) => b.published.localeCompare(a.published));
-const posts = [...featuredPosts, ...remainingPosts];
+// Stable chronological order: equal publication dates retain their original source order.
+const posts = [...newsPosts, ...adviceCards, ...scheduledCards]
+  .sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+const [featuredPost, ...otherPosts] = posts;
+const latestPosts = otherPosts.slice(0, 6);
+const archivePosts = otherPosts.slice(6);
 ---
 <Layout
   title="Savjeti i novosti – čišćenje tepisona za hotele i tvrtke | Red Carpet"
@@ -52,52 +44,125 @@ const posts = [...featuredPosts, ...remainingPosts];
 >
   <Header />
   <main id="glavni-sadrzaj">
-    <section class="section">
-      <div class="container">
-        <h1>Savjeti i novosti</h1>
-        <p>Stručni vodiči i novosti o održavanju velikih tekstilnih površina u hotelima, konferencijskim centrima i poslovnim objektima.</p>
-        <div class="advice-grid">
-          {posts.map(post => (
-            <article>
-              <a href={post.href}>
-                {post.image ? (
-                  <div class="advice-grid__media"><img src={post.image} alt={post.imageAlt ?? post.title} width="720" height="480" loading="lazy" decoding="async" /></div>
-                ) : (
-                  <div class="advice-grid__media advice-grid__media--empty" aria-hidden="true"></div>
-                )}
-                <div class="body">
-                  <span class="category">{post.category}</span>
-                  <div class="post-meta"><time datetime={post.published}>{formatPublishedDate(post.published)}</time><span aria-hidden="true">·</span><span>{post.minutes} min čitanja</span></div>
-                  <h2>{post.title}</h2>
-                  <p>{post.description}</p>
-                  <span class="read-more">Pročitaj {post.category === 'Novosti' ? 'novost' : 'savjet'} →</span>
+    <section class="section magazine">
+      <div class="container magazine__container">
+        <header class="magazine__header">
+          <h1>Savjeti i novosti</h1>
+          <p>Stručni vodiči i novosti o održavanju velikih tekstilnih površina u hotelima, konferencijskim centrima i poslovnim objektima.</p>
+        </header>
+
+        {featuredPost && (
+          <article class="magazine-card magazine-card--featured">
+            <a href={featuredPost.href}>
+              {featuredPost.image && (
+                <div class="magazine-card__media">
+                  <img src={featuredPost.image} alt={featuredPost.imageAlt ?? featuredPost.title} width="1200" height="750" loading="eager" fetchpriority="high" decoding="async" />
                 </div>
-              </a>
-            </article>
-          ))}
-        </div>
+              )}
+              <div class="magazine-card__body">
+                <div class="magazine-meta"><time datetime={featuredPost.published}>{formatPublishedDate(featuredPost.published)}</time><span aria-hidden="true">·</span><span>{featuredPost.minutes} min čitanja</span></div>
+                <span class="magazine-category">Najnoviji članak · {featuredPost.category}</span>
+                <h2>{featuredPost.title}</h2>
+                <p>{featuredPost.description}</p>
+                <span class="magazine-read">Pročitaj članak →</span>
+              </div>
+            </a>
+          </article>
+        )}
+
+        {latestPosts.length > 0 && (
+          <section class="magazine__section" aria-labelledby="latest-heading">
+            <h2 id="latest-heading">Najnoviji članci</h2>
+            <div class="magazine-grid">
+              {latestPosts.map(post => (
+                <article class="magazine-card magazine-card--standard">
+                  <a href={post.href}>
+                    {post.image && <div class="magazine-card__media"><img src={post.image} alt={post.imageAlt ?? post.title} width="720" height="405" loading="lazy" decoding="async" /></div>}
+                    <div class="magazine-card__body">
+                      <div class="magazine-meta"><time datetime={post.published}>{formatPublishedDate(post.published)}</time><span aria-hidden="true">·</span><span>{post.minutes} min čitanja</span></div>
+                      <span class="magazine-category">{post.category}</span>
+                      <h3>{post.title}</h3>
+                    </div>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {archivePosts.length > 0 && (
+          <section class="magazine__section magazine__section--archive" aria-labelledby="archive-heading">
+            <h2 id="archive-heading">Još stručnih članaka</h2>
+            <div class="magazine-archive">
+              {archivePosts.map(post => (
+                <article class="magazine-card magazine-card--compact">
+                  <a href={post.href}>
+                    {post.image && <div class="magazine-card__media"><img src={post.image} alt={post.imageAlt ?? post.title} width="160" height="128" loading="lazy" decoding="async" /></div>}
+                    <div class="magazine-card__body">
+                      <div class="magazine-meta"><time datetime={post.published}>{formatPublishedDate(post.published)}</time><span aria-hidden="true">·</span><span>{post.minutes} min čitanja</span></div>
+                      <span class="magazine-category">{post.category}</span>
+                      <h3>{post.title}</h3>
+                    </div>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </section>
   </main>
   <Footer />
 </Layout>
 <style>
-  .advice-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; margin-top:2rem; }
-  .advice-grid article { border:1px solid var(--border); border-radius:8px; overflow:hidden; }
-  .advice-grid a { display:flex; flex-direction:column; color:inherit; text-decoration:none; height:100%; }
-  .advice-grid a:hover h2 { color:var(--red); }
-  .advice-grid__media { flex-shrink:0; width:100%; aspect-ratio:3/2; overflow:hidden; }
-  .advice-grid__media--empty { background:#f6f6f6; }
-  .advice-grid__media img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-  .body { display:flex; flex-direction:column; flex:1; padding:1.2rem; }
-  .body h2 { font-size:1.2rem; }
-  .body p { line-height:1.6; }
-  .read-more { margin-top:auto; padding-top:.35rem; }
-  .body span { color:var(--red); font-weight:700; }
-  .category { display:inline-block; margin-bottom:.35rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
-  .post-meta { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; margin-bottom:.75rem; font-size:.84rem; color:#666; }
-  .body .post-meta span { color:inherit; font-weight:400; }
-  .post-meta time { font-variant-numeric:tabular-nums; }
-  @media(max-width:850px) { .advice-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media(max-width:600px) { .advice-grid { grid-template-columns:1fr; } }
+  .magazine { background: #f5f5f6; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .magazine__container { max-width: 1240px; }
+  .magazine__header { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.8rem; }
+  .magazine__header h1 { font-size: clamp(2.2rem, 4.5vw, 3.65rem); line-height: 1.08; margin-bottom: .65rem; }
+  .magazine__header p { color: var(--gray); max-width: 780px; line-height: 1.6; }
+  .magazine-card { min-width: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease; }
+  .magazine-card:hover { border-color: #c9c9cd; box-shadow: 0 8px 24px #1111140d; }
+  .magazine-card a { color: inherit; text-decoration: none; display: flex; height: 100%; }
+  .magazine-card a:hover :is(h2,h3) { color: var(--red-dark); }
+  .magazine-card a:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; border-radius: 12px; }
+  .magazine-card__media { overflow: hidden; flex-shrink: 0; background: #e9e9eb; }
+  .magazine-card__media img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
+  .magazine-card__body { min-width: 0; padding: 1.15rem; display: flex; flex-direction: column; align-items: flex-start; }
+  .magazine-meta { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; color: var(--gray); font-size: .79rem; line-height: 1.4; }
+  .magazine-category { color: var(--red-dark); font-size: .72rem; font-weight: 750; letter-spacing: .045em; text-transform: uppercase; margin: .45rem 0 .4rem; }
+  .magazine-card--featured a { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+  .magazine-card--featured .magazine-card__media { min-height: 340px; aspect-ratio: 16/10; height: 100%; }
+  .magazine-card--featured .magazine-card__body { justify-content: center; padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .magazine-card--featured h2 { font-size: clamp(1.65rem, 2.75vw, 2.6rem); font-weight: 850; line-height: 1.14; margin: .45rem 0 .9rem; }
+  .magazine-card--featured p { font-size: 1rem; line-height: 1.65; color: #56565c; }
+  .magazine-read { color: var(--red-dark); font-weight: 750; margin-top: 1.25rem; }
+  .magazine__section { margin-top: clamp(2rem, 4vw, 3.25rem); }
+  .magazine__section > h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: 1.1rem; line-height: 1.2; }
+  .magazine-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .magazine-card--standard a { flex-direction: column; }
+  .magazine-card--standard .magazine-card__media { aspect-ratio: 16/9; width: 100%; }
+  .magazine-card--standard h3 { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.3; }
+  .magazine__section--archive > h2 { padding-bottom: .85rem; border-bottom: 1px solid var(--border); }
+  .magazine-archive { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .magazine-card--compact { border-radius: 9px; }
+  .magazine-card--compact a { align-items: stretch; }
+  .magazine-card--compact .magazine-card__media { width: 120px; min-height: 105px; }
+  .magazine-card--compact .magazine-card__body { justify-content: center; padding: .8rem 1rem; }
+  .magazine-card--compact .magazine-meta { font-size: .73rem; }
+  .magazine-card--compact .magazine-category { font-size: .66rem; margin-block: .2rem; }
+  .magazine-card--compact h3 { font-size: .98rem; line-height: 1.32; }
+  @media (max-width: 850px) {
+    .magazine-card--featured a { grid-template-columns: 1fr; }
+    .magazine-card--featured .magazine-card__media { min-height: 0; height: auto; aspect-ratio: 16/9; }
+    .magazine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .magazine-archive { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .magazine-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .magazine-card--featured .magazine-card__body { padding: 1.25rem; }
+    .magazine-card--compact .magazine-card__media { width: 94px; min-height: 96px; }
+    .magazine-card--compact .magazine-card__body { padding: .75rem; }
+    .magazine-card--compact h3 { font-size: .92rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .magazine-card { transition: none; } }
 </style>
