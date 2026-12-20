@@ -1,4 +1,39 @@
 {
+  "dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2": {
+    "title": "Dubinsko čišćenje 430 m² hotelskih tepisona u Zagrebu",
+    "images": [
+      {
+        "path": "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2/hotelski-hodnik-zagreb-430-m2.webp",
+        "original": "20261208_152400.webp",
+        "alt": "Profesionalna oprema Red Carpeta u dugačkom hotelskom hodniku u Zagrebu"
+      },
+      {
+        "path": "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2/ekstrakcijsko-ciscenje-tepisona-hotelski-hodnik.webp",
+        "original": "20261208_132827.webp",
+        "alt": "Ekstrakcijsko čišćenje tepisona na hotelskoj etaži u Zagrebu"
+      },
+      {
+        "path": "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2/tepison-hodnik-kod-dizala.webp",
+        "original": "20261128_145805.webp",
+        "alt": "Svijetli tepison u hotelskom hodniku uz dizalo"
+      },
+      {
+        "path": "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2/red-carpet-ciscenje-hotelskih-tepisona.webp",
+        "original": "file_000000000ff08246b23155afd7abae50.webp",
+        "alt": "Red Carpet prikaz čišćenja tepisona u hotelskom hodniku"
+      }
+    ],
+    "videos": [
+      {
+        "path": "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2/ciscenje-tepisona-hotel-zagreb-video-01.mp4",
+        "original": "20261208_121237.mp4"
+      },
+      {
+        "path": "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2/ciscenje-tepisona-hotel-zagreb-video-02.mp4",
+        "original": "20261208_121406.mp4"
+      }
+    ]
+  },
   "ciscenje-i-impregnacija-stolica-hotelsko-predvorje": {
     "title": "Dubinsko čišćenje i impregnacija stolica u hotelskom predvorju",
     "images": [

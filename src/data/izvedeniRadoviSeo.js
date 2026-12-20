@@ -1,4 +1,12 @@
 export const projectSeo = {
+  "dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2": {
+    "seoTitle": "Čišćenje 430 m² hotelskih tepisona Zagreb | Red Carpet",
+    "metaDescription": "Dubinsko čišćenje oko 430 m² tepisona na jednoj etaži hotela u Zagrebu. Fotografije i dva videozapisa profesionalnog ekstrakcijskog čišćenja.",
+    "h1": "Dubinsko čišćenje 430 m² hotelskih tepisona u Zagrebu",
+    "intro": "Red Carpet izveo je dubinsko čišćenje približno 430 m² ugrađenih tepisona na jednoj etaži hotela u Zagrebu. Radovi su obuhvatili hotelske hodnike i komunikacijske površine, uključujući prostor uz dizalo. Fotografije i videozapisi dokumentiraju rad s profesionalnom ekstrakcijskom opremom.",
+    "scope": "Hotelski hodnici svakodnevno su izloženi intenzivnom prolasku gostiju i prtljage. Ovaj projekt prikazuje organizaciju dubinskog čišćenja velikih kontinuiranih površina, uz ekstrakcijsku obradu tepisona, ispiranje i izvlačenje vlage profesionalnom opremom. Posebna pozornost usmjerena je na prolazne zone i rubove uz vrata.",
+    "planning": "Za izradu ponude za čišćenje hotelskih tepisona u Zagrebu potrebno je navesti približnu kvadraturu, broj etaža, vrstu tekstilne podne obloge i raspoložive termine. Prije početka radova dogovara se pristup hodnicima, raspored po zonama i vrijeme potrebno za sušenje."
+  },
   'ciscenje-i-impregnacija-stolica-hotelsko-predvorje': {
     seoTitle: 'Čišćenje i impregnacija stolica u hotelu | Red Carpet',
     metaDescription: 'Dubinsko čišćenje i zaštitna impregnacija tapeciranih stolica u hotelskom predvorju. Pogledajte tri fotografije izvedenih radova.',
