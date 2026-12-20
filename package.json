@@ -9,6 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "test:seo": "node tests/seo-check.mjs",
+    "prepare:portfolio-videos": "node scripts/assemble-hotel-80-video.mjs && node scripts/prepare-portfolio-videos.mjs",
+    "test:portfolio-videos": "node tests/portfolio-videos-check.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "prebuild": "node scripts/assemble-hotel-80-video.mjs && node scripts/crop-zagreb-project.mjs"

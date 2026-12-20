@@ -20,3 +20,6 @@ This branch introduces a **fail-closed validation stage**, not automated Drive i
 
 ## Current incomplete project
 Drive subfolder `Tapacirani namještaj Konferencijska sala opatija`: chemical cleaning of upholstered furniture and all chairs in one conference hall in Opatija. No media were listed by Drive at the time of review, so publication is blocked.
+
+## Video display and poster preparation
+All project videos use the shared PortfolioVideos component. For a new or replaced video, run `npm run prepare:portfolio-videos` (requires ffprobe and ffmpeg locally), then commit the generated WebP poster and `src/data/portfolioVideoMetadata.json` with the project. The generator extracts the actual first frame and records the display dimensions, including any rotation. Production builds use the committed metadata and posters; no FFmpeg is required in Cloudflare. Run `npm run build && npm run test:portfolio-videos` to validate all output.

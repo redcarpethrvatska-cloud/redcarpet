@@ -1,0 +1,70 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import metadata from '../data/portfolioVideoMetadata.json';
+
+interface Props {
+  videos: string[];
+  title: string;
+}
+
+const { videos, title } = Astro.props;
+const entries = videos.map(src => {
+  const item = metadata[src as keyof typeof metadata];
+  if (!item || !existsSync(join('public', item.poster.slice(1)))) {
+    throw new Error(`Missing portfolio video poster or dimensions for ${src}. Run npm run prepare:portfolio-videos.`);
+  }
+  return { src, ...item, portrait: item.height > item.width };
+});
+const allPortrait = entries.every(item => item.portrait);
+const columns = entries.length === 1 ? 1 : allPortrait && entries.length >= 3 ? 3 : 2;
+---
+
+{entries.length > 0 && (
+  <div class:list={["portfolio-videos", `portfolio-videos--cols-${columns}`, { "portfolio-videos--portrait": allPortrait }]}>
+    {entries.map(({ src, poster, width, height, portrait }, i) => (
+      <figure class:list={["portfolio-video", { "portfolio-video--portrait": portrait }]}>
+        <video controls muted playsinline preload="none" poster={poster}
+          width={width} height={height} style={`--video-ratio: ${width} / ${height}`}
+          aria-label={`${title} – video ${i + 1}`}>
+          <source src={src} type="video/mp4" />
+        </video>
+        <figcaption>Video izvedbe {i + 1}</figcaption>
+      </figure>
+    ))}
+  </div>
+)}
+
+<style>
+  .portfolio-videos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin: 1.25rem auto 0;
+    max-width: 900px;
+  }
+  .portfolio-videos--portrait.portfolio-videos--cols-2 { max-width: 720px; }
+  .portfolio-video { flex: 0 1 100%; width: 100%; min-width: 0; margin: 0; }
+  .portfolio-video--portrait { max-width: 350px; }
+  .portfolio-videos--cols-2 .portfolio-video { flex-basis: calc((100% - 1.25rem) / 2); }
+  .portfolio-videos--cols-3 .portfolio-video { flex-basis: calc((100% - 2.5rem) / 3); }
+  .portfolio-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--video-ratio);
+    object-fit: contain;
+    border-radius: 12px;
+    background: #111;
+  }
+  .portfolio-video figcaption { margin-top: 0.5rem; color: #666; font-size: 0.83rem; }
+  @media (max-width: 760px) {
+    .portfolio-videos--cols-3 .portfolio-video { flex-basis: calc((100% - 1.25rem) / 2); }
+  }
+  @media (max-width: 560px) {
+    .portfolio-videos--cols-2 .portfolio-video,
+    .portfolio-videos--cols-3 .portfolio-video { flex-basis: 100%; }
+  }
+</style>
