@@ -10,6 +10,7 @@ export function getStaticPaths() {
 }
 
 const { rad } = Astro.props;
+const isZagrebHotel430 = rad.slug === "dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2";
 const coverVariants = portfolioCardImages[rad.slug] ?? [];
 const coverSrcset = coverVariants.map(({ src, width }) => `${src} ${width}w`).join(', ');
 const projectUrl = `https://redcarpet.hr/izvedeni-radovi/${rad.slug}/`;
@@ -63,7 +64,7 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 						<a class="gallery__link" href={rad.images[0]} target="_blank" rel="noopener" aria-label="Otvori naslovnu fotografiju u punoj veličini">
 							<picture>
 								{coverSrcset && <source media="(max-width: 720px)" srcset={coverSrcset} sizes="(max-width: 680px) 96vw, 680px" />}
-								<img class="hero-img" style={rad.slug === "dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb" ? "object-position: center 34.47%;" : undefined} src={rad.images[0]} alt={rad.imageAlts[0]} width={coverVariants[0]?.width ?? 1200} height={coverVariants[0]?.height ?? 680} loading="eager" fetchpriority="high" decoding="async" />
+								<img class:list={["hero-img", { "hero-img--natural": isZagrebHotel430 }]} style={rad.slug === "dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb" ? "object-position: center 34.47%;" : undefined} src={rad.images[0]} alt={rad.imageAlts[0]} width={coverVariants[0]?.width ?? 1200} height={coverVariants[0]?.height ?? 680} loading="eager" fetchpriority="high" decoding="async" />
 							</picture>
 						</a>
 						<figcaption>Fotografija stvarno izvedenih radova Red Carpet</figcaption>
@@ -102,14 +103,19 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 					<section class="content-section">
 						<h2>Videozapisi izvedbe</h2>
 						<p>Videozapisi prikazuju stvarni tijek rada na ovom projektu.</p>
-						{rad.videos.map((src, i) => (
-							<figure>
-								<video controls muted playsinline preload="none" poster={rad.images[0]} aria-label={`${rad.h1} – video ${i + 1}`}>
-									<source src={src} type="video/mp4" />
-								</video>
-								<figcaption>Video izvedbe {i + 1}</figcaption>
-							</figure>
-						))}
+						<div class:list={["project-videos", { "project-videos--portrait": isZagrebHotel430 }]}>
+							{rad.videos.map((src, i) => (
+								<figure>
+									<video controls muted playsinline preload="none"
+										poster={isZagrebHotel430 ? src.replace(/\.mp4$/, "-poster.webp") : rad.images[0]}
+										width={isZagrebHotel430 ? 960 : undefined} height={isZagrebHotel430 ? 1706 : undefined}
+										aria-label={`${rad.h1} – video ${i + 1}`}>
+										<source src={src} type="video/mp4" />
+									</video>
+									<figcaption>Video izvedbe {i + 1}</figcaption>
+								</figure>
+							))}
+						</div>
 					</section>
 				)}
 
@@ -163,6 +169,7 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 	.project-hero { margin: 2rem 0 3rem; }
 	.article img { display: block; width: 100%; object-fit: cover; border-radius: 12px; }
 	.hero-img { max-height: 520px; }
+	.hero-img--natural { height: auto; max-height: none; object-fit: contain; }
 	.article figcaption { margin-top: 0.5rem; color: #666; font-size: 0.83rem; }
 	.content-section { margin-top: 3.25rem; }
 	.scope-list { display: grid; gap: 0.7rem; margin-top: 1.4rem; }
@@ -176,6 +183,21 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 	.gallery img { aspect-ratio: 3/2; transition: transform 0.25s ease; }
 	.gallery__link:hover img { transform: scale(1.015); }
 	.article video { display: block; width: 100%; max-height: 520px; margin-top: 1.25rem; aspect-ratio: 16/9; object-fit: contain; background: #111; border-radius: 12px; }
+	.project-videos--portrait {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+		max-width: 720px;
+		margin: 1.25rem auto 0;
+	}
+	.project-videos--portrait figure { min-width: 0; margin: 0; }
+	.project-videos--portrait video {
+		height: auto;
+		max-height: none;
+		margin: 0;
+		aspect-ratio: 960 / 1706;
+		object-fit: contain;
+	}
 	.related__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 	.related__grid a { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease; }
 	.related__grid a:hover { transform: translateY(-3px); border-color: var(--red); }
@@ -188,6 +210,9 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 	.project-links { display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; margin-top: 1.5rem; font-weight: 700; }
 	.project-links a { color: var(--red); }
 
+	@media (max-width: 560px) {
+		.project-videos--portrait { grid-template-columns: 1fr; max-width: 360px; }
+	}
 	@media (max-width: 760px) {
 		.gallery, .related__grid { grid-template-columns: 1fr; }
 		.project-cta { flex-direction: column; align-items: flex-start; }
