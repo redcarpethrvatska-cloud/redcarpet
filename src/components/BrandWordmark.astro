@@ -1,0 +1,41 @@
+---
+const slogan = 'PROFESSIONAL CHEMICAL CLEANING';
+---
+<span class="rc-wordmark" role="img" aria-label="Red Carpet – Professional Chemical Cleaning">
+  <span class="rc-wordmark__name" aria-hidden="true"><span class="rc-wordmark__red">RED</span> CARPET</span>
+  <span class="rc-wordmark__tagline" aria-hidden="true">
+    {Array.from(slogan).map(char => <span>{char === ' ' ? '\u00a0' : char}</span>)}
+  </span>
+</span>
+
+<style>
+  .rc-wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: max-content;
+    max-width: 100%;
+    font-family: var(--font-sans);
+    font-size: clamp(1.45rem, 2.1vw, 1.82rem);
+    white-space: nowrap;
+    line-height: 1;
+    color: #fff;
+  }
+  .rc-wordmark__name {
+    display: block;
+    font-weight: 900;
+    letter-spacing: -.045em;
+    line-height: 1;
+  }
+  .rc-wordmark__red, .rc-wordmark__tagline { color: var(--red); }
+  .rc-wordmark__tagline {
+    display: flex;
+    justify-content: space-between;
+    width: 0;
+    min-width: 100%;
+    margin-top: .22em;
+    font-size: .28em;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+</style>

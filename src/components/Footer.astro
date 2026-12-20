@@ -1,4 +1,6 @@
 ---
+import BrandWordmark from './BrandWordmark.astro';
+
 const quickLinks = [
 	{ label: 'Početna', href: '/' },
 	{ label: 'Usluge', href: '/#usluge' },
@@ -16,7 +18,7 @@ const currentYear = new Date().getFullYear();
 <footer class="site-footer">
 	<div class="container site-footer__grid">
 		<div class="site-footer__brand">
-			<div class="site-footer__wordmark" aria-label="Red Carpet – Professional Chemical Cleaning"><span>RED CARPET</span><small>PROFESSIONAL CHEMICAL CLEANING</small></div>
+			<div class="site-footer__wordmark"><BrandWordmark /></div>
 			<p>
 				Profesionalno pranje tepisona i tapaciranog namještaja za velike površine i zahtjevne
 				objekte.
@@ -81,9 +83,7 @@ const currentYear = new Date().getFullYear();
 		padding-block: 3.5rem;
 	}
 
-.site-footer__wordmark{display:inline-flex;flex-direction:column;align-items:stretch;max-width:235px;margin-bottom:1rem;white-space:nowrap}
-	.site-footer__wordmark span{font-size:1.65rem;font-weight:800;line-height:1.05;letter-spacing:-.035em;color:#fff}
-	.site-footer__wordmark small{font-size:.48rem;font-weight:700;letter-spacing:.065em;text-align:center;line-height:1.4;color:var(--red)}
+	.site-footer__wordmark { display: block; width: max-content; max-width: 100%; margin-bottom: 1rem; }
 
 	.site-footer h3 {
 		color: var(--white);

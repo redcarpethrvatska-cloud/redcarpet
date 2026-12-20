@@ -1,4 +1,6 @@
 ---
+import BrandWordmark from './BrandWordmark.astro';
+
 const navItems = [
 	{ label: 'Početna', href: '/' },
 	{ label: 'Usluge', href: '/#usluge' },
@@ -23,8 +25,7 @@ const currentHref = path === '/' ? '/'
 <header class="site-header">
 	<div class="container site-header__inner">
 		<a href="/" class="brand" aria-label="Red Carpet — početna stranica">
-			<span class="brand__name"><span>RED</span> CARPET</span>
-			<span class="brand__tagline">PROFESSIONAL CHEMICAL CLEANING</span>
+			<BrandWordmark />
 		</a>
 
 		<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-navigation">
@@ -62,9 +63,6 @@ const currentHref = path === '/' ? '/'
 	.site-header.is-scrolled { box-shadow: 0 7px 22px rgba(0,0,0,.24); }
 	.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: calc(var(--site-header-height) - 2px); max-width: 1440px; }
 	.brand { display: flex; flex-direction: column; flex-shrink: 0; text-decoration: none; color: var(--white); line-height: 1.1; white-space: nowrap; }
-	.brand__name { font-size: clamp(1.45rem, 2.1vw, 1.82rem); font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
-	.brand__name span, .brand__tagline { color: var(--red); }
-	.brand__tagline { display: block; margin-top: 0.24rem; font-size: clamp(0.45rem, 0.58vw, 0.56rem); font-weight: 800; letter-spacing: 0.075em; line-height: 1.35; text-align: center; }
 
 	.nav-toggle { display: none; flex: none; width: 48px; height: 48px; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; cursor: pointer; position: relative; z-index: 2; touch-action: manipulation; }
 	.nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after { display: block; width: 22px; height: 2px; background: var(--white); position: relative; transition: transform 0.2s ease, opacity 0.2s ease; }
