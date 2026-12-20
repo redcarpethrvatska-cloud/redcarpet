@@ -14,14 +14,14 @@ const faqs = [
 ];
 const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage', mainEntity: faqs.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}})) };
 ---
-<Layout title="Pranje tepisona Zagreb | Čišćenje za hotele i tvrtke – Red Carpet" description="Pranje tepisona Zagreb: profesionalno čišćenje tepisona za hotele, urede i poslovne objekte. Velike površine, noćni i vikend termini, stvarni izvedeni radovi.">
+<Layout title="Pranje i dubinsko čišćenje tepisona Zagreb | Red Carpet" description="Pranje tepisona Zagreb: profesionalno čišćenje tepisona za hotele, urede i poslovne objekte. Velike površine, noćni i vikend termini, stvarni izvedeni radovi.">
  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
  <Header />
  <main id="glavni-sadrzaj">
   <section class="section section--light">
    <div class="container intro">
     <span class="eyebrow">Zagreb i okolica · B2B usluge</span>
-    <h1>Pranje tepisona Zagreb – profesionalno čišćenje za hotele i tvrtke</h1>
+    <h1>Profesionalno dubinsko čišćenje i pranje tepisona u Zagrebu</h1>
     <p class="lead">Tražite <strong>pranje tepisona u Zagrebu</strong> za hotel, ured ili veći poslovni prostor? Red Carpet izvodi profesionalno dubinsko čišćenje tepisona, s organizacijom radova po etažama, noću ili vikendom prema dogovoru. Pogledajte stvarne izvedene projekte i način rada.</p>
     <div class="actions"><a class="btn btn-primary" href="/izvedeni-radovi/">Pogledajte izvedene radove</a><a class="btn btn-secondary" href="#kontakt">Kontakt za poslovne objekte</a></div>
     <ul class="highlights"><li>Samo hoteli, tvrtke i poslovni objekti</li><li>Noćni i vikend termini po dogovoru</li><li>Do 500 m² dnevno, ovisno o uvjetima</li></ul>
@@ -52,6 +52,7 @@ const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage', mainEnti
     <h2>Izvedeni radovi – Zagreb i veći B2B projekti</h2>
     <p>Naša ponuda ne temelji se na generičkim fotografijama. U galeriji su dokumentirani stvarni projekti, uključujući hotelske konferencijske prostore u Zagrebu i čišćenje velikih uredskih površina.</p>
     <div class="refs">
+     <article><h3>Hotel u Zagrebu – 430 m² tepisona na jednoj etaži</h3><p>Dubinsko čišćenje približno 430 m² tepisona u hotelskim hodnicima i komunikacijskim površinama na jednoj etaži, uključujući prostor uz dizalo.</p><a href="/izvedeni-radovi/dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2/">Pogledajte projekt čišćenja 430 m²</a></article>
      <article><h3>Hotel u Zagrebu – konferencijske dvorane i hodnici</h3><p>Dubinsko čišćenje približno 500 m² tepisona, uz organizaciju radova u hotelskom objektu.</p><a href="/izvedeni-radovi/dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb/">Pogledajte projekt</a></article>
      <article><h3>Hotelski prostori u Zagrebu</h3><p>Dokumentirano čišćenje restorana, recepcije i tapeciranog namještaja u hotelskom okruženju.</p><a href="/izvedeni-radovi/dubinsko-ciscenje-hotela-zagreb-restoran-recepcija-sofe/">Pogledajte projekt</a></article>
      <article><h3>Upravna zgrada – 800 m²</h3><p>Primjer organizacije čišćenja tepisona na velikoj poslovnoj površini.</p><a href="/izvedeni-radovi/ciscenje-800-m2-tepisona-upravna-zgrada/">Pogledajte projekt</a></article>
@@ -68,5 +69,5 @@ const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage', mainEnti
  <FloatingContact /><Footer />
 </Layout>
 <style>
- .intro,.content{max-width:1050px}.intro h1{max-width:980px;margin:.8rem 0 1.25rem}.lead{font-size:clamp(1.08rem,2vw,1.26rem);line-height:1.65;max-width:870px}.actions{display:flex;gap:1rem;flex-wrap:wrap;margin:1.5rem 0}.highlights{display:flex;gap:.7rem 1.8rem;flex-wrap:wrap;list-style:none;padding:0;font-weight:700;font-size:.92rem}.highlights li::before{content:'✓';color:var(--red);margin-right:.4rem}.content h2{margin:2.5rem 0 .9rem}.content p{line-height:1.8}.content ol{list-style:decimal;padding-left:1.5rem}.content ol li{margin:.85rem 0;line-height:1.7}.hero-photo{margin:0 0 2rem}.hero-photo img{display:block;width:100%;max-height:470px;object-fit:cover;border-radius:12px}.hero-photo figcaption{font-size:.85rem;color:#666;margin:.55rem 0}.tiles,.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.tiles article,.refs article{border:1px solid var(--border);border-top:3px solid var(--red);padding:1.4rem;border-radius:4px}.tiles h3,.refs h3{margin:0 0 .65rem;font-size:1.12rem}.tiles p,.refs p{margin:.5rem 0}.refs a{font-weight:700}.faq-list details{border-bottom:1px solid var(--border);padding:1rem 0}.faq-list summary{cursor:pointer;font-weight:750}.faq-list p{margin:.7rem 0 0}@media(max-width:760px){.tiles,.refs{grid-template-columns:1fr}.actions .btn{width:100%;text-align:center}.highlights{display:block}.highlights li{margin:.5rem 0}.content h2{margin-top:2rem}}
+ .intro,.content{max-width:1050px}.intro h1{max-width:980px;margin:.8rem 0 1.25rem}.lead{font-size:clamp(1.08rem,2vw,1.26rem);line-height:1.65;max-width:870px}.actions{display:flex;gap:1rem;flex-wrap:wrap;margin:1.5rem 0}.highlights{display:flex;gap:.7rem 1.8rem;flex-wrap:wrap;list-style:none;padding:0;font-weight:700;font-size:.92rem}.highlights li::before{content:'✓';color:var(--red);margin-right:.4rem}.content h2{margin:2.5rem 0 .9rem}.content p{line-height:1.8}.content ol{list-style:decimal;padding-left:1.5rem}.content ol li{margin:.85rem 0;line-height:1.7}.hero-photo{margin:0 0 2rem}.hero-photo img{display:block;width:100%;max-height:470px;object-fit:cover;border-radius:12px}.hero-photo figcaption{font-size:.85rem;color:#666;margin:.55rem 0}.tiles,.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.refs{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles article,.refs article{border:1px solid var(--border);border-top:3px solid var(--red);padding:1.4rem;border-radius:4px}.tiles h3,.refs h3{margin:0 0 .65rem;font-size:1.12rem}.tiles p,.refs p{margin:.5rem 0}.refs a{font-weight:700}.faq-list details{border-bottom:1px solid var(--border);padding:1rem 0}.faq-list summary{cursor:pointer;font-weight:750}.faq-list p{margin:.7rem 0 0}@media(max-width:760px){.tiles,.refs{grid-template-columns:1fr}.actions .btn{width:100%;text-align:center}.highlights{display:block}.highlights li{margin:.5rem 0}.content h2{margin-top:2rem}}
 </style>
