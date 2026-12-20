@@ -131,7 +131,8 @@ const archivePosts = otherPosts.slice(6);
   .magazine-meta { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; color: var(--gray); font-size: .79rem; line-height: 1.4; }
   .magazine-category { color: var(--red-dark); font-size: .72rem; font-weight: 750; letter-spacing: .045em; text-transform: uppercase; margin: .45rem 0 .4rem; }
   .magazine-card--featured a { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
-  .magazine-card--featured .magazine-card__media { min-height: 340px; aspect-ratio: 16/10; height: 100%; }
+  .magazine-card--featured .magazine-card__media { position: relative; width: 100%; min-width: 0; min-height: clamp(340px, 31vw, 440px); align-self: stretch; }
+  .magazine-card--featured .magazine-card__media img { position: absolute; inset: 0; }
   .magazine-card--featured .magazine-card__body { justify-content: center; padding: clamp(1.5rem, 3vw, 2.5rem); }
   .magazine-card--featured h2 { font-size: clamp(1.65rem, 2.75vw, 2.6rem); font-weight: 850; line-height: 1.14; margin: .45rem 0 .9rem; }
   .magazine-card--featured p { font-size: 1rem; line-height: 1.65; color: #56565c; }
