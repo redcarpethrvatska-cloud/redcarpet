@@ -8,9 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const origin = 'https://redcarpet.hr';
 
-const b2bPaths = [
-  '/',
-  '/dubinsko-ciscenje-tepisona/',
+const landingPaths = [
   '/ciscenje-hotela/',
   '/ciscenje-domova-za-starije/',
   '/ciscenje-vrtica-i-skola/',
@@ -19,8 +17,13 @@ const b2bPaths = [
   '/ciscenje-madraca-za-ustanove/',
   '/impregnacija-tekstila/',
   '/suradnja-s-kooperantima/',
-  '/izvedeni-radovi/',
+  '/ciscenje-restorana-i-kafica/',
+  '/ciscenje-konferencijskih-dvorana/',
+  '/ciscenje-kina-i-kazalista/',
+  '/ciscenje-brodova-i-jahti/',
 ];
+const b2bPaths = ['/', '/dubinsko-ciscenje-tepisona/', ...landingPaths, '/izvedeni-radovi/'];
+const newSectorPaths = ['/ciscenje-restorana-i-kafica/', '/ciscenje-konferencijskih-dvorana/', '/ciscenje-kina-i-kazalista/', '/ciscenje-brodova-i-jahti/'];
 
 const projectPaths = radovi.map(({ slug }) => `/izvedeni-radovi/${slug}/`);
 assert.ok(projectPaths.length >= 15, 'Portfolio mora sadržavati najmanje 15 javnih projekata.');
@@ -85,11 +88,20 @@ if (headersPath) {
   assert.doesNotMatch(headers, /x-robots-tag\s*:\s*[^\r\n]*noindex/i, 'Cloudflare _headers ne smije nenamjerno slati noindex.');
 }
 
-// Dedicated checks for the eight B2B landing pages: rendered content and media.
+// Dedicated checks for all twelve B2B landing pages: rendered content, media and homepage discovery.
+const homepageHtml = await readFile(htmlPathFor('/'), 'utf8');
+for (const urlPath of landingPaths) {
+  assert.ok(homepageHtml.includes('href="' + urlPath + '"'), 'Naslovnica nema poveznicu na ' + urlPath);
+}
+for (const urlPath of newSectorPaths) {
+  const html = await readFile(htmlPathFor(urlPath), 'utf8');
+  assert.match(html, /hero-photo--natural/, urlPath + ': originalne proporcije naslovne fotografije');
+  assert.match(html, /b2b-gallery--natural/, urlPath + ': originalne proporcije galerije');
+}
 const seoTitles = new Set();
 const descriptions = new Set();
 const headings = new Set();
-for (const urlPath of b2bPaths.slice(2, 10)) {
+for (const urlPath of landingPaths) {
   const html = await readFile(htmlPathFor(urlPath), 'utf8');
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
   assert.ok(main, `Nedostaje glavni sadržaj na ${urlPath}`);
