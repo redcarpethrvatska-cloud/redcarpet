@@ -28,8 +28,9 @@ jobs:
           sleep 5
           mkdir -p screenshots
           echo '{"cookies":[],"origins":[{"origin":"http://127.0.0.1:4321","localStorage":[{"name":"redcarpet_measurement_consent_v3","value":"no"}]}]}' > /tmp/rc-preview-storage.json
-          npx --yes playwright screenshot --browser chromium --load-storage /tmp/rc-preview-storage.json --wait-for-timeout 800 --viewport-size "1440,900" --full-page http://127.0.0.1:4321/suradnja-s-kooperantima/ screenshots/suradnja-s-kooperantima-desktop.png
-          npx --yes playwright screenshot --browser chromium --load-storage /tmp/rc-preview-storage.json --wait-for-timeout 800 --viewport-size "390,844" --full-page http://127.0.0.1:4321/suradnja-s-kooperantima/ screenshots/suradnja-s-kooperantima-mobitel.png
+          PLAYWRIGHT_MODULE="$(npm exec --yes --package=playwright -- sh -c 'dirname "$(readlink -f "$(command -v playwright)")"')"
+          export PLAYWRIGHT_MODULE
+          node tests/partner-preview.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: redcarpet-kooperanti-preview
