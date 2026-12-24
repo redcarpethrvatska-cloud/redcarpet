@@ -14,6 +14,10 @@ const relatedAdvice = post.relatedAdvice
   ? post.relatedAdvice.map(slug => advicePosts.find(candidate => candidate.slug === slug)).filter(Boolean)
   : advicePosts.filter(candidate => candidate.slug !== post.slug).slice(0, 4);
 const matchingProjects = radovi.filter(project => post.relatedProjects?.includes(project.slug));
+const sectorService = {
+  'ciscenje-300-tapeciranih-stolica-hoteli-restorani': { href:'/ciscenje-restorana-i-kafica/', label:'Dubinsko čišćenje restorana i kafića' },
+  'profesionalno-ciscenje-konferencijskih-dvorana': { href:'/ciscenje-konferencijskih-dvorana/', label:'Dubinsko čišćenje kongresnih i konferencijskih dvorana' },
+}[post.slug];
 const faqLd = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:post.faq.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))};
 const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,description:post.description,datePublished:published,...(post.image ? {image:new URL(post.image,'https://redcarpet.hr').toString()} : {}),author:{'@type':'Organization',name:'Red Carpet'},publisher:{'@type':'Organization',name:'Red Carpet'},mainEntityOfPage:'https://redcarpet.hr/savjeti/'+post.slug+'/'};
 ---
@@ -35,7 +39,7 @@ const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,
 {post.sections.map(([title,body])=><section><h2>{title}</h2>{body.split('\n\n').map(paragraph => <p>{paragraph}</p>)}</section>)}
 {post.faq.length > 0 && <section class="advice__faq"><h2>Česta pitanja</h2>{post.faq.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}</section>}
 {matchingProjects.length > 0 && <section class="advice__references"><h2>Primjeri izvedenih radova Red Carpet</h2><ul>{matchingProjects.map(project => <li><a href={"/izvedeni-radovi/"+project.slug+"/"}>{project.title}</a></li>)}</ul></section>}
-<section class="advice__cta"><h2>Profesionalno čišćenje velikih površina</h2><p>Red Carpet izvodi B2B dubinsko čišćenje tepisona i većih količina tapeciranog namještaja u hotelima, tvrtkama i ustanovama diljem Hrvatske.</p><a href="/dubinsko-ciscenje-tepisona/">Više o dubinskom čišćenju tepisona</a>{post.scheduled && <p><a href="/cjenik/">Cjenik</a> · <a href="/izvedeni-radovi/">Pogledajte izvedene radove</a></p>}<p><a class="btn btn-primary" href="/#kontakt">Zatražite ponudu</a></p></section>
+<section class="advice__cta"><h2>Profesionalno čišćenje velikih površina</h2><p>Red Carpet izvodi B2B dubinsko čišćenje tepisona i većih količina tapeciranog namještaja u hotelima, tvrtkama i ustanovama diljem Hrvatske.</p><a href="/dubinsko-ciscenje-tepisona/">Više o dubinskom čišćenju tepisona</a>{sectorService && <p><a href={sectorService.href}>{sectorService.label}</a></p>}{post.scheduled && <p><a href="/cjenik/">Cjenik</a> · <a href="/izvedeni-radovi/">Pogledajte izvedene radove</a></p>}<p><a class="btn btn-primary" href="/#kontakt">Zatražite ponudu</a></p></section>
 {post.relatedLinks ? <><h2>Povezani savjeti i radovi</h2><ul>{post.relatedLinks.map(([label,href]) => <li><a href={href}>{label}</a></li>)}</ul></> : <><h2>{post.relatedAdvice ? 'Povezani savjeti' : 'Ostali stručni savjeti'}</h2>
 <ul>{relatedAdvice.map(relatedPost => <li><a href={`/savjeti/${relatedPost.slug}/`}>{relatedPost.title}</a></li>)}</ul></>}
 </div></article></main><Footer/>
