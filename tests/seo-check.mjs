@@ -85,4 +85,61 @@ if (headersPath) {
   assert.doesNotMatch(headers, /x-robots-tag\s*:\s*[^\r\n]*noindex/i, 'Cloudflare _headers ne smije nenamjerno slati noindex.');
 }
 
+// Dedicated checks for the eight B2B landing pages: rendered content and media.
+const seoTitles = new Set();
+const descriptions = new Set();
+const headings = new Set();
+for (const urlPath of b2bPaths.slice(2, 10)) {
+  const html = await readFile(htmlPathFor(urlPath), 'utf8');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  assert.ok(main, `Nedostaje glavni sadržaj na ${urlPath}`);
+  const h1 = [...main.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  assert.equal(h1.length, 1, `${urlPath}: potrebno je točno jedno H1 zaglavlje`);
+  const heading = h1[0][1].replace(/<[^>]+>/g, '').trim();
+  assert.ok(heading && !headings.has(heading), `${urlPath}: prazan ili dupliciran H1`);
+  headings.add(heading);
+  const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1];
+  assert.ok(title && !seoTitles.has(title), `${urlPath}: nedostaje jedinstveni title`);
+  assert.ok(description && !descriptions.has(description), `${urlPath}: nedostaje jedinstven metaopis`);
+  seoTitles.add(title);
+  descriptions.add(description);
+  assert.ok([...main.matchAll(/<details\b[^>]*class="[^"]*faq-item/g)].length >= 5, `${urlPath}: nedostaje FAQ sadržaj`);
+  assert.match(main, /id="poslovni-upit"/);
+  assert.match(main, /id="contact-form"/);
+  assert.match(main, /href="tel:\+385913393333"/);
+  const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(match => JSON.parse(match[1]));
+  const service = schemas.find(item => item['@type'] === 'Service');
+  assert.equal(service?.url, origin + urlPath, `${urlPath}: Service URL`);
+  assert.equal(service?.provider?.['@id'], origin + '/#red-carpet');
+  assert.equal(service?.description, description.replaceAll('&amp;', '&').replaceAll('&quot;', '"'));
+  const breadcrumb = schemas.find(item => item['@type'] === 'BreadcrumbList');
+  assert.equal(breadcrumb?.itemListElement.at(-1)?.item, origin + urlPath, `${urlPath}: BreadcrumbList URL`);
+  const ogImage = html.match(/<meta property="og:image" content="([^"]+)"/i)?.[1];
+  assert.ok(ogImage?.startsWith(origin + '/'));
+  await readFile(path.join(dist, new URL(ogImage).pathname));
+  const images = [...main.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
+  assert.ok(images.length >= 2, `${urlPath}: nedostaju fotografije`);
+  for (const tag of images) {
+    const src = tag.match(/\bsrc="([^"]+)"/)?.[1];
+    assert.match(tag, /\balt="[^"]+"/, `${urlPath}: prazan ALT`);
+    assert.match(tag, /\bwidth="[1-9][0-9]*"/);
+    assert.match(tag, /\bheight="[1-9][0-9]*"/);
+    if (src?.startsWith('/')) await readFile(path.join(dist, src));
+    const srcset = tag.match(/\bsrcset="([^"]+)"/)?.[1];
+    if (srcset) for (const variant of srcset.split(',')) {
+      const file = variant.trim().split(/\s+/)[0];
+      if (file.startsWith('/')) await readFile(path.join(dist, file));
+    }
+  }
+  assert.ok(images.some(tag => /fetchpriority="high"/.test(tag)), `${urlPath}: nedostaje prioritet naslovne fotografije`);
+  for (const match of main.matchAll(/\bhref="(\/[^"]*)"/g)) {
+    const target = new URL(match[1], origin);
+    if (target.pathname.endsWith('/')) {
+      const targetHtml = await readFile(htmlPathFor(target.pathname), 'utf8');
+      if (target.hash) assert.ok(targetHtml.includes('id="' + target.hash.slice(1) + '"'), `${urlPath}: nedostaje sidro ${match[1]}`);
+    }
+  }
+}
+
 console.log(`SEO provjera prošla: ${b2bPaths.length} javnih B2B URL-ova, ${projectPaths.length} projekata i ${sitemapUrls.length} sitemap URL-ova.`);

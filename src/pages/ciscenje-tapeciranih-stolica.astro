@@ -47,17 +47,19 @@ const faq = [
   ['Koliko traje sušenje tapeciranih stolica?', 'Vrijeme sušenja ovisi o materijalu, postupku, ventilaciji i temperaturi. Potrebno vrijeme dogovaramo prije radova.'],
   ['Radite li noću ili vikendom?', 'Da, prema opsegu i raspoloživosti možemo raditi izvan radnog vremena objekta ili u etapama.'],
   ['Čistite li i fotelje, klupe, separee i sofe?', 'Da. Usluga obuhvaća veće količine tapeciranog namještaja u poslovnim prostorima, uz procjenu svake vrste presvlake.'],
+  ['Radite li s privatnim kućanstvima?', 'Ova usluga namijenjena je hotelima, restoranima, tvrtkama i ustanovama s većim količinama namještaja.'],
 ];
 const advice = [
   'ciscenje-300-tapeciranih-stolica-hoteli-restorani',
   'znakovi-za-dubinsko-ciscenje-tapeciranog-namjestaja',
   'profesionalno-ciscenje-konferencijskih-dvorana',
 ].map(slug => advicePosts.find(post => post.slug === slug)!);
-const title = 'Dubinsko čišćenje stolica i namještaja za tvrtke | Red Carpet';
-const description = 'Dubinsko čišćenje tapeciranih stolica, fotelja i separea za hotele, restorane i urede. Zagreb i cijela Hrvatska. Ponude za veće količine.';
+const title = 'Dubinsko čišćenje tapeciranih stolica | Red Carpet';
+const description = 'Dubinsko čišćenje tapeciranih stolica, fotelja, sofa i separea za hotele, restorane i urede. Zagreb i Hrvatska. Ponude za veće B2B količine.';
 const service = {
   '@context': 'https://schema.org',
   '@type': 'Service',
+  '@id': 'https://redcarpet.hr/ciscenje-tapeciranih-stolica/#service',
   name: 'Dubinsko čišćenje tapeciranih stolica i namještaja',
   serviceType: 'Profesionalno dubinsko čišćenje stolica i tapeciranog namještaja za poslovne objekte',
   description,
@@ -165,7 +167,9 @@ const breadcrumbs = {
             <p>Tapecirane stolice u hotelima, restoranima i poslovnim prostorima svakodnevno su izložene mrljama i nakupljanju nečistoća. Postupak biramo prema materijalu, konstrukciji i stanju presvlake.</p>
             {original.scope.map(([heading, detail]) => <p><strong>{heading}.</strong> {detail}</p>)}
             <p>Za <a href="/ciscenje-hotela/">hotele i resorte</a> te <a href="/ciscenje-poslovnih-prostora/">poslovne prostore</a> dogovaramo pojedinačne projekte ili periodično održavanje. Po potrebi se može ugovoriti <a href="/impregnacija-tekstila/">impregnacija tekstila</a> nakon potpunog sušenja odgovarajuće presvlake.</p>
-            <p>Za cjelovito održavanje prostora dostupno je i <a href="/dubinsko-ciscenje-tepisona/">dubinsko čišćenje tepisona</a>.</p>
+            <p>Za cjelovito održavanje prostora dostupno je i <a href="/dubinsko-ciscenje-tepisona/">dubinsko čišćenje tepisona</a>. Za veće količine u <a href="/ciscenje-domova-za-starije/">domovima za starije</a> ili <a href="/ciscenje-vrtica-i-skola/">obrazovnim ustanovama</a> dogovaramo dostupne zone i vrijeme potrebno za sušenje.</p>
+            <h3>Čišćenje fotelja, sofa i separea za poslovne korisnike</h3>
+            <p>Kod namještaja koji se svakodnevno koristi važno je precizirati koje se površine čiste, uključujući naslone, sjedala, odvojive jastuke i rukonaslone. Za veće količine fotelja ili sofa pošaljite popis modela i fotografije. Kod fiksnih separea navedite duljinu, pristup presvlaci i raspoloživi termin.</p>
           </div>
           <div class="service-process">
             <h3>Kako organiziramo radove</h3>
@@ -189,6 +193,7 @@ const breadcrumbs = {
             <li>U ponudi definiramo obuhvat radova i termin</li>
           </ul>
           <p>Za preciznu ponudu pošaljite broj komada po modelu, duljinu separea i fotografije presvlaka.</p>
+          <p><a class="text-link" href="/cjenik/">Pogledajte javni cjenik</a></p>
           <a class="text-link" href="#poslovni-upit">Zatražite individualnu ponudu</a>
         </section>
 

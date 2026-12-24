@@ -24,3 +24,5 @@ jobs:
         run: node tests/inquiry-check.mjs
       - name: Astro build
         run: npm run build
+      - name: Verify SEO and B2B landing pages
+        run: npm run test:seo

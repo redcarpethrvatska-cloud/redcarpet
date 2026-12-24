@@ -29,7 +29,10 @@ jobs:
           mkdir -p screenshots
           npx --yes playwright screenshot --browser chromium --viewport-size "1440,900" --full-page http://127.0.0.1:4321/ screenshots/naslovnica-desktop.png
           npx --yes playwright screenshot --browser chromium --viewport-size "390,844" --full-page http://127.0.0.1:4321/ screenshots/naslovnica-mobitel.png
-          npx --yes playwright screenshot --browser chromium --viewport-size "1440,900" --full-page http://127.0.0.1:4321/ciscenje-hotela/ screenshots/hoteli-desktop.png
+          for slug in ciscenje-hotela ciscenje-domova-za-starije ciscenje-vrtica-i-skola ciscenje-poslovnih-prostora ciscenje-tapeciranih-stolica ciscenje-madraca-za-ustanove impregnacija-tekstila suradnja-s-kooperantima; do
+            npx --yes playwright screenshot --browser chromium --viewport-size "1440,900" --full-page "http://127.0.0.1:4321/$slug/" "screenshots/$slug-desktop.png"
+            npx --yes playwright screenshot --browser chromium --viewport-size "390,844" --full-page "http://127.0.0.1:4321/$slug/" "screenshots/$slug-mobitel.png"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: redcarpet-2026-screenshots
