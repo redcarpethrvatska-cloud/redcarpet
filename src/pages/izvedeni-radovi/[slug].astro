@@ -12,6 +12,13 @@ export function getStaticPaths() {
 
 const { rad } = Astro.props;
 const isZagrebHotel430 = rad.slug === "dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2";
+// Original dimensions of the four photographs; keep their true proportions in this gallery.
+const hotel430PhotoDimensions = new Map([
+  ['hotelski-hodnik-zagreb-430-m2.webp', { width: 2048, height: 956 }],
+  ['ekstrakcijsko-ciscenje-tepisona-hotelski-hodnik.webp', { width: 956, height: 2048 }],
+  ['tepison-hodnik-kod-dizala.webp', { width: 956, height: 2048 }],
+  ['red-carpet-ciscenje-hotelskih-tepisona.webp', { width: 941, height: 1672 }],
+]);
 const coverVariants = portfolioCardImages[rad.slug] ?? [];
 const coverSrcset = coverVariants.map(({ src, width }) => `${src} ${width}w`).join(', ');
 const projectUrl = `https://redcarpet.hr/izvedeni-radovi/${rad.slug}/`;
@@ -88,14 +95,18 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 				{rad.images.length > 0 && (
 					<section class="content-section">
 						<h2>Fotografije radova</h2>
-						<div class="gallery">
-							{rad.images.map((src, i) => (
-								<figure>
-									<a class="gallery__link" href={src} target="_blank" rel="noopener" aria-label={`Otvori fotografiju ${i + 1} u punoj veličini`}>
-										<img src={src} alt={rad.imageAlts[i]} loading="lazy" decoding="async" width="800" height="520" />
-									</a>
-								</figure>
-							))}
+						<div class:list={["gallery", { "gallery--natural": isZagrebHotel430 }]}>
+							{rad.images.map((src, i) => {
+								const dimensions = isZagrebHotel430 ? hotel430PhotoDimensions.get(src.split('/').pop() ?? '') : undefined;
+								const landscape = dimensions && dimensions.width > dimensions.height;
+								return (
+									<figure class:list={{ "gallery__landscape": landscape }}>
+										<a class="gallery__link" href={src} target="_blank" rel="noopener" aria-label={`Otvori fotografiju ${i + 1} u punoj veličini`}>
+											<img src={src} alt={rad.imageAlts[i]} loading="lazy" decoding="async" width={dimensions?.width ?? 800} height={dimensions?.height ?? 520} />
+										</a>
+									</figure>
+								);
+							})}
 						</div>
 					</section>
 				)}
@@ -170,6 +181,13 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 	.gallery__link { display: block; border-radius: 12px; }
 	.gallery__link:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 	.gallery img { aspect-ratio: 3/2; transition: transform 0.25s ease; }
+	/* Match the frame to the source photograph, not the other way around. */
+	.gallery--natural { grid-template-columns: minmax(0, .4668fr) minmax(0, .4668fr) minmax(0, .5628fr); align-items: start; }
+	.gallery--natural figure { min-width: 0; content-visibility: visible; }
+	.gallery--natural .gallery__landscape { grid-column: 1 / -1; }
+	.gallery--natural img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; object-position: center; }
+	.gallery--natural .gallery__link { overflow: hidden; } 
+	.gallery--natural .gallery__link:hover img { transform: none; }
 	.gallery__link:hover img { transform: scale(1.015); }
 	.related__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 	.related__grid a { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease; }
@@ -185,6 +203,9 @@ const relatedProjects = [...preferredProjects, ...categoryProjects]
 
 	@media (max-width: 760px) {
 		.gallery, .related__grid { grid-template-columns: 1fr; }
+		.gallery--natural { justify-items: center; }
+		.gallery--natural figure { width: 100%; max-width: 430px; }
+		.gallery--natural .gallery__landscape { max-width: none; }
 		.project-cta { flex-direction: column; align-items: flex-start; }
 		.project-cta .btn { width: 100%; }
 		.planning { padding: 1.4rem; }
