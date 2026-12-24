@@ -22,15 +22,27 @@ jobs:
           name: redcarpet-2026-static-preview
           path: dist/
       - run: npx --yes playwright install --with-deps chromium
-      - name: Capture desktop and mobile
+      - name: Capture cooperation page
         run: |
           npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/rc-preview.log 2>&1 &
           sleep 5
           mkdir -p screenshots
           echo '{"cookies":[],"origins":[{"origin":"http://127.0.0.1:4321","localStorage":[{"name":"redcarpet_measurement_consent_v3","value":"no"}]}]}' > /tmp/rc-preview-storage.json
+          npx --yes playwright screenshot --browser chromium --load-storage /tmp/rc-preview-storage.json --wait-for-timeout 800 --viewport-size "1440,900" --full-page http://127.0.0.1:4321/suradnja-s-kooperantima/ screenshots/suradnja-s-kooperantima-desktop.png
+          npx --yes playwright screenshot --browser chromium --load-storage /tmp/rc-preview-storage.json --wait-for-timeout 800 --viewport-size "390,844" --full-page http://127.0.0.1:4321/suradnja-s-kooperantima/ screenshots/suradnja-s-kooperantima-mobitel.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redcarpet-kooperanti-preview
+          path: screenshots/suradnja-s-kooperantima-*.png
+      - name: Capture desktop and mobile
+        run: |
+          if ! curl --silent --fail http://127.0.0.1:4321/ > /dev/null; then
+            npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/rc-preview.log 2>&1 &
+            sleep 5
+          fi
           npx --yes playwright screenshot --browser chromium --load-storage /tmp/rc-preview-storage.json --wait-for-timeout 800 --viewport-size "1440,900" --full-page http://127.0.0.1:4321/ screenshots/naslovnica-desktop.png
           npx --yes playwright screenshot --browser chromium --load-storage /tmp/rc-preview-storage.json --wait-for-timeout 800 --viewport-size "390,844" --full-page http://127.0.0.1:4321/ screenshots/naslovnica-mobitel.png
-          for slug in ciscenje-hotela ciscenje-domova-za-starije ciscenje-vrtica-i-skola ciscenje-poslovnih-prostora ciscenje-tapeciranih-stolica ciscenje-madraca-za-ustanove impregnacija-tekstila suradnja-s-kooperantima ciscenje-restorana-i-kafica ciscenje-konferencijskih-dvorana ciscenje-kina-i-kazalista ciscenje-brodova-i-jahti; do
+          for slug in ciscenje-hotela ciscenje-domova-za-starije ciscenje-vrtica-i-skola ciscenje-poslovnih-prostora ciscenje-tapeciranih-stolica ciscenje-madraca-za-ustanove impregnacija-tekstila ciscenje-restorana-i-kafica ciscenje-konferencijskih-dvorana ciscenje-kina-i-kazalista ciscenje-brodova-i-jahti; do
             npx --yes playwright screenshot --browser chromium --load-storage /tmp/rc-preview-storage.json --wait-for-timeout 800 --viewport-size "1440,900" --full-page "http://127.0.0.1:4321/$slug/" "screenshots/$slug-desktop.png"
             npx --yes playwright screenshot --browser chromium --load-storage /tmp/rc-preview-storage.json --wait-for-timeout 800 --viewport-size "390,844" --full-page "http://127.0.0.1:4321/$slug/" "screenshots/$slug-mobitel.png"
           done

@@ -154,4 +154,26 @@ for (const urlPath of landingPaths) {
   }
 }
 
+
+// Dedicated sales page and its partner guides: preserve existing URL, contact anchors, original images and backlink.
+const partnerPath = '/suradnja-s-kooperantima/';
+const partnerHtml = await readFile(htmlPathFor(partnerPath), 'utf8');
+assert.match(partnerHtml, /Vi ugovarate posao\./);
+assert.match(partnerHtml, /Mi ga izvršavamo\./);
+assert.match(partnerHtml, /id="suradnja"/);
+assert.match(partnerHtml, /https:\/\/wa\.me\/385913393333/);
+for (const image of ['dubinsko-ciscenje-tepisona-naslovna.webp','opatija-konferencijska-dvorana.webp','opatija-hotel-ambasador.webp','tepison-konferencijska-dvorana.webp','ciscenje-tepisona-hodnik.webp']) {
+  assert.ok(partnerHtml.includes('/media/kooperanti/' + image), 'Kooperanti: nedostaje izvorna fotografija ' + image);
+}
+for (const slug of ['kooperant-ili-vlastita-oprema-za-pranje-tepisona','kako-pripremiti-upit-za-kooperanta-ciscenje-tepisona']) {
+  const advicePath = '/savjeti/' + slug + '/';
+  assert.ok(partnerHtml.includes('href="' + advicePath + '"'), 'Kooperanti: nedostaje vodič ' + slug);
+  assert.ok(sitemapUrls.includes(origin + advicePath), 'Vodič nije u sitemapu ' + slug);
+  const articleHtml = await readFile(htmlPathFor(advicePath), 'utf8');
+  assert.equal(canonicalFrom(articleHtml), origin + advicePath);
+  assert.ok(articleHtml.includes('href="' + partnerPath + '"'), 'Nedostaje poveznica na suradnju ' + slug);
+  const schemas = [...articleHtml.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(match => JSON.parse(match[1]));
+  assert.equal(schemas.find(schema => schema['@type'] === 'Article')?.datePublished, '2026-12-24');
+}
+
 console.log(`SEO provjera prošla: ${b2bPaths.length} javnih B2B URL-ova, ${projectPaths.length} projekata i ${sitemapUrls.length} sitemap URL-ova.`);

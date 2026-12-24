@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import B2BLanding from '../components/B2BLanding.astro';
+import PartnerLanding from '../components/PartnerLanding.astro';
 import { b2bPages } from '../data/b2bPages.js';
 import { radovi } from '../data/izvedeniRadovi.js';
 
@@ -16,6 +17,6 @@ const ogImage = page.hero.src ?? heroProject?.images[0];
 ---
 <Layout title={page.seoTitle + ' | Red Carpet'} description={page.description} ogImage={ogImage}>
   <Header />
-  <B2BLanding slug={slug} page={page} />
+  {slug === 'suradnja-s-kooperantima' ? <PartnerLanding page={page} /> : <B2BLanding slug={slug} page={page} />}
   <Footer />
 </Layout>

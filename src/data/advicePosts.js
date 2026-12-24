@@ -831,5 +831,149 @@ export const advicePosts = [
       "ciscenje-800-m2-tepisona-upravna-zgrada",
       "dubinsko-ciscenje-tepisona-poslovna-zgrada-istra"
     ]
+  },
+  {
+    "slug": "kooperant-ili-vlastita-oprema-za-pranje-tepisona",
+    "seoTitle": "Vlastita oprema ili kooperant za pranje tepisona?",
+    "title": "Vlastita oprema ili kooperant za pranje tepisona?",
+    "description": "Vodič za servise čišćenja: procijenite isplativost vlastite opreme, troškove i kapacitete te kada projekt pranja tepisona prepustiti vanjskom izvođaču.",
+    "intro": "Servis koji redovito čisti poslovne objekte često dobije upit za pranje ugrađenih tepisona. Kupnja specijaliziranog stroja nije jedina opcija. Odluka između vlastite izvedbe i kooperanta ovisi o učestalosti takvih poslova, raspoloživim ljudima, opremi i organizaciji rada.",
+    "image": "/media/kooperanti/opatija-hotel-ambasador.webp",
+    "imageAlt": "Ekstrakcijska oprema Red Carpeta na tepisonu konferencijske dvorane u Zagrebu",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "naturalImage": true,
+    "imageCaption": "Stvarna fotografija Red Carpet opreme tijekom dubinskog pranja tepisona u konferencijskoj dvorani.",
+    "category": "Savjeti",
+    "sections": [
+      [
+        "Koliko često dobivate takve upite?",
+        "Prvo pregledajte poslove koje ste ugovorili ili morali odbiti u posljednjih nekoliko mjeseci. Razlikujte redovno održavanje podova od povremenih većih projekata dubinskog pranja ugrađenih tepisona. Nije isto ako imate jednu tipičnu površinu koju čistite tijekom cijele godine ili nekoliko različitih hotela i konferencijskih dvorana s promjenjivim terminima.\n\nAko je potražnja povremena ili još nepredvidiva, vanjski izvođač može biti način da postojeći klijent dobije dodatnu uslugu bez ulaganja u strojeve samo za jedan projekt."
+      ],
+      [
+        "Vlastita oprema nije samo cijena stroja",
+        "U računicu uključite nabavu, održavanje, rezervne dijelove, odgovarajuća sredstva, prijevoz, skladištenje i osposobljavanje zaposlenika. Procijenite stvaran broj radnih sati, pristup prostorima i vrijeme za pripremu i završnu kontrolu. Važan je i rizik da specijalizirana oprema stoji neiskorištena između sezonskih radova.\n\nKupnja može imati smisla kada imate dostatnu, ponovljivu potražnju i osoblje koje može sigurno odabrati odgovarajući postupak za različite vrste tekstilnih obloga."
+      ],
+      [
+        "Kada je vanjski kooperant praktičniji?",
+        "Suradnju vrijedi razmotriti kada klijent traži veći zahvat koji prelazi raspoloživi kapacitet vašeg servisa, kada treba raditi po hotelskim etažama ili kada je termin između dva događanja posebno kratak. Isto vrijedi kada skuplja specijalizirana oprema nije dio vaše redovne ponude. Kooperant može preuzeti ugovoreni dio posla uz vlastitu opremu, nakon procjene obloge, pristupa i roka. Dostupnost i cijenu potrebno je potvrditi prije obećanja klijentu."
+      ],
+      [
+        "Usporedite ponude na jednakom opsegu",
+        "Odredite istu dostupnu kvadraturu, površine koje se čiste, obradu mrlja, radno vrijeme, očekivano sušenje i odgovornosti. Zatim usporedite ukupni trošak vlastite izvedbe s iznosom koji kooperant traži za isti opseg. U izračun uključite i vrijeme zaposlenika koji bi inače obavljali druge ugovorene poslove.\n\nTrošak kooperanta nije isto što i konačna cijena koju nudite klijentu. Vi u vlastitoj ponudi određujete cijenu, organizacijske troškove i potencijalnu maržu. Nemojte unaprijed računati na fiksnu zaradu bez potvrđenih uvjeta izvedbe."
+      ],
+      [
+        "Isplanirajte tko vodi odnos s klijentom",
+        "Dogovor jasno navodi tko ugovara posao s naručiteljem, tko koordinira ulaz u objekt i tko odobrava dodatne radove ako se opseg promijeni. Ako izvedbu želite organizirati u svoje ime, unaprijed usuglasite način predstavljanja kooperanta i tehničku komunikaciju. To je osobito važno u hotelu koji mora pripremiti prostorije za ponovno korištenje."
+      ],
+      [
+        "Počnite jednim projektom ako vam odgovara",
+        "Nema potrebe odmah ugovarati kontinuiranu suradnju. Možete započeti jednim jasno definiranim B2B projektom, dokumentirati stvarni opseg i zajedno pregledati izvedbu. Nakon iskustva s pristupom, rokovima i završnom kontrolom odlučite odgovara li vam trajni model ili vlastita investicija u opremu."
+      ]
+    ],
+    "faq": [
+      [
+        "Moram li imati vlastiti stroj da ponudim dubinsko pranje tepisona?",
+        "Za posao koji je prethodno ugovoren s kooperantom nije nužno imati vlastitu specijaliziranu opremu. Dogovorite odgovornosti, cijenu i dostupnost izvođača prije potvrde kupcu."
+      ],
+      [
+        "Je li kooperant uvijek jeftiniji od vlastite opreme?",
+        "Ne. To ovisi o učestalosti posla, trošku opreme i osoblja, lokaciji, opsegu i stvarnoj cijeni vanjske izvedbe."
+      ],
+      [
+        "Mogu li dogovoriti samo jedan projekt?",
+        "Da. Pojedinačni projekt može se ugovoriti prema procjeni kapaciteta i termina, bez pretpostavke stalne suradnje."
+      ]
+    ],
+    "relatedLinks": [
+      [
+        "Kooperantska suradnja s Red Carpetom",
+        "/suradnja-s-kooperantima/"
+      ],
+      [
+        "Kako pripremiti upit za kooperanta?",
+        "/savjeti/kako-pripremiti-upit-za-kooperanta-ciscenje-tepisona/"
+      ],
+      [
+        "Kako se formira cijena dubinskog čišćenja po m²?",
+        "/savjeti/cijena-dubinskog-ciscenja-tepisona-po-m2-poslovni-objekti/"
+      ]
+    ],
+    "relatedProjects": [
+      "ciscenje-800-m2-tepisona-upravna-zgrada",
+      "dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb"
+    ]
+  },
+  {
+    "slug": "kako-pripremiti-upit-za-kooperanta-ciscenje-tepisona",
+    "seoTitle": "Kako pripremiti upit za kooperanta za pranje tepisona?",
+    "title": "Kako pripremiti upit za kooperanta za pranje tepisona?",
+    "description": "Kontrolna lista za servise čišćenja: lokacija, kvadratura, fotografije, stanje tepisona, pristup objektu, rokovi i podjela odgovornosti s kooperantom.",
+    "intro": "Kada servis čišćenja dobije upit za pranje tepisona u hotelu, uredu ili konferencijskoj dvorani, kvalitetno pripremljeni podaci ubrzavaju procjenu vanjskog izvođača. Sljedeći kontrolni popis pomoći će vam da prije potvrde ponude klijentu utvrdite stvaran opseg i uvjete posla.",
+    "image": "/media/kooperanti/tepison-konferencijska-dvorana.webp",
+    "imageAlt": "Prostrana sala za domjenke hotelskog restorana s ugrađenim uzorkovanim tepisonom",
+    "imageWidth": 1200,
+    "imageHeight": 1006,
+    "naturalImage": true,
+    "imageCaption": "Stvarni primjer pripreme velikog prostora za dubinsko čišćenje tepisona.",
+    "category": "Savjeti",
+    "sections": [
+      [
+        "Zabilježite lokaciju i vrstu objekta",
+        "Navedite grad, vrstu objekta i kontakt osobe koja za vaš servis koordinira radove. Za početnu procjenu nije potrebno dostavljati osobne podatke krajnjih korisnika. U hotelu naznačite radi li se o sobama, hodnicima, predvorju ili dvoranama. U poslovnoj zgradi popišite etaže, urede, zajedničke površine i stepeništa. Važno je znati i radi li objekt u vrijeme predviđenog zahvata."
+      ],
+      [
+        "Izmjerite dostupnu, a ne ukupnu površinu objekta",
+        "Pripremite kvadraturu po zonama. Ako podatak još nije potvrđen, jasno označite da je procjena. Upišite ima li fiksnog namještaja, nedostupnih područja ili stepenica. Tako se može razlikovati površina koja se doista čisti od ukupne arhitektonske kvadrature.\n\nPrimjer formata, a ne stvarna ponuda: ured 280 m², hodnici 120 m² i stepenište kao zasebna stavka; približna ukupna dostupna površina ravnog tepisona 400 m². Takav raspored daje više informacija nego jedna okvirna brojka za cijelu zgradu."
+      ],
+      [
+        "Fotografirajte površinu i problematične zone",
+        "Pošaljite nekoliko širih kadrova i fotografije izbliza. Pokažite ulaze, tamne prometne staze, stare mrlje, spojeve, pragove i eventualna oštećenja tepisona. Navedite znate li vrstu vlakna, konstrukciju obloge i dosadašnje postupke održavanja. Fotografije služe za početnu procjenu; stvarno stanje materijala i izvedivost tretmana utvrđuju se pregledom ili dogovorenim probnim zahvatom."
+      ],
+      [
+        "Dogovorite pristup i termin prije potvrde klijentu",
+        "Navedite može li se raditi izvan radnog vremena, po katovima ili po zonama i postoji li raspoloživi termin za sušenje. Provjerite pristup opremi, parkiranje, dizalo, vodu i struju te tko osigurava pomicanje pokretnog namještaja. Posebno je važno navesti prostorije koje će ostati u uporabi. Kooperant tek nakon procjene potvrđuje raspoloživ termin i realan opseg izvedbe."
+      ],
+      [
+        "Potvrdite cijenu, granice posla i način komunikacije",
+        "Zatražite cijenu za konkretan opseg, uključujući stavke koje se posebno obračunavaju i način odobravanja odstupanja. Dogovorite tko ugovara cijenu s krajnjim klijentom, tko daje potrebne tehničke informacije i tko potvrđuje završetak. Ako želite da izvođač nastupa u vaše ime, način predstavljanja i komunikacije treba odrediti unaprijed.\n\nNe obećavajte potpuno uklanjanje starih ili trajnih mrlja. Ako se pojavi odstupanje od dogovorenih količina, prvo ga usuglasite prije dodatnih radova."
+      ],
+      [
+        "Što poslati u prvom upitu?",
+        "Dovoljna je kratka poruka s nazivom vašeg servisa, gradom i vrstom objekta, približnom kvadraturom po zonama, fotografijama, željenim rokom i napomenom o uvjetima pristupa. Dodajte očekujete li izvedbu u ime svojeg servisa. Ako još tražite kooperanta bez konkretnog projekta, javite samo područje rada i vrste poslovnih objekata koje održavate. Uvjeti se mogu razgovarati i prije prvog posla."
+      ]
+    ],
+    "faq": [
+      [
+        "Mogu li zatražiti procjenu ako nemam točnu kvadraturu?",
+        "Da. Označite količinu kao približnu i potvrdite kako će se stvarna dostupna površina provjeriti prije konačne ponude."
+      ],
+      [
+        "Jesu li fotografije dovoljne za konačnu cijenu?",
+        "Fotografije daju početni uvid. Za konačnu procjenu mogu biti potrebni dodatni podaci ili pregled obloge, pristupa i rokova na objektu."
+      ],
+      [
+        "Mogu li se javiti bez konkretnog projekta?",
+        "Da. Za upoznavanje i dogovor buduće kooperantske suradnje navedite samo osnovne podatke o tvrtki i područje rada."
+      ]
+    ],
+    "relatedLinks": [
+      [
+        "Poslovna suradnja za servise čišćenja",
+        "/suradnja-s-kooperantima/"
+      ],
+      [
+        "Vlastita oprema ili kooperant za pranje tepisona?",
+        "/savjeti/kooperant-ili-vlastita-oprema-za-pranje-tepisona/"
+      ],
+      [
+        "Kako sastaviti troškovnik za dubinsko čišćenje tepisona?",
+        "/savjeti/troskovnik-za-dubinsko-ciscenje-tepisona/"
+      ]
+    ],
+    "relatedProjects": [
+      "dubinsko-ciscenje-tepisona-hotelska-konferencijska-dvorana-hodnici",
+      "dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2"
+    ]
   }
 ];

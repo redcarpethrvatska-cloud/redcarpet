@@ -14,6 +14,7 @@ const relatedAdvice = post.relatedAdvice
   ? post.relatedAdvice.map(slug => advicePosts.find(candidate => candidate.slug === slug)).filter(Boolean)
   : advicePosts.filter(candidate => candidate.slug !== post.slug).slice(0, 4);
 const matchingProjects = radovi.filter(project => post.relatedProjects?.includes(project.slug));
+const partnerArticle = ['kooperant-ili-vlastita-oprema-za-pranje-tepisona', 'kako-pripremiti-upit-za-kooperanta-ciscenje-tepisona'].includes(post.slug);
 const sectorService = {
   'ciscenje-300-tapeciranih-stolica-hoteli-restorani': { href:'/ciscenje-restorana-i-kafica/', label:'Dubinsko čišćenje restorana i kafića' },
   'profesionalno-ciscenje-konferencijskih-dvorana': { href:'/ciscenje-konferencijskih-dvorana/', label:'Dubinsko čišćenje kongresnih i konferencijskih dvorana' },
@@ -31,7 +32,7 @@ const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,
 <div class="article-meta"><span>Autor: Red Carpet</span><span aria-hidden="true">·</span><time datetime={published}>{formatPublishedDate(published)}</time><span aria-hidden="true">·</span><span>{minutes} min čitanja</span></div>
 <p class="lead">{post.intro ?? post.description}</p>
 {post.image ? (
-  <img class="cover" src={post.image} alt={post.imageAlt ?? post.title} width={post.imageWidth ?? 1200} height={post.imageHeight ?? 800} style={post.scheduled ? "aspect-ratio:auto;object-fit:contain" : undefined} decoding="async" fetchpriority="high" />
+  <img class="cover" src={post.image} alt={post.imageAlt ?? post.title} width={post.imageWidth ?? 1200} height={post.imageHeight ?? 800} style={post.scheduled || post.naturalImage ? "aspect-ratio:auto;object-fit:contain" : undefined} decoding="async" fetchpriority="high" />
 ) : (
   <div class="cover cover--empty" aria-hidden="true"></div>
 )}
@@ -39,7 +40,7 @@ const ld={'@context':'https://schema.org','@type':'Article',headline:post.title,
 {post.sections.map(([title,body])=><section><h2>{title}</h2>{body.split('\n\n').map(paragraph => <p>{paragraph}</p>)}</section>)}
 {post.faq.length > 0 && <section class="advice__faq"><h2>Česta pitanja</h2>{post.faq.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}</section>}
 {matchingProjects.length > 0 && <section class="advice__references"><h2>Primjeri izvedenih radova Red Carpet</h2><ul>{matchingProjects.map(project => <li><a href={"/izvedeni-radovi/"+project.slug+"/"}>{project.title}</a></li>)}</ul></section>}
-<section class="advice__cta"><h2>Profesionalno čišćenje velikih površina</h2><p>Red Carpet izvodi B2B dubinsko čišćenje tepisona i većih količina tapeciranog namještaja u hotelima, tvrtkama i ustanovama diljem Hrvatske.</p><a href="/dubinsko-ciscenje-tepisona/">Više o dubinskom čišćenju tepisona</a>{sectorService && <p><a href={sectorService.href}>{sectorService.label}</a></p>}{post.scheduled && <p><a href="/cjenik/">Cjenik</a> · <a href="/izvedeni-radovi/">Pogledajte izvedene radove</a></p>}<p><a class="btn btn-primary" href="/#kontakt">Zatražite ponudu</a></p></section>
+{partnerArticle ? <section class="advice__cta"><h2>Kooperantska suradnja za servise čišćenja</h2><p>Red Carpet preuzima dogovorene B2B projekte pranja tepisona diljem Hrvatske. Javite se za konkretan projekt ili razgovor o budućoj poslovnoj suradnji.</p><p><a class="btn btn-primary" href="/suradnja-s-kooperantima/">Dogovorimo suradnju</a></p></section> : <section class="advice__cta"><h2>Profesionalno čišćenje velikih površina</h2><p>Red Carpet izvodi B2B dubinsko čišćenje tepisona i većih količina tapeciranog namještaja u hotelima, tvrtkama i ustanovama diljem Hrvatske.</p><a href="/dubinsko-ciscenje-tepisona/">Više o dubinskom čišćenju tepisona</a>{sectorService && <p><a href={sectorService.href}>{sectorService.label}</a></p>}{post.scheduled && <p><a href="/cjenik/">Cjenik</a> · <a href="/izvedeni-radovi/">Pogledajte izvedene radove</a></p>}<p><a class="btn btn-primary" href="/#kontakt">Zatražite ponudu</a></p></section>}
 {post.relatedLinks ? <><h2>Povezani savjeti i radovi</h2><ul>{post.relatedLinks.map(([label,href]) => <li><a href={href}>{label}</a></li>)}</ul></> : <><h2>{post.relatedAdvice ? 'Povezani savjeti' : 'Ostali stručni savjeti'}</h2>
 <ul>{relatedAdvice.map(relatedPost => <li><a href={`/savjeti/${relatedPost.slug}/`}>{relatedPost.title}</a></li>)}</ul></>}
 </div></article></main><Footer/>
