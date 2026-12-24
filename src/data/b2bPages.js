@@ -66,6 +66,7 @@ const noGuarantee = 'Potpuno uklanjanje svih mrlja ne možemo jamčiti. Rezultat
 
 export const b2bPages = {
   'ciscenje-hotela': {
+    naturalPhotos:true,
     title: 'Dubinsko čišćenje tepisona i namještaja u hotelima',
     seoTitle: 'Dubinsko čišćenje hotela – tepisoni i namještaj',
     description: 'Dubinsko čišćenje hotelskih tepisona, stolica, fotelja i madraca u Zagrebu i diljem Hrvatske. Radovi po etažama, prije sezone ili izvan rada objekta.',
@@ -99,6 +100,7 @@ export const b2bPages = {
     inquiry: 'Pošaljite naziv hotela, lokaciju, kvadraturu po etažama, broj komada i termine kada su prostori dostupni.'
   },
   'ciscenje-domova-za-starije': {
+    naturalPhotos:true,
     title: 'Dubinsko čišćenje namještaja i madraca u domovima za starije',
     seoTitle: 'Čišćenje namještaja u domovima za starije',
     description: 'Organizirano čišćenje fotelja, stolica, madraca i tepisona za domove za starije. Veće količine, etapni raspored i individualna B2B ponuda.',
@@ -133,6 +135,7 @@ export const b2bPages = {
     inquiry:'Pošaljite lokaciju ustanove, broj fotelja, stolica i madraca, kvadraturu tepisona te okvirno dostupne termine.'
   },
   'ciscenje-vrtica-i-skola': {
+    naturalPhotos:true,
     title:'Dubinsko čišćenje tekstila u vrtićima i školama',
     seoTitle:'Dubinsko čišćenje tepisona u vrtićima i školama',
     description:'Čišćenje tepisona, tapeciranih klupa, stolica i prikladnih madraca za vrtiće i škole. Radovi izvan boravka djece i učenika, prema dogovoru.',
@@ -167,6 +170,7 @@ export const b2bPages = {
     inquiry:'Pošaljite naziv ustanove, lokaciju, kvadraturu ili broj komada te termine kada nema djece i učenika u prostoru.'
   },
   'ciscenje-poslovnih-prostora': {
+    naturalPhotos:true,
     title:'Pranje uredskih tepisona i dubinsko čišćenje poslovnih prostora',
     seoTitle:'Pranje uredskih tepisona i čišćenje stolica',
     description:'Dubinsko čišćenje uredskih tepisona, stolica i fotelja za tvrtke, poslovne i upravne zgrade. Zagreb i Hrvatska. Termini izvan rada po dogovoru.',
@@ -203,6 +207,7 @@ export const b2bPages = {
     inquiry:'Pošaljite lokaciju, okvirnu kvadraturu po etažama, broj stolica i vrijeme kada se prostor može osloboditi.'
   },
   'ciscenje-madraca-za-ustanove': {
+    naturalPhotos:true,
     title:mattress.title,
     seoTitle:'Dubinsko čišćenje madraca za hotele i ustanove',
     description:'Čišćenje većeg broja madraca za hotele, domove za starije i smještajne ustanove. Radovi po sobama i etažama, uz dogovor o sušenju i B2B ponudi.',
@@ -228,6 +233,7 @@ export const b2bPages = {
     inquiry:'Pošaljite naziv i lokaciju objekta, broj madraca po dimenzijama, stanje presvlaka i dostupne sobe ili etaže.'
   },
   'impregnacija-tekstila': {
+    naturalPhotos:true,
     title:'Impregnacija stolica i zaštita tapeciranog namještaja',
     seoTitle:'Impregnacija stolica i tekstila za poslovne objekte',
     description:'Zaštitna impregnacija tekstilnih presvlaka stolica, fotelja, klupa i garnitura za hotele, restorane i dvorane. Procjena tkanine i ponuda za veće količine.',
@@ -250,6 +256,7 @@ export const b2bPages = {
     inquiry:'Pošaljite broj i modele stolica ili fotelja, fotografije presvlaka, lokaciju i informaciju je li namještaj nov ili već u uporabi.'
   },
   'suradnja-s-kooperantima': {
+    naturalPhotos:true,
     title:'Kooperantska suradnja za servise čišćenja tepisona',
     seoTitle:'Kooperanti za dubinsko čišćenje tepisona',
     description:'Red Carpet kao vanjski izvođač za servise čišćenja u Hrvatskoj. Vi ugovarate klijenta, mi preuzimamo specijalizirano čišćenje tepisona prema dogovoru.',

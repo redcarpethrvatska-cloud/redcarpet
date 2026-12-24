@@ -23,7 +23,6 @@ const landingPaths = [
   '/ciscenje-brodova-i-jahti/',
 ];
 const b2bPaths = ['/', '/dubinsko-ciscenje-tepisona/', ...landingPaths, '/izvedeni-radovi/'];
-const newSectorPaths = ['/ciscenje-restorana-i-kafica/', '/ciscenje-konferencijskih-dvorana/', '/ciscenje-kina-i-kazalista/', '/ciscenje-brodova-i-jahti/'];
 
 const projectPaths = radovi.map(({ slug }) => `/izvedeni-radovi/${slug}/`);
 assert.ok(projectPaths.length >= 15, 'Portfolio mora sadržavati najmanje 15 javnih projekata.');
@@ -93,10 +92,11 @@ const homepageHtml = await readFile(htmlPathFor('/'), 'utf8');
 for (const urlPath of landingPaths) {
   assert.ok(homepageHtml.includes('href="' + urlPath + '"'), 'Naslovnica nema poveznicu na ' + urlPath);
 }
-for (const urlPath of newSectorPaths) {
+for (const urlPath of landingPaths) {
   const html = await readFile(htmlPathFor(urlPath), 'utf8');
   assert.match(html, /hero-photo--natural/, urlPath + ': originalne proporcije naslovne fotografije');
   assert.match(html, /b2b-gallery--natural/, urlPath + ': originalne proporcije galerije');
+  if (urlPath === '/ciscenje-tapeciranih-stolica/') assert.match(html, /contact-photo--natural/, urlPath + ': originalne proporcije kontaktne fotografije');
 }
 const seoTitles = new Set();
 const descriptions = new Set();

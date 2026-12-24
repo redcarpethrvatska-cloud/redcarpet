@@ -97,7 +97,7 @@ const breadcrumbs = {
               <li>Zagreb</li><li>Istra</li><li>Kvarner</li><li>Dalmacija</li><li>Cijela Hrvatska</li>
             </ul>
           </div>
-          <div class="hero-photo">
+          <div class="hero-photo hero-photo--natural">
             <div class="photo"><img src={hero.photo} alt={hero.alt} width={hero.width} height={hero.height} loading="eager" fetchpriority="high" decoding="async" /></div>
           </div>
         </div>
@@ -109,7 +109,7 @@ const breadcrumbs = {
         </ul>
       </div>
 
-      <div class="landing-wrap portal">
+      <div class="landing-wrap portal b2b-gallery--natural">
         <section aria-labelledby="rc-projects">
           <div class="rubric">
             <h2 id="rc-projects">Izvedeni radovi</h2>
@@ -239,7 +239,7 @@ const breadcrumbs = {
               </div>
               <a class="contact-email" href={email}>Pošaljite e-mail</a>
             </div>
-            <div class="contact-photo"><div class="photo"><img src={contact.photo} alt={contact.alt} width={contact.width} height={contact.height} loading="lazy" decoding="async" /></div></div>
+            <div class="contact-photo contact-photo--natural"><div class="photo"><img src={contact.photo} alt={contact.alt} width={contact.width} height={contact.height} loading="lazy" decoding="async" /></div></div>
           </div>
           <details class="inquiry" id="poslovni-upit">
             <summary>Obrazac za poslovni upit</summary>
@@ -320,5 +320,19 @@ const breadcrumbs = {
   .field-photo .photo { aspect-ratio:16/9; height:auto; margin-bottom:.65rem; }
   .field-photo:hover strong { text-decoration:underline; }
   .field-photo p { margin-top:.3rem; color:#55555d; }
+  /* Use the same natural image framing as the other B2B pages; never stretch or fade the edges. */
+  .hero-photo--natural { display:flex; flex-direction:column; justify-content:center; align-self:center; padding:1.55rem 0 1.55rem 1.15rem; height:auto; }
+  .hero-photo--natural::after, .contact-photo--natural::after { display:none; }
+  .hero-photo--natural .photo, .contact-photo--natural .photo { position:static; height:auto; background:transparent; overflow:visible; }
+  .hero-photo--natural .photo img { width:auto; height:auto; max-width:100%; max-height:clamp(340px,38vw,540px); margin-inline:auto; object-fit:contain; filter:none; border-radius:12px; }
+  .b2b-gallery--natural .project-photo, .b2b-gallery--natural .field-photo .photo { aspect-ratio:auto; overflow:visible; }
+  .b2b-gallery--natural .photo { height:auto; background:transparent; border-radius:10px; }
+  .b2b-gallery--natural .photo img { width:auto; height:auto; max-width:100%; max-height:420px; margin-inline:auto; object-fit:contain; filter:none; }
+  .contact-photo--natural { aspect-ratio:auto; }
+  .contact-photo--natural .photo img { width:auto; height:auto; max-width:100%; max-height:420px; margin-inline:auto; object-fit:contain; filter:none; border-radius:12px; }
+  @media(max-width:720px) {
+    .hero-photo--natural { height:auto; margin-inline:0; padding:0 0 1.5rem; }
+    .hero-photo--natural .photo img { max-height:420px; }
+  }
   @media(max-width:520px) { .chair-videos { gap:.6rem; } }
 </style>
