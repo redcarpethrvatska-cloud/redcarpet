@@ -162,9 +162,16 @@ assert.match(partnerHtml, /Vi ugovarate posao\./);
 assert.match(partnerHtml, /Mi ga izvršavamo\./);
 assert.match(partnerHtml, /id="suradnja"/);
 assert.match(partnerHtml, /https:\/\/wa\.me\/385913393333/);
-for (const image of ['dubinsko-ciscenje-tepisona-naslovna.webp','opatija-konferencijska-dvorana.webp','opatija-hotel-ambasador.webp','tepison-konferencijska-dvorana.webp','ciscenje-tepisona-hodnik.webp']) {
-  assert.ok(partnerHtml.includes('/media/kooperanti/' + image), 'Kooperanti: nedostaje izvorna fotografija ' + image);
+for (const image of [
+  '/media/kooperanti/dubinsko-ciscenje-tepisona-naslovna.webp',
+  "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-hotel-zagreb-430-m2/hotelski-hodnik-zagreb-430-m2.webp",
+  "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-konferencijske-dvorane-hotel-zagreb/hotel-zagreb-konferencijske-dvorane-tepison-06.webp",
+  "/media/izvedeni-radovi/ciscenje-tepiha-hotelski-restoran/ciscenje-tepiha-hotelski-restoran-01.webp",
+  "/media/izvedeni-radovi/dubinsko-ciscenje-tepisona-poslovna-zgrada-istra/poslovna-zgrada-istra-tepison-05.webp",
+]) {
+  assert.ok(partnerHtml.includes(image), 'Kooperanti: nedostaje izvorna fotografija ' + image);
 }
+
 for (const slug of ['kooperant-ili-vlastita-oprema-za-pranje-tepisona','kako-pripremiti-upit-za-kooperanta-ciscenje-tepisona']) {
   const advicePath = '/savjeti/' + slug + '/';
   assert.ok(partnerHtml.includes('href="' + advicePath + '"'), 'Kooperanti: nedostaje vodič ' + slug);
