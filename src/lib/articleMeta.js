@@ -13,7 +13,9 @@ export const advicePublishedDates = {
   "profesionalno-ciscenje-konferencijskih-dvorana": "2026-11-04",
   "kako-odabrati-izvodaca-ciscenja-hotelskih-tepisona": "2026-11-04",
   "tvrdokorne-mrlje-na-hotelskim-tepisonima": "2026-12-06",
-  "troskovnik-za-dubinsko-ciscenje-tepisona": "2026-12-06"
+  "troskovnik-za-dubinsko-ciscenje-tepisona": "2026-12-06",
+  "kooperant-ili-vlastita-oprema-za-pranje-tepisona": "2026-12-24",
+  "kako-pripremiti-upit-za-kooperanta-ciscenje-tepisona": "2026-12-24"
 };
 
 export function readingMinutes(text) {
