@@ -1,11 +1,24 @@
 // @ts-check
 import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { generatePriceCsv } from './src/lib/cjenik-csv.mjs';
 import { defineConfig } from 'astro/config';
 import { getPublishedScheduledPosts, scheduledPostUrl } from './src/lib/scheduledPosts.js';
 import { generatePortfolioCardImages } from './scripts/portfolio-card-images.mjs';
 
 export default defineConfig({
   integrations: [{
+    name: 'price-list-csv',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        await generatePriceCsv({
+          outDir: fileURLToPath(dir),
+          publicDir: fileURLToPath(new URL('./public/', import.meta.url)),
+          production: process.env.CF_PAGES_BRANCH === 'main',
+        });
+      },
+    },
+  }, {
     name: 'scheduled-article-sitemap',
     hooks: {
       'astro:build:done': async ({ dir }) => {
