@@ -2,12 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { stableCsv, csvFilename, archiveCsv, currentCsv, manifest } from '../../lib/cjenik-csv.mjs';
 
 const version = '2026-11-16';
 const base = '/cjenik/arhiva/' + version + '/';
 const downloads = [
  {format:'PDF',detail:'Cjeloviti cjenik za ispis i dijeljenje.',icon:'PDF',href:'#pdf',pdf:true},
- {format:'CSV',detail:'Cjenik za Excel i tablične programe.',icon:'CSV',href:base+'cjenik.csv'},
+ {format:'CSV',detail:'Cjenik za Excel i tablične programe.',icon:'CSV',href:stableCsv,downloadName:csvFilename(currentCsv)},
  {format:'XML',detail:'Strojno čitljivi podaci za integracije.',icon:'XML',href:base+'cjenik.xml'},
  {format:'HTML',detail:'Cjenik za pregled u web-pregledniku.',icon:'HTML',href:base+'cjenik'}
 ];
@@ -22,7 +23,7 @@ const archive = [{date:'16.11.2026.',base}];
    <p class="meta">Datum cjenika: <strong>16.11.2026.</strong> <span aria-hidden="true">·</span> Bazne cijene na dan <strong>10.09.2026.</strong></p>
    <div class="download-grid" aria-label="Preuzimanje važećeg cjenika">
     {downloads.map(file => (
-      <a class="download-card" href={file.href} download={file.pdf ? undefined : 'RedCarpet-Cjenik-2026-11-16.'+file.format.toLowerCase()} data-pdf={file.pdf ? 'true' : undefined} aria-label={'Preuzmi cjenik '+file.format}>
+      <a class="download-card" href={file.href} download={file.pdf ? undefined : (file.downloadName ?? 'RedCarpet-Cjenik-2026-11-16.'+file.format.toLowerCase())} data-pdf={file.pdf ? 'true' : undefined} aria-label={'Preuzmi cjenik '+file.format}>
        <span class="download-card__media" aria-hidden="true">
         {file.format === 'PDF' && (
          <svg class="card-illustration" viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg">
@@ -71,6 +72,12 @@ const archive = [{date:'16.11.2026.',base}];
        <a href={entry.base+'cjenik.csv'} download>CSV ↓</a>
        <a href={entry.base+'cjenik.xml'} download>XML ↓</a>
        <a href={entry.base+'cjenik'} download={`RedCarpet-Cjenik-${version}.html`}>HTML ↓</a>
+      </div>
+    ))}
+    {manifest.versions.filter(entry => entry.publishedAt).slice().reverse().map(entry => (
+      <div class="archive-row"><strong>{entry.publishedAt.slice(6,8)}.{entry.publishedAt.slice(4,6)}.{entry.publishedAt.slice(0,4)}.</strong>
+       <span>CSV – pohrana {entry.number}{entry === currentCsv && <em> (aktualno)</em>}</span>
+       <a href={archiveCsv(entry)} download={csvFilename(entry)}>CSV ↓</a>
       </div>
     ))}
    </section>
