@@ -1,0 +1,12 @@
+{
+  "maticniBroj": "98619934",
+  "mjesto": "ZA_SVA_PRODAJNA_MJESTA",
+  "versions": [
+    {
+      "number": "0001",
+      "publishedAt": null,
+      "source": "cjenik/arhiva/2026-11-16/cjenik.csv",
+      "sha256": "10b7e4fee3015952e7028f2be1750fdff8625c806ea90c0b3620d1cebb476c67"
+    }
+  ]
+}
